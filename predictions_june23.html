@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界杯预测报告 — 6月23日</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --card2: #212433;
+  --border: #2a2d3a;
+  --text: #e1e4ed;
+  --text2: #8b8fa7;
+  --green: #00c853;
+  --red: #ff3d5a;
+  --yellow: #ffc107;
+  --blue: #448aff;
+  --orange: #ff9100;
+  --accent: #7c4dff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 24px 16px;
+}
+.container { max-width: 1320px; margin:0 auto; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 32px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7c4dff, #448aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.header .subtitle {
+  color: var(--text2);
+  font-size: 0.95rem;
+}
+.header .meta {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--text2);
+}
+.header .meta span { display:flex; align-items:center; gap:6px; }
+.header .badge {
+  display: inline-block;
+  background: rgba(124,77,255,0.15);
+  color: #b39dff;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Match Grid */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+  gap: 20px;
+}
+.match-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.match-card:hover { border-color: #3a3d55; }
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card2);
+}
+.card-header .time-block {
+  display: flex;
+  flex-direction: column;
+}
+.card-header .time {
+  font-size: 0.8rem;
+  color: var(--text2);
+}
+.card-header .group {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 2px;
+}
+.card-header .info-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.gap-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.gap-moderate { background: rgba(255,193,7,0.15); color: #ffc107; }
+.gap-extreme { background: rgba(255,61,90,0.15); color: #ff3d5a; }
+.gap-close { background: rgba(68,138,255,0.15); color: #448aff; }
+.gap-big { background: rgba(255,145,0,0.15); color: #ff9100; }
+
+/* Teams Row */
+.teams-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 16px;
+}
+.team {
+  text-align: center;
+  flex: 1;
+}
+.team .flag { font-size: 2.8rem; }
+.team .name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.team .rank {
+  font-size: 0.75rem;
+  color: var(--text2);
+}
+.vs {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text2);
+  padding: 0 12px;
+}
+
+/* Prediction Bar */
+.prediction-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px 16px;
+}
+.pred-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-align: center;
+}
+.pred-home { background: rgba(0,200,83,0.15); color: #00c853; }
+.pred-away { background: rgba(68,138,255,0.15); color: #448aff; }
+.pred-draw { background: rgba(255,193,7,0.15); color: #ffc107; }
+.pred-none { background: rgba(255,61,90,0.15); color: #ff3d5a; }
+
+.confidence-ring {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  border: 3px solid;
+}
+.conf-high { border-color: #00c853; color: #00c853; background: rgba(0,200,83,0.08); }
+.conf-mid { border-color: #ffc107; color: #ffc107; background: rgba(255,193,7,0.08); }
+.conf-low { border-color: #ff3d5a; color: #ff3d5a; background: rgba(255,61,90,0.08); }
+.conf-none { border-color: #555; color: #666; background: rgba(255,255,255,0.03); }
+
+/* Score Prediction */
+.score-section {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,0.15);
+}
+.score-section .section-title {
+  font-size: 0.78rem;
+  color: var(--text2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+.score-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.score-chip {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  text-align: center;
+  min-width: 72px;
+}
+.score-chip.top { border-color: var(--accent); background: rgba(124,77,255,0.1); font-weight: 700; }
+.score-chip .prob { font-size: 0.7rem; color: var(--text2); display: block; }
+
+.prob-triple {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.prob-bar-wrap {
+  flex:1;
+  position:relative;
+  height:28px;
+  background:var(--card2);
+  border-radius:6px;
+  overflow:hidden;
+  text-align:center;
+  font-size:0.78rem;
+  font-weight:600;
+  line-height:28px;
+}
+.prob-bar-wrap .fill {
+  position:absolute;
+  left:0; top:0; bottom:0;
+  border-radius:6px;
+  opacity:0.25;
+}
+.fill-home { background:#00c853; }
+.fill-draw { background:#ffc107; }
+.fill-away { background:#448aff; }
+.prob-bar-wrap span { position:relative; z-index:1; }
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 24px 16px;
+}
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  padding: 6px 10px;
+  background: var(--card2);
+  border-radius: 6px;
+}
+.stat-label { color: var(--text2); }
+.stat-val { font-weight: 600; }
+.stat-val.warn { color: #ff9100; }
+
+/* Signals */
+.signals {
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--border);
+}
+.signal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  padding: 3px 0;
+  flex-wrap: wrap;
+}
+.signal-icon { width: 18px; text-align: center; flex-shrink: 0; }
+
+/* Warnings */
+.warnings {
+  padding: 8px 24px 14px;
+}
+.warning-item {
+  font-size: 0.78rem;
+  color: var(--text2);
+  padding: 2px 0;
+  padding-left: 14px;
+  position: relative;
+}
+.warning-item::before { content:'·'; position:absolute; left:4px; color:var(--text2); }
+
+/* Decision Path */
+.decision-path {
+  padding: 12px 24px;
+  background: rgba(124,77,255,0.06);
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.decision-path .path-num {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;height:26px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  font-size:0.75rem;
+  font-weight:700;
+  flex-shrink:0;
+}
+.decision-path .arrow { color: var(--text2); }
+.decision-path .result { font-weight: 700; color: var(--accent); }
+
+/* Summary at bottom */
+.summary-table {
+  margin-top: 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.summary-table h3 {
+  padding: 16px 24px;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--card2);
+}
+.summary-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.summary-table th {
+  text-align: left;
+  padding: 12px 16px;
+  color: var(--text2);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card2);
+}
+.summary-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-table tr:last-child td { border-bottom: none; }
+
+@media (max-width: 680px) {
+  .match-grid { grid-template-columns: 1fr; }
+  .teams-row { padding:16px; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>🌍 世界杯预测报告</h1>
+  <div class="subtitle">V3.34 · 决策树11路径 · 回测 28/31=90.3% · 淘汰赛路径标注修复</div>
+  <div class="meta">
+    <span>📅 2026年6月23日 (周二)</span>
+    <span>🕐 生成时间 00:27 CST</span>
+    <span class="badge">4场 · MD2</span>
+  </div>
+</div>
+
+<div class="match-grid">
+
+<!-- ====== 1. 阿根廷 vs 奥地利 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div class="time-block">
+      <span class="time">🕐 01:00 北京时间</span>
+      <span class="group">J组 · MD2</span>
+    </div>
+    <div class="info-row">
+      <span class="gap-badge gap-moderate">MODERATE</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇲🇽 瓜达拉哈拉 · 天然草 · 1566m</span>
+    </div>
+  </div>
+
+  <div class="teams-row">
+    <div class="team">
+      <div class="flag">🇦🇷</div>
+      <div class="name">阿根廷</div>
+      <div class="rank">FIFA #1 · 状态 10.0</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="team">
+      <div class="flag">🇦🇹</div>
+      <div class="name">奥地利</div>
+      <div class="rank">FIFA #24 · 状态 7.8</div>
+    </div>
+  </div>
+
+  <div class="prediction-bar">
+    <span class="pred-label pred-home">🏠 主胜</span>
+    <div class="confidence-ring conf-high">73%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">置信度</span>
+  </div>
+
+  <div class="score-section">
+    <div class="section-title">📊 泊松比分预测 · 预期进球 2.44 – 0.93</div>
+    <div class="score-grid">
+      <div class="score-chip top">2-0 <span class="prob">10.2%</span></div>
+      <div class="score-chip">2-1 <span class="prob">9.4%</span></div>
+      <div class="score-chip">1-1 <span class="prob">8.4%</span></div>
+      <div class="score-chip">1-0 <span class="prob">8.4%</span></div>
+      <div class="score-chip">3-0 <span class="prob">8.3%</span></div>
+      <div class="score-chip">3-1 <span class="prob">7.7%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:69%"></div><span>主胜 69.3%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:17%"></div><span>平 17.0%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:12%"></div><span>客胜 12.2%</span></div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差23 · 身价3.4x</span></div>
+    <div class="stat-item"><span class="stat-label">必发冷热</span><span class="stat-val warn">🔥 主+43 (真过热)</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">1.45 / 4.34 / 7.52</span></div>
+    <div class="stat-item"><span class="stat-label">赔率趋势</span><span class="stat-val">主-10.4% 客+44.5%</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val">51% (让1球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 2.5 (78%信)</span></div>
+    <div class="stat-item"><span class="stat-label">中场对比</span><span class="stat-val">🇦🇷 8.0 vs 7.5 🇦🇹</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">1/3 未通过</span></div>
+  </div>
+
+  <div class="signals">
+    <div class="signal-row"><span class="signal-icon">🔴</span> XLS共识 -90.4% → 极度看主 · 94%公司同向 (全票通过·extreme)</div>
+    <div class="signal-row"><span class="signal-icon">🟡</span> 共识污染 · 大额卖单1笔€131,938</div>
+    <div class="signal-row"><span class="signal-icon">⚠️</span> 赢球输盘风险: 约70%概率赢球输盘</div>
+  </div>
+
+  <div class="warnings">
+    <div class="warning-item">🌡️ 天气非实时(季节估算·28°C)</div>
+    <div class="warning-item">🏟️ 奥地利高原1566m+午场高温双重劣势</div>
+    <div class="warning-item">🔀 奥地利争J1: J2→🇪🇸西班牙(难度10) vs J1→3rd(难度2)·差8分·本届最大路径动机</div>
+    <div class="warning-item">⚠️ 裁判数据缺失</div>
+  </div>
+
+  <div class="decision-path">
+    <span class="path-num">⑨→①</span>
+    <span class="arrow">→</span>
+    <span>MOD + 真过热</span>
+    <span class="arrow">→</span>
+    <span>FIFA#1 精英例外</span>
+    <span class="arrow">→</span>
+    <span>温和过热(43&lt;55) 实力碾压</span>
+    <span class="arrow">→</span>
+    <span class="result">热门胜</span>
+  </div>
+</div>
+
+<!-- ====== 2. 法国 vs 伊拉克 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div class="time-block">
+      <span class="time">🕐 05:00 北京时间</span>
+      <span class="group">I组 · MD2</span>
+    </div>
+    <div class="info-row">
+      <span class="gap-badge gap-extreme">EXTREME</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇺🇸 达拉斯 · 室内 · 恒温22°C</span>
+    </div>
+  </div>
+
+  <div class="teams-row">
+    <div class="team">
+      <div class="flag">🇫🇷</div>
+      <div class="name">法国</div>
+      <div class="rank">FIFA #3 · 状态 10.0</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="team">
+      <div class="flag">🇮🇶</div>
+      <div class="name">伊拉克</div>
+      <div class="rank">FIFA #57 · 状态 5.1</div>
+    </div>
+  </div>
+
+  <div class="prediction-bar">
+    <span class="pred-label pred-none">🚫 强制回避</span>
+    <div class="confidence-ring conf-none">0%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">不预测</span>
+  </div>
+
+  <div class="score-section">
+    <div class="section-title">📊 差距过大 · 无法生成泊松 (0-0 ↔ 7-1 均可能)</div>
+    <div style="font-size:0.85rem;color:var(--text2);padding:8px 0">
+      排名差<b>54</b> · 身价比<b>35:1</b> · 所有信号降权至0%
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差54 · 身价35x</span></div>
+    <div class="stat-item"><span class="stat-label">必发冷热</span><span class="stat-val">主+4 (无过热)</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">1.08 / 11.34 / 27.88</span></div>
+    <div class="stat-item"><span class="stat-label">赔率趋势</span><span class="stat-val">平+40.5% 客+33.8%</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val">49% (让3球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">3.59球 (升盘)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val" style="color:#00c853">✅ 3/3 全通过</span></div>
+    <div class="stat-item"><span class="stat-label">市场隐含主胜</span><span class="stat-val">87.9%</span></div>
+  </div>
+
+  <div class="signals">
+    <div class="signal-row"><span class="signal-icon">📚</span> 平局庄盈+996K突出 → 庄家对冲平局</div>
+    <div class="signal-row"><span class="signal-icon">🔴</span> XLS共识 -70.6% · 86%公司同向 (全票通过·strong)</div>
+    <div class="signal-row"><span class="signal-icon">✅</span> 三条件全通过: 伊拉克rank57≥50 · 无顶级射手(威胁0.5) · 无爆冷史</div>
+  </div>
+
+  <div class="warnings">
+    <div class="warning-item">🔀 法国争I1: I2→🇨🇮科特迪瓦(难度5) vs I1→3rd(难度2)·需刷净胜球追挪威</div>
+    <div class="warning-item">🇮🇶 伊拉克濒临淘汰·背水一战 (战意8.5)</div>
+    <div class="warning-item">⚠️ 裁判数据缺失 · 距开球275分钟·首发未公布</div>
+  </div>
+
+  <div class="decision-path">
+    <span class="path-num">⑧</span>
+    <span class="arrow">→</span>
+    <span>EXTREME 差距</span>
+    <span class="arrow">→</span>
+    <span>所有信号降权至0%</span>
+    <span class="arrow">→</span>
+    <span class="result">强制回避·不预测</span>
+  </div>
+</div>
+
+<!-- ====== 3. 挪威 vs 塞内加尔 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div class="time-block">
+      <span class="time">🕐 08:00 北京时间</span>
+      <span class="group">I组 · MD2</span>
+    </div>
+    <div class="info-row">
+      <span class="gap-badge gap-close">CLOSE</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇨🇦 温哥华 · 室内 · 恒温22°C</span>
+    </div>
+  </div>
+
+  <div class="teams-row">
+    <div class="team">
+      <div class="flag">🇳🇴</div>
+      <div class="name">挪威</div>
+      <div class="rank">FIFA #31 · 状态 7.3</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="team">
+      <div class="flag">🇸🇳</div>
+      <div class="name">塞内加尔</div>
+      <div class="rank">FIFA #15 · 状态 8.8</div>
+    </div>
+  </div>
+
+  <div class="prediction-bar">
+    <span class="pred-label pred-draw">⚠️ 热门不胜</span>
+    <div class="confidence-ring conf-mid">54%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">熔断上限</span>
+  </div>
+
+  <div class="score-section">
+    <div class="section-title">📊 泊松比分预测 · 预期进球 1.23 – 1.10</div>
+    <div class="score-grid">
+      <div class="score-chip top">1-1 <span class="prob">15.3%</span></div>
+      <div class="score-chip">0-1 <span class="prob">12.5%</span></div>
+      <div class="score-chip">0-0 <span class="prob">11.3%</span></div>
+      <div class="score-chip">1-0 <span class="prob">9.0%</span></div>
+      <div class="score-chip">1-2 <span class="prob">8.4%</span></div>
+      <div class="score-chip">0-2 <span class="prob">6.9%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:39%"></div><span>主胜 38.8%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:28%"></div><span>平 28.1%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:33%"></div><span>客胜 32.8%</span></div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差16 · 身价1.33x</span></div>
+    <div class="stat-item"><span class="stat-label">必发冷热</span><span class="stat-val warn">主+29 (临界·边界)</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">2.20 / 3.43 / 3.27</span></div>
+    <div class="stat-item"><span class="stat-label">赔率趋势</span><span class="stat-val warn">主+5.5% 客-2.4% (看空主)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">30% (极低·让0.25球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">小球 2.51 (退盘)</span></div>
+    <div class="stat-item"><span class="stat-label">中场对比</span><span class="stat-val">🇳🇴 7.0 vs 6.0 🇸🇳</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">1/3 未通过</span></div>
+  </div>
+
+  <div class="signals">
+    <div class="signal-row"><span class="signal-icon">🔴</span> 塞内加尔攻击群威胁 9.61 — 杰克逊€35M·恩迪亚耶€35M·马内(55球)</div>
+    <div class="signal-row"><span class="signal-icon">🔴</span> XLS共识 +65.4% bearish · 81%公司全票看空挪威</div>
+    <div class="signal-row"><span class="signal-icon">🌊</span> 市场熔断: 模型68% vs 市场40% 背离28点 → 回拨至54%</div>
+    <div class="signal-row"><span class="signal-icon">⚠️</span> 庄家结构冲突: dimension12假过热 vs 内置真过热</div>
+  </div>
+
+  <div class="warnings">
+    <div class="warning-item">🇸🇳 塞内加尔濒临淘汰·背水一战 (战意8.0)</div>
+    <div class="warning-item">📉 大小球退盘 → 小球信号增强</div>
+    <div class="warning-item">⚠️ 裁判数据缺失 · 距开球454分钟·首发未公布</div>
+  </div>
+
+  <div class="decision-path">
+    <span class="path-num">CLOSE</span>
+    <span class="arrow">→</span>
+    <span>真过热 (冷热+29)</span>
+    <span class="arrow">→</span>
+    <span>XLS全票看空+赔率客降</span>
+    <span class="arrow">→</span>
+    <span class="result">热门不胜 (平局/客胜)</span>
+  </div>
+</div>
+
+<!-- ====== 4. 约旦 vs 阿尔及利亚 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div class="time-block">
+      <span class="time">🕐 11:00 北京时间</span>
+      <span class="group">J组 · MD2</span>
+    </div>
+    <div class="info-row">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇺🇸 纽约 · 天然草 · 深夜23:00</span>
+    </div>
+  </div>
+
+  <div class="teams-row">
+    <div class="team">
+      <div class="flag">🇯🇴</div>
+      <div class="name">约旦</div>
+      <div class="rank">FIFA #63 · 状态 4.7</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="team">
+      <div class="flag">🇩🇿</div>
+      <div class="name">阿尔及利亚</div>
+      <div class="rank">FIFA #28 · 状态 8.2</div>
+    </div>
+  </div>
+
+  <div class="prediction-bar">
+    <span class="pred-label pred-away">🛫 客胜</span>
+    <div class="confidence-ring conf-mid">62%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">熔断上限</span>
+  </div>
+
+  <div class="score-section">
+    <div class="section-title">📊 泊松比分预测 · 预期进球 0.54 – 1.90</div>
+    <div class="score-grid">
+      <div class="score-chip top">0-1 <span class="prob">16.2%</span></div>
+      <div class="score-chip">0-2 <span class="prob">15.4%</span></div>
+      <div class="score-chip">0-3 <span class="prob">9.8%</span></div>
+      <div class="score-chip">1-1 <span class="prob">9.5%</span></div>
+      <div class="score-chip">0-0 <span class="prob">9.2%</span></div>
+      <div class="score-chip">1-2 <span class="prob">8.3%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:10%"></div><span>主胜 9.6%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:20%"></div><span>平 20.2%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:70%"></div><span>客胜 69.7%</span></div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差35 · 身价18x</span></div>
+    <div class="stat-item"><span class="stat-label">必发冷热</span><span class="stat-val warn">客-35 (真过热)</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">6.32 / 4.23 / 1.52</span></div>
+    <div class="stat-item"><span class="stat-label">赔率趋势</span><span class="stat-val">主+12.5% 客-2.7%</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val">51% (让1球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">2.5球 (升盘·弱信号)</span></div>
+    <div class="stat-item"><span class="stat-label">中场对比</span><span class="stat-val">🇩🇿 6.0 vs 3.5 🇯🇴 (碾压)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">2/3 未全过</span></div>
+  </div>
+
+  <div class="signals">
+    <div class="signal-row"><span class="signal-icon">📚</span> dimension12否定真过热 → 假过热·热度虚高·实力优先</div>
+    <div class="signal-row"><span class="signal-icon">🌊</span> 市场熔断: 模型44% vs 市场81% 背离37点 → 回拨至62%</div>
+    <div class="signal-row"><span class="signal-icon">🔴</span> 共识污染 · 平局庄盈+2.37M突出 → 平局信号</div>
+    <div class="signal-row"><span class="signal-icon">⚠️</span> 赢球输盘风险: 约67%概率1-0小胜不穿盘</div>
+  </div>
+
+  <div class="warnings">
+    <div class="warning-item">🔻 双方攻击疲软: 🇩🇿近5场0.49球/场 🇯🇴近5场0.80球/场</div>
+    <div class="warning-item">🕐 深夜23:00开球 + 露水 → 球速快·失误率上升</div>
+    <div class="warning-item">⚔️ 双方都濒临淘汰 → 背水一战</div>
+    <div class="warning-item">🌡️ 天气非实时(季节估算·26°C) · 裁判数据缺失</div>
+  </div>
+
+  <div class="decision-path">
+    <span class="path-num">⑪</span>
+    <span class="arrow">→</span>
+    <span>BIG + 假过热</span>
+    <span class="arrow">→</span>
+    <span>d12否定真过热</span>
+    <span class="arrow">→</span>
+    <span>热度虚高·实力优先</span>
+    <span class="arrow">→</span>
+    <span class="result">热门胜</span>
+  </div>
+</div>
+
+</div><!-- /match-grid -->
+
+<!-- Summary Table -->
+<div class="summary-table">
+  <h3>📋 6月23日 四场预测总览</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>时间</th>
+        <th>组别</th>
+        <th>对阵</th>
+        <th>差距</th>
+        <th>决策路径</th>
+        <th>预测</th>
+        <th>最可能比分</th>
+        <th>置信度</th>
+        <th>关键信号</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01:00</td>
+        <td>J</td>
+        <td>🇦🇷 阿根廷 vs 奥地利 🇦🇹</td>
+        <td><span class="gap-badge gap-moderate">MOD</span></td>
+        <td style="font-size:0.8rem">⑨→① 精英例外</td>
+        <td><span class="pred-label pred-home">主胜</span></td>
+        <td>2-0 (10.2%)</td>
+        <td><b style="color:#00c853">73.3%</b></td>
+        <td style="font-size:0.78rem">冷热+43·FIFA#1·94%全票·精英碾压·奥地利争J1避🇪🇸</td>
+      </tr>
+      <tr>
+        <td>05:00</td>
+        <td>I</td>
+        <td>🇫🇷 法国 vs 伊拉克 🇮🇶</td>
+        <td><span class="gap-badge gap-extreme">EXT</span></td>
+        <td style="font-size:0.8rem">⑧ EXTREME回避</td>
+        <td><span class="pred-label pred-none">不预测</span></td>
+        <td>—</td>
+        <td><b style="color:#666">0%</b></td>
+        <td style="font-size:0.78rem">差54·35:1·三条件全过·法国争I1避J2·信号降权</td>
+      </tr>
+      <tr>
+        <td>08:00</td>
+        <td>I</td>
+        <td>🇳🇴 挪威 vs 塞内加尔 🇸🇳</td>
+        <td><span class="gap-badge gap-close">CLOSE</span></td>
+        <td style="font-size:0.8rem">CLOSE过热→不胜</td>
+        <td><span class="pred-label pred-draw">平/客</span></td>
+        <td>1-1 (15.3%)</td>
+        <td><b style="color:#ffc107">54%</b></td>
+        <td style="font-size:0.78rem">冷热+29·81%看空·塞内加尔威胁9.6·熔断</td>
+      </tr>
+      <tr>
+        <td>11:00</td>
+        <td>J</td>
+        <td>🇯🇴 约旦 vs 阿尔及利亚 🇩🇿</td>
+        <td><span class="gap-badge gap-big">BIG</span></td>
+        <td style="font-size:0.8rem">⑪ BIG假过热</td>
+        <td><span class="pred-label pred-away">客胜</span></td>
+        <td>0-1 (16.2%)</td>
+        <td><b style="color:#ffc107">62%</b></td>
+        <td style="font-size:0.78rem">冷热-35·d12假过热·中场碾压·熔断</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="text-align:center;padding:32px 0;color:var(--text2);font-size:0.78rem">
+  V3.34 · 决策树11路径 · 淘汰赛路径标注修复 · 数据源: 500.com XLS + 必发 + the-odds-api · 生成于 2026-06-23 00:27 CST · <a href=\"group_predictions.html\" style=\"color:#b39dff\">📊 12组排名预测</a>
+</div>
+
+</div>
+</body>
+</html>
