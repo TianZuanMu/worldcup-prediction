@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界杯预测报告 — 6月24日</title>
+<style>
+:root {
+  --bg: #0f1117; --card: #1a1d27; --card2: #212433;
+  --border: #2a2d3a; --text: #e1e4ed; --text2: #8b8fa7;
+  --green: #00c853; --red: #ff3d5a; --yellow: #ffc107;
+  --blue: #448aff; --orange: #ff9100; --accent: #7c4dff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px; }
+.container { max-width: 1320px; margin:0 auto; }
+.header { text-align: center; padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.header h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, #7c4dff, #448aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+.header .subtitle { color: var(--text2); font-size: 0.95rem; }
+.header .meta { display: flex; justify-content: center; gap: 24px; margin-top: 16px; font-size: 0.85rem; color: var(--text2); }
+.header .badge { display: inline-block; background: rgba(124,77,255,0.15); color: #b39dff; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+.match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); gap: 20px; }
+.match-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.card-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border); background: var(--card2); }
+.card-header .time { font-size: 0.8rem; color: var(--text2); }
+.card-header .group { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.gap-badge { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; }
+.gap-big { background: rgba(255,145,0,0.15); color: #ff9100; }
+.gap-extreme { background: rgba(255,61,90,0.15); color: #ff3d5a; }
+.gap-moderate { background: rgba(255,193,7,0.15); color: #ffc107; }
+.teams-row { display: flex; align-items: center; justify-content: center; padding: 24px; gap: 16px; }
+.team { text-align: center; flex: 1; }
+.team .flag { font-size: 2.8rem; }
+.team .name { font-size: 1.1rem; font-weight: 700; margin-top: 4px; }
+.team .rank { font-size: 0.75rem; color: var(--text2); }
+.vs { font-size: 1.2rem; font-weight: 700; color: var(--text2); padding: 0 12px; }
+.prediction-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 24px 16px; }
+.pred-label { font-size: 0.85rem; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+.pred-home { background: rgba(0,200,83,0.15); color: #00c853; }
+.pred-away { background: rgba(68,138,255,0.15); color: #448aff; }
+.conf-ring { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; border: 3px solid; }
+.conf-high { border-color: #00c853; color: #00c853; background: rgba(0,200,83,0.08); }
+.conf-mid { border-color: #ffc107; color: #ffc107; background: rgba(255,193,7,0.08); }
+.score-section { padding: 16px 24px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+.score-section .section-title { font-size: 0.78rem; color: var(--text2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+.score-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.score-chip { font-size: 0.85rem; padding: 6px 12px; border-radius: 8px; background: var(--card2); border: 1px solid var(--border); text-align: center; min-width: 72px; }
+.score-chip.top { border-color: var(--accent); background: rgba(124,77,255,0.1); font-weight: 700; }
+.score-chip .prob { font-size: 0.7rem; color: var(--text2); display: block; }
+.prob-triple { display: flex; gap: 8px; margin-top: 10px; }
+.prob-bar-wrap { flex:1; position:relative; height:28px; background:var(--card2); border-radius:6px; overflow:hidden; text-align:center; font-size:0.78rem; font-weight:600; line-height:28px; }
+.prob-bar-wrap .fill { position:absolute; left:0; top:0; bottom:0; border-radius:6px; opacity:0.25; }
+.fill-home { background:#00c853; } .fill-draw { background:#ffc107; } .fill-away { background:#448aff; }
+.prob-bar-wrap span { position:relative; z-index:1; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 24px 16px; }
+.stat-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; padding: 6px 10px; background: var(--card2); border-radius: 6px; }
+.stat-label { color: var(--text2); } .stat-val { font-weight: 600; } .stat-val.warn { color: #ff9100; }
+.signals { padding: 12px 24px 16px; border-top: 1px solid var(--border); }
+.signal-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; padding: 3px 0; }
+.warnings { padding: 8px 24px 14px; }
+.warning-item { font-size: 0.78rem; color: var(--text2); padding: 2px 0; padding-left: 14px; position: relative; }
+.warning-item::before { content:'·'; position:absolute; left:4px; color:var(--text2); }
+.decision-path { padding: 12px 24px; background: rgba(124,77,255,0.06); border-top: 1px solid var(--border); font-size: 0.82rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.decision-path .path-num { display:inline-flex; align-items:center; justify-content:center; width:26px;height:26px; border-radius:50%; background:var(--accent); color:#fff; font-size:0.75rem; font-weight:700; flex-shrink:0; }
+.decision-path .arrow { color: var(--text2); }
+.decision-path .result { font-weight: 700; color: var(--accent); }
+
+/* Betting Section */
+.betting-section { margin-top: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.betting-section h3 { padding: 16px 24px; font-size: 0.95rem; border-bottom: 1px solid var(--border); background: var(--card2); }
+.betting-section table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.betting-section th { text-align: left; padding: 12px 16px; color: var(--text2); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--card2); }
+.betting-section td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.betting-section tr:last-child td { border-bottom: none; }
+.bet-rec { background: rgba(0,200,83,0.06); }
+.bet-rec td { font-weight: 600; }
+
+.summary-table { margin-top: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.summary-table h3 { padding: 16px 24px; font-size: 0.95rem; border-bottom: 1px solid var(--border); background: var(--card2); }
+.summary-table table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.summary-table th { text-align: left; padding: 12px 16px; color: var(--text2); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--card2); }
+.summary-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.summary-table tr:last-child td { border-bottom: none; }
+
+.note-box { margin-top: 24px; padding: 16px 24px; background: rgba(255,145,0,0.06); border: 1px solid rgba(255,145,0,0.2); border-radius: 12px; font-size: 0.82rem; color: var(--text2); }
+.note-box strong { color: #ff9100; }
+
+@media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>🌍 世界杯预测报告</h1>
+  <div class="subtitle">V3.34 · 决策树11路径 · 回测 28/31=90.3% · 术语修复</div>
+  <div class="meta">
+    <span>📅 2026年6月24日 (周三)</span>
+    <span>🕐 数据更新 21:13 CST</span>
+    <span class="badge">4场 · MD2 K/L组</span>
+  </div>
+</div>
+
+<div class="match-grid">
+
+<!-- ====== 葡萄牙 vs 乌兹别克斯坦 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div>
+      <span class="time">🕐 01:00 北京时间</span>
+      <div class="group">K组 · MD2</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇺🇸 波士顿 · 天然草 · 24°C</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">🇵🇹</div><div class="name">葡萄牙</div><div class="rank">FIFA #5 · 状态 4.8</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">🇺🇿</div><div class="name">乌兹别克斯坦</div><div class="rank">FIFA #50 · 状态 8.1</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-home">🏠 主胜</span>
+    <div class="conf-ring conf-high">80%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">置信度</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">📊 泊松比分 · 预期进球 2.89 – 0.50</div>
+    <div class="score-grid">
+      <div class="score-chip top">2-0<span class="prob">14.4%</span></div>
+      <div class="score-chip">3-0<span class="prob">13.8%</span></div>
+      <div class="score-chip">4-0<span class="prob">10.0%</span></div>
+      <div class="score-chip">1-0<span class="prob">10.0%</span></div>
+      <div class="score-chip">2-1<span class="prob">7.2%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:83%"></div><span>主胜 82.8%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:10%"></div><span>平 10.3%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:4%"></div><span>客胜 3.9%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差45 · 身价10x</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">1.14 / 8.35 / 18.73</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val">主+7 (无过热)</span></div>
+    <div class="stat-item"><span class="stat-label">全票通过</span><span class="stat-val">96%·extreme bullish</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">原43%→调63% (让2球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 3.29 (信53%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val" style="color:#00c853">3/3 全通过</span></div>
+    <div class="stat-item"><span class="stat-label">赔率热门/资金热方</span><span class="stat-val">home/home ✅</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">🔴 96%公司全票看多·extreme | 平局PNL突出</div>
+    <div class="signal-row">🔀 葡萄牙淘汰赛路径更优(L2)·争K1避克罗地亚</div>
+    <div class="signal-row">⚠️ 赢球输盘: 约60%概率·慎追让2球盘</div>
+  </div>
+  <div class="warnings">
+    <div class="warning-item">📈 状态倒挂: 葡4.8 vs 乌8.1 (乘法过度修正)</div>
+    <div class="warning-item">🌊 熔断上跳: 70%→80% (已知V3.34缺陷)</div>
+    <div class="warning-item">🕐 欧洲主队午场高温劣势</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">⑨</span><span class="arrow">→</span>
+    <span>BIG + 无过热</span><span class="arrow">→</span>
+    <span>实力优先</span><span class="arrow">→</span>
+    <span>三条件全通过</span><span class="arrow">→</span>
+    <span class="result">热门胜</span>
+  </div>
+</div>
+
+<!-- ====== 英格兰 vs 加纳 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div>
+      <span class="time">🕐 04:00 北京时间</span>
+      <div class="group">L组 · MD2</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-extreme">EXTREME</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇺🇸 堪萨斯城 · 天然草 · 28°C</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div><div class="name">英格兰</div><div class="rank">FIFA #4 · 状态 10.0</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">🇬🇭</div><div class="name">加纳</div><div class="rank">FIFA #73 · 状态 6.3</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-home">🏠 主胜 (实力碾压)</span>
+    <div class="conf-ring conf-mid">70%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">准EXTREME</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">⚡ 碾压指数0.81>0.80 → 跳过泊松·直接实力预测</div>
+    <div style="font-size:0.85rem;color:var(--text2);padding:8px 0">
+      排名差<b>69</b> · 身价比<b>7x</b> · 全票98%看多
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差69 · 身价7x</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">1.18 / 7.12 / 16.47</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val">客+16 (无过热)</span></div>
+    <div class="stat-item"><span class="stat-label">全票通过</span><span class="stat-val">98%·extreme bullish</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">原38%→调72% (让2球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">中立 (EXTREME)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">2/3 (b)未过</span></div>
+    <div class="stat-item"><span class="stat-label">赔率热门/资金热方</span><span class="stat-val warn">home/away ⚠️</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">⚡ 碾压指数0.81 → EXTREME碾压路径 | 加纳威胁4.13</div>
+    <div class="signal-row">⚠️ 资金热方=加纳(away) ≠ 赔率热门=英格兰</div>
+    <div class="signal-row">🔀 加纳淘汰赛路径更优(K2)·战意9.0 > 英格兰7.8</div>
+  </div>
+  <div class="warnings">
+    <div class="warning-item">📐 穿盘率跃升: 38%→72% (+34pp·V3.34最严重跃升)</div>
+    <div class="warning-item">🔴 加纳有安东尼(€50M)等攻击手·威胁4.13</div>
+    <div class="warning-item">碾压指数0.81刚好过0.80阈值·临界决策</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">⑥</span><span class="arrow">→</span>
+    <span>EXTREME + 碾压0.81</span><span class="arrow">→</span>
+    <span>跳过泊松</span><span class="arrow">→</span>
+    <span>实力预测</span><span class="arrow">→</span>
+    <span class="result">热门胜</span>
+  </div>
+</div>
+
+<!-- ====== 巴拿马 vs 克罗地亚 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div>
+      <span class="time">🕐 07:00 北京时间</span>
+      <div class="group">L组 · MD2</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-moderate">MODERATE</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇺🇸 休斯顿 · 室内 · 22°C</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">🇵🇦</div><div class="name">巴拿马</div><div class="rank">FIFA #40 · 状态 4.8</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">🇭🇷</div><div class="name">克罗地亚</div><div class="rank">FIFA #17 · 状态 10.0</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-away">🛫 客胜</span>
+    <div class="conf-ring conf-mid">63%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">置信度</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">📊 泊松比分 · 预期进球 0.50 – 2.07</div>
+    <div class="score-grid">
+      <div class="score-chip top">0-2<span class="prob">16.1%</span></div>
+      <div class="score-chip">0-1<span class="prob">15.5%</span></div>
+      <div class="score-chip">0-3<span class="prob">11.1%</span></div>
+      <div class="score-chip">1-1<span class="prob">8.6%</span></div>
+      <div class="score-chip">0-0<span class="prob">8.3%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:8%"></div><span>主胜 7.6%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:18%"></div><span>平 17.9%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:74%"></div><span>客胜 73.8%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差23 · 身价8x</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">6.77 / 4.36 / 1.48</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val warn">客-22 (真过热)</span></div>
+    <div class="stat-item"><span class="stat-label">全票通过</span><span class="stat-val">否 (53.8%)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">原35%→调49% (让1球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 2.72 (信55%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">2/3 (a)未过</span></div>
+    <div class="stat-item"><span class="stat-label">赔率热门/资金热方</span><span class="stat-val">away/away ✅</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">⭐ 最佳投注价值: 客胜@1.48 | 中场碾压3.0</div>
+    <div class="signal-row">⚠️ 共识急剧翻转: -60%→+19% (79pp) · 信号不可靠</div>
+    <div class="signal-row">🏥 克罗地亚中度伤病影响 | 巴拿马0威胁</div>
+  </div>
+  <div class="warnings">
+    <div class="warning-item">📈 克罗地亚状态10.0触顶 (对手#13·乘法过度)</div>
+    <div class="warning-item">🏟️ 室内场馆影响克罗地亚传控节奏</div>
+    <div class="warning-item">🎯 战术克制: -8/10 (巴拿马缺控球)</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">④</span><span class="arrow">→</span>
+    <span>MOD + 真过热</span><span class="arrow">→</span>
+    <span>无进攻威胁(0.0)</span><span class="arrow">→</span>
+    <span>实力优先</span><span class="arrow">→</span>
+    <span class="result">热门胜</span>
+  </div>
+</div>
+
+<!-- ====== 哥伦比亚 vs 民主刚果 ====== -->
+<div class="match-card">
+  <div class="card-header">
+    <div>
+      <span class="time">🕐 10:00 北京时间</span>
+      <div class="group">K组 · MD2</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="font-size:0.78rem;color:var(--text2)">🇺🇸 洛杉矶 · 室内 · 22°C</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">🇨🇴</div><div class="name">哥伦比亚</div><div class="rank">FIFA #7 · 状态 6.3</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">🇨🇩</div><div class="name">刚果(金)</div><div class="rank">FIFA #40 · 状态 8.8</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-home">🏠 主胜</span>
+    <div class="conf-ring conf-high">74%</div>
+    <span style="font-size:0.82rem;color:var(--text2)">置信度</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">📊 泊松比分 · 预期进球 3.07 – 0.50</div>
+    <div class="score-grid">
+      <div class="score-chip top">3-0<span class="prob">13.9%</span></div>
+      <div class="score-chip">2-0<span class="prob">13.6%</span></div>
+      <div class="score-chip">4-0<span class="prob">10.7%</span></div>
+      <div class="score-chip">1-0<span class="prob">8.9%</span></div>
+      <div class="score-chip">3-1<span class="prob">7.0%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:84%"></div><span>主胜 83.7%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:9%"></div><span>平 9.1%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:3%"></div><span>客胜 3.4%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力差距</span><span class="stat-val">排名差33 · 身价3x</span></div>
+    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">1.53 / 3.98 / 6.67</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val warn">🔥主+32 (真过热)</span></div>
+    <div class="stat-item"><span class="stat-label">全票通过</span><span class="stat-val">83%·strong bearish</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">原36%→调58% (让1球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">小球 2.29 (信60%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">1/3 (a)(b)未过</span></div>
+    <div class="stat-item"><span class="stat-label">赔率热门/资金热方</span><span class="stat-val">home/home ✅</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">⭐ 最佳投注价值: 主胜@1.53 | 中场2.5碾压</div>
+    <div class="signal-row">📚 dimension12降级: hot=19<20 → 假过热·实力优先</div>
+    <div class="signal-row">⚠️ 全票bearish: 83%公司看空主胜(赔率上升) vs 模型看多</div>
+  </div>
+  <div class="warnings">
+    <div class="warning-item">📈 状态倒挂: 哥6.3 vs 刚8.8 (刚果对手#18强)</div>
+    <div class="warning-item">🔺 赢球输盘: 约52%概率·慎追让1球盘</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">⑪</span><span class="arrow">→</span>
+    <span>BIG + 假过热</span><span class="arrow">→</span>
+    <span>d12否定真过热</span><span class="arrow">→</span>
+    <span>实力优先</span><span class="arrow">→</span>
+    <span class="result">热门胜</span>
+  </div>
+</div>
+
+</div><!-- /match-grid -->
+
+<!-- Summary Table -->
+<div class="summary-table">
+  <h3>📋 6月24日 四场预测总览</h3>
+  <table>
+    <thead>
+      <tr><th>时间</th><th>组</th><th>对阵</th><th>差距</th><th>路径</th><th>预测</th><th>最可能比分</th><th>信</th><th>关键信号</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01:00</td><td>K</td>
+        <td>🇵🇹 葡萄牙 vs 乌兹别克 🇺🇿</td>
+        <td><span class="gap-badge gap-big">BIG</span></td>
+        <td style="font-size:0.78rem">⑨ 实力优先</td>
+        <td><span class="pred-label pred-home">主胜</span></td>
+        <td>2-0 (14.4%)</td>
+        <td><b style="color:#00c853">80%</b></td>
+        <td style="font-size:0.78rem">96%全票·三条件全过·平局PNL突出</td>
+      </tr>
+      <tr>
+        <td>04:00</td><td>L</td>
+        <td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 英格兰 vs 加纳 🇬🇭</td>
+        <td><span class="gap-badge gap-extreme">EXT</span></td>
+        <td style="font-size:0.78rem">⑥ 碾压指数</td>
+        <td><span class="pred-label pred-home">主胜</span></td>
+        <td>—</td>
+        <td><b style="color:#ffc107">70%</b></td>
+        <td style="font-size:0.78rem">碾压0.81·98%全票·穿盘72%虚高·术语冲突</td>
+      </tr>
+      <tr>
+        <td>07:00</td><td>L</td>
+        <td>🇵🇦 巴拿马 vs 克罗地亚 🇭🇷</td>
+        <td><span class="gap-badge gap-moderate">MOD</span></td>
+        <td style="font-size:0.78rem">④ 实力优先</td>
+        <td><span class="pred-label pred-away">客胜</span></td>
+        <td>0-2 (16.1%)</td>
+        <td><b style="color:#ffc107">63%</b></td>
+        <td style="font-size:0.78rem">⭐最佳价值@1.48·中场碾压·共识翻转79pp</td>
+      </tr>
+      <tr>
+        <td>10:00</td><td>K</td>
+        <td>🇨🇴 哥伦比亚 vs 刚果(金) 🇨🇩</td>
+        <td><span class="gap-badge gap-big">BIG</span></td>
+        <td style="font-size:0.78rem">⑪ 假过热</td>
+        <td><span class="pred-label pred-home">主胜</span></td>
+        <td>3-0 (13.9%)</td>
+        <td><b style="color:#00c853">74%</b></td>
+        <td style="font-size:0.78rem">⭐最佳价值@1.53·d12降级·全票bearish逆势</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Betting Advice -->
+<div class="betting-section">
+  <h3>🎯 200元体彩投注建议</h3>
+  <table>
+    <thead>
+      <tr><th>类型</th><th>投注内容</th><th style="text-align:right">金额</th><th style="text-align:right">赔率</th><th style="text-align:right">预期回报</th></tr>
+    </thead>
+    <tbody>
+      <tr class="bet-rec"><td>⭐ 胜负串关</td><td>克罗地亚胜 × 哥伦比亚胜 2串1</td><td style="text-align:right">80元</td><td style="text-align:right">2.26</td><td style="text-align:right;color:#00c853">~181元</td></tr>
+      <tr class="bet-rec"><td>⭐ 胜负单场</td><td>哥伦比亚胜</td><td style="text-align:right">40元</td><td style="text-align:right">1.53</td><td style="text-align:right">~61元</td></tr>
+      <tr class="bet-rec"><td>进球数</td><td>哥伦比亚 3球</td><td style="text-align:right">30元</td><td style="text-align:right">3.50</td><td style="text-align:right">~105元</td></tr>
+      <tr class="bet-rec"><td>进球数</td><td>巴拿马vs克罗地亚 2球</td><td style="text-align:right">30元</td><td style="text-align:right">3.50</td><td style="text-align:right">~105元</td></tr>
+      <tr class="bet-rec"><td>进球数</td><td>葡萄牙 3球</td><td style="text-align:right">20元</td><td style="text-align:right">3.30</td><td style="text-align:right">~66元</td></tr>
+      <tr style="border-top:2px solid var(--border)"><td colspan="2"><b>合计</b></td><td style="text-align:right"><b>200元</b></td><td colspan="2" style="color:var(--accent)">全中 ~518元 · 仅胜负 ~242元</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note-box">
+  <strong>⚠️ V3.34 已知缺陷提示</strong><br>
+  ① 穿盘率被叙事因子虚高(实际应锚定原始值±15pp) · ② 状态评分乘法过度(弱队对手强则虚高) · ③ 熔断方向错误(模型低于市场时不应上跳) · ④ 大小球与泊松背离。<br>
+  <strong>本报告仅采纳胜负方向，回避让球盘和大小球。进球数投注基于泊松最可能比分。</strong>
+</div>
+
+<div style="text-align:center;padding:32px 0;color:var(--text2);font-size:0.78rem">
+  V3.34 · 决策树11路径 · 术语修复 · 数据源: 500.com XLS + 必发 + 竞彩 · 更新于 2026-06-23 21:13 CST · <a href="group_predictions.html" style="color:#b39dff">📊 12组排名预测</a> · <a href="predictions_june23.html" style="color:#b39dff">📅 6月23日预测</a>
+</div>
+
+</div>
+</body>
+</html>

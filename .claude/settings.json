@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(sed -i '105,112d' \"C:/Users/A/PyCharmMiscProject/xls_analyzer_fixed.py\")",
+      "Bash(PYTHONIOENCODING=utf-8 python -c ' *)",
+      "Bash(powershell -Command ' *)",
+      "Bash(PYTHONIOENCODING=utf-8 python \"download_500_xls.py\" --all)",
+      "Bash(PYTHONIOENCODING=utf-8 python \"risk_score.py\")",
+      "Bash(PYTHONIOENCODING=utf-8 python \"p2_enhancements.py\")",
+      "Read(//d//**)",
+      "Read(//c/Users/A/.claude/**)",
+      "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && ls -la opponent_db.py pre_match_report.py config.py backtest_runner.py \"d:/hyji/预测模型V1.0/CLAUDE.md\" 2>/dev/null && echo \"---\" && stat opponent_db.py pre_match_report.py config.py backtest_runner.py --format=\"%n: modified %y\" 2>/dev/null)",
+      "Read(//d/hyji/预测模型V1.0/**)",
+      "Bash(python -c \"import py_compile; py_compile.compile\\('config.py', doraise=True\\); print\\('✅ config.py 语法OK'\\)\")",
+      "Bash(git stash *)",
+      "Bash(grep -n \"^}\\\\]\" recent_form.py)",
+      "Bash(awk 'NR>=49 && NR<=220 && /^[a-z]/' recent_form.py)",
+      "Bash(python -c \"import sys; lines = open\\('pre_match_report.py', 'r', encoding='utf-8'\\).readlines\\(\\); [sys.stdout.write\\(f'{i+1}: {len\\(l\\)-len\\(l.lstrip\\(\\)\\)}sp: {l.rstrip\\(\\)[:70]}\\\\n'\\) for i, l in enumerate\\(lines[948:960]\\)]; print\\('---'\\); [sys.stdout.write\\(f'{i+1}: {len\\(l\\)-len\\(l.lstrip\\(\\)\\)}sp: {l.rstrip\\(\\)[:70]}\\\\n'\\) for i, l in enumerate\\(lines[1027:1035]\\)]\")",
+      "Bash(ls -la D:/阿根廷*.xls D:/法国*.xls D:/奥地利*.xls D:/伊拉克*.xls D:/挪威*.xls D:/塞内加尔*.xls D:/约旦*.xls D:/阿尔及利亚*.xls 2>/dev/null | head -40)",
+      "Bash(ls -lt D:/*.xls 2>/dev/null | grep -iE \"阿根廷|奥地利|法国|伊拉克|挪威|塞内加尔|约旦|阿尔及\" | head -40)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(f'{k}: xls_id={v.get\\(\\\\\"xls_id\\\\\",\\\\\"?\\\\\"\\)}'\\) for k,v in d.get\\('matches',{}\\).items\\(\\)]\")",
+      "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june23.html\")",
+      "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\group_predictions.html\")",
+      "Bash(schtasks /query /fo LIST /v)",
+      "Bash(ls -lt D:/英格兰* 2>/dev/null)",
+      "Bash(awk -F: '{if \\($1+0 <= 2280 && $1+0 >= 2080\\) print}')",
+      "Bash(awk -F: '{if \\($1+0 > 946\\) print; if \\($1+0 > 2200\\) exit}')",
+      "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june24.html\")"
+    ]
+  }
+}

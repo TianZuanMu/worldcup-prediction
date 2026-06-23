@@ -1,0 +1,90 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.marca.com)",
+      "WebFetch(domain:rmcsport.bfmtv.com)",
+      "Bash(PYTHONIOENCODING=utf-8 python *)",
+      "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && PYTHONIOENCODING=utf-8 python *)",
+      "Bash(ls *)",
+      "Bash(head *)",
+      "Bash(grep *)",
+      "Bash(powershell *)",
+      "Bash(ls -la D:/*科特迪瓦*厄瓜多尔* 2>/dev/null | head -35; echo \"===\"; ls -la D:/*厄瓜多尔*科特迪瓦* 2>/dev/null | head -5)",
+      "Read(//d//**)",
+      "Bash(ls -la *西班牙* *佛得角* *Spain* *Cape*)",
+      "Bash(ls -la D:/*西班牙* D:/*佛得角*)",
+      "Bash(ls -la worldcup_odds_*.csv odds_trend_analysis_text.csv)",
+      "Bash(awk -F',' '{print $5\",\"$6\",\"$7\",\"$9\",\"$10\",\"$12}')",
+      "Bash(sort -t',' -k4 -rn)",
+      "WebFetch(domain:odds.500.com)",
+      "WebFetch(domain:www.bfindex.com)",
+      "Bash(python -c \"import requests; print\\('requests:', requests.__version__\\)\")",
+      "Bash(python -c \"from bs4 import BeautifulSoup; print\\('bs4: OK'\\)\")",
+      "Bash(python -c \"import playwright; print\\('playwright: OK'\\)\")",
+      "Bash(python -c \"import selenium; print\\('selenium: OK'\\)\")",
+      "Bash(pip list *)",
+      "Bash(python -c ' *)",
+      "Bash(python -m playwright install chromium)",
+      "Bash(python -c \"from playwright.sync_api import sync_playwright; print\\('Playwright OK'\\)\")",
+      "Bash(dir \"%USERPROFILE%\\\\AppData\\\\Local\\\\ms-playwright\")",
+      "Bash(dir /b betfair_data\\\\荷兰*)",
+      "Bash(ls -la D:/*.xls 2>/dev/null | head -30)",
+      "Bash(ls -la D:/*.xls 2>/dev/null | wc -l)",
+      "Bash(ls -la D:/*法国* 2>/dev/null)",
+      "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && echo \"=== XLS files ===\" && ls -la D:/ | grep -iE \"德国|库拉索|荷兰|日本|科特迪瓦|厄瓜多尔|瑞典|突尼斯|Germany|Netherlands|Japan|Sweden|Tunisia\" 2>/dev/null | head -20 && echo \"=== Betfair data ===\" && ls betfair_data/ 2>/dev/null | grep -iE \"德国|库拉索|荷兰|日本|科特迪瓦|厄瓜多尔|瑞典|突尼斯\" | head -20 && echo \"=== Backtest DB ===\" && ls backtest/ 2>/dev/null && echo \"=== Check existing odds data ===\" && head -2 worldcup_odds_*.csv 2>/dev/null | grep -iE \"Germany|Netherlands|Japan|Sweden\" | head -5)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); s=d['snapshots'][-1]; print\\(f'odds: {s[\\\\\"odds\\\\\"]} heat: {s[\\\\\"betfair\\\\\"][\\\\\"home_heat\\\\\"]}/{s[\\\\\"betfair\\\\\"][\\\\\"draw_heat\\\\\"]}/{s[\\\\\"betfair\\\\\"][\\\\\"away_heat\\\\\"]}'\\)\")",
+      "Bash(ls D:/*.xls 2>/dev/null | head -20)",
+      "Bash(ls D:/*.xls 2>/dev/null | sed 's/ \\(.*//' | sort -u | head -40)",
+      "Bash(ls \"D:/\" | grep -i \"葡萄牙\\\\|刚果\\\\|portugal\\\\|congo\" 2>&1; echo \"---\"; ls \"D:/\" | wc -l)",
+      "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && echo \"=== match_context.py uses ===\" && grep \"刚果\" match_context.py && echo && echo \"=== fifa_rank_db.py has ===\" && grep \"刚果\" fifa_rank_db.py && echo && echo \"=== XLS files on disk ===\" && ls \"D:/\" | grep \"刚果\" | head -3 && echo && echo \"=== betfair_data files ===\" && ls betfair_data/ | grep \"刚果\")",
+      "Bash(gh --version)",
+      "Bash(winget install *)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" --version)",
+      "Read(//c/Program Files/GitHub CLI/**)",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" auth status)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" auth login --hostname github.com --web)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" repo create TianZuanMu/worldcup-prediction --public --source=. --remote=origin --description=\"2026世界杯预测模型 V3.4 | 48队 | 12维度 | 泊松比分 | 大小球联动\")",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" repo list TianZuanMu --limit 10)",
+      "Bash(git commit *)",
+      "Bash(git branch *)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" repo edit TianZuanMu/worldcup-prediction --default-branch main)",
+      "Bash(git push *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && echo \"=== 最新XLS文件 ===\" && ls -lt D:/*.xls 2>/dev/null | head -10 && echo \"\" && echo \"=== 最新Betfair快照 ===\" && ls -lt betfair_data/*.json 2>/dev/null | head -10 && echo \"\" && echo \"=== 最新赔率快照 ===\" && ls -lt worldcup_odds_*.csv 2>/dev/null | head -3 && echo \"\" && echo \"=== 赔率趋势CSV ===\" && ls -lt odds_trend_analysis_text.csv 2>/dev/null && wc -l odds_trend_analysis_text.csv 2>/dev/null)",
+      "Bash(schtasks /query /fo LIST)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" extension list)",
+      "Bash(schtasks /query /tn \"AutoFetch\" /fo LIST)",
+      "Bash(schtasks /query /tn \"OddsFetch\" /fo LIST)",
+      "Bash(cmd /c \"schtasks /query /tn AutoFetch 2>&1\")",
+      "Bash(cmd /c \"schtasks /query /tn OddsFetch 2>&1\")",
+      "Bash(powershell -Command \"Get-ScheduledTaskInfo -TaskName 'AutoFetch' | Select LastRunTime, NextRunTime, LastTaskResult\" 2>&1 && echo \"---\" && ls -lt D:/美国VS澳大利亚*让球*.xls 2>/dev/null | head -3)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(f'{k}: {v}'\\) for k,v in d.get\\('matches',{}\\).items\\(\\) if '美国' in k or '苏格兰' in k or '巴西' in k or '土耳其' in k]\")",
+      "Bash(ls -lt D:/美国VS澳大利亚*让球* 2>/dev/null | head -3 && echo \"---\" && ls -lt D:/苏格兰VS摩洛哥*让球* 2>/dev/null | head -3)",
+      "Bash(ls -lt D:/巴西VS海地* 2>/dev/null)",
+      "Bash(sed -i '812s/^        parts/            parts/' opponent_db.py)",
+      "Bash(sed -i '813s/^        if recent/            if recent/' opponent_db.py)",
+      "Bash(sed -i '814s/^        if old/            if old/' opponent_db.py)",
+      "Bash(sed -i '815s/^        fail_reasons/            fail_reasons/' opponent_db.py)",
+      "Bash(\"C:/Program Files/GitHub CLI/gh.exe\" repo sync)",
+      "Bash(rm -f opponent_db_data.txt)",
+      "Bash(git rm *)",
+      "Bash(git checkout *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '✅'"
+          }
+        ]
+      }
+    ]
+  }
+}
