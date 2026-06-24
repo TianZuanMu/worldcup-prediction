@@ -1,6 +1,6 @@
-# 世界杯预测模型 V3.40 (回测 34/44=77.3%·大小球24/36=66.7%)
+# 世界杯预测模型 V3.41 (回测 34/44=77.3%·大小球24/36=66.7%)
 
-> 📅 2026-06-24 · 球员DB 1250人/48队 · 决策树11路径 · 熔断方向性修复·市场过热泡沫检测
+> 📅 2026-06-25 · 球员DB 1250人/48队 · 决策树11路径 · 诱盘检测·战意语义修复·竞彩背离
 
 ## 环境与快速开始
 
@@ -49,6 +49,12 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 | 状态分上限 | **10.0** | V3.17 |
 | 实力豁免精英拦截 | **对手FW≥35M→豁免不生效** | V3.29 |
 | 伤病决策树影响 | **确认缺阵→攻击/防守评分×0.82** | V3.30 |
+| 诱盘严重阈值 | **≥70** | 强制降信-15% 🆕 V3.41 |
+| 诱盘中度阈值 | **≥40** | 警告+降信-10% 🆕 V3.41 |
+| 诱盘轻度阈值 | **≥20** | 注意信号可靠性-5% 🆕 V3.41 |
+| 竞彩背离触发 | **差>5%+竞彩逆势** | 非商业机构反向操作 🆕 V3.41 |
+| Pinnacle偏离触发 | **>15%** | 最敏锐庄家异常 🆕 V3.41 |
+| 庄家亏损触发 | **>1M** | PnL-赔率矛盾检测 🆕 V3.41 |
 
 ## 核心规则
 
@@ -140,7 +146,7 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 **核心**: `pre_match_report.py` · `v24_optimization.py` · `config.py` · `xls_reader_xlrd.py`
 **评分**: `team_ratings.py` · `compute_ratings.py` · `midfield_quality.py` · `opponent_db.py`
 **维度**: `match_context.py` · `recent_form.py` · `head_to_head.py` · `referee_analysis.py` · `weather_tracking.py` · `lineup_correction.py` · `knockout_motivation.py`
-**V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py`
+**V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py` 🆕
 **自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py` 🆕
 **数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json`
 
@@ -176,6 +182,29 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V3.38** | 06-24 | 🆕 退盘分级权重(>8%→severe+12·4-8%→moderate+8)·一致性加成·退盘优先规则 |
 | **V3.39** | 06-24 | 🆕 分段线性插值高信惩罚(锚点80%×1.0→90%×0.82→100%×0.75)·交叉验证/风险调制 |
 | **V3.40** | 06-24 | 🆕 熔断方向性修复·市场>模型时禁止向上修正·市场过热泡沫检测(>30点→🚨) |
+| **V3.41** | 06-25 | 🆕 诱盘检测·6维度评分·竞彩背离·PnL矛盾·叙事-资金背离·motivation语义修复 |
+
+## V3.41 诱盘检测 + motivation修复 (06-25)
+
+### 诱盘检测 (`trap_odds_detection.py`) 🆕
+
+6维度加权评分, 不改变预测方向, 仅调制置信度(-15%~+5%):
+
+| 信号 | 权重 | 检测逻辑 |
+|------|:--:|------|
+| 竞彩官方背离 | 25% | 竞彩逆势降赔 vs 45+家公司升赔 |
+| PnL-赔率矛盾 | 25% | 庄家在某方亏>1M + 该方赔率上升 |
+| 大资金-赔率背离 | 20% | 必发量急升>500K + 赔率上升>10% |
+| Pinnacle极端偏离 | 15% | Pinnacle变动偏离市场>15% |
+| 叙事-资金矛盾 | 10% | "平局出线"叙事 + 平局热度降>15点 |
+| 亚盘水位矛盾 | 5% | 降盘升水 or 升盘升水 → 诱盘模式 |
+
+**回测效果**: 6/48场触发诱盘·moderate级别2场均正确·mild级别4场中3场方向正确
+
+### motivation语义修复 (`knockout_motivation.py`)
+
+- `avoidance_bonus` pos2逻辑修复: `alt_path_better=True`含义为"争第一路径更优"→ 给争胜动力+1.5(原+1.0误为"维持第二")
+- 报告文案修正: "淘汰赛路径更优"→"争第一可获更优路径"
 
 ## V3.35 回测 (34/44=77.3%, 含6月24日4场)
 
