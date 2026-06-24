@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界杯预测报告 — 6月25日</title>
+<style>
+:root {
+  --bg: #0f1117; --card: #1a1d27; --card2: #212433;
+  --border: #2a2d3a; --text: #e1e4ed; --text2: #8b8fa7;
+  --green: #00c853; --red: #ff3d5a; --yellow: #ffc107;
+  --blue: #448aff; --orange: #ff9100; --accent: #7c4dff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px; }
+.container { max-width: 1320px; margin:0 auto; }
+.header { text-align: center; padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.header h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, #7c4dff, #448aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+.header .subtitle { color: var(--text2); font-size: 0.95rem; }
+.header .meta { display: flex; justify-content: center; gap: 24px; margin-top: 16px; font-size: 0.85rem; color: var(--text2); }
+.header .badge { display: inline-block; background: rgba(124,77,255,0.15); color: #b39dff; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+.match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); gap: 20px; }
+.match-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.card-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--border); background: var(--card2); }
+.card-header .time { font-size: 0.8rem; color: var(--text2); }
+.card-header .group { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.gap-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; }
+.gap-big { background: rgba(255,145,0,0.15); color: #ff9100; }
+.gap-extreme { background: rgba(255,61,90,0.15); color: #ff3d5a; }
+.gap-moderate { background: rgba(255,193,7,0.15); color: #ffc107; }
+.gap-close { background: rgba(68,138,255,0.15); color: #448aff; }
+.teams-row { display: flex; align-items: center; justify-content: center; padding: 24px; gap: 16px; }
+.team { text-align: center; flex: 1; }
+.team .flag { font-size: 2.4rem; }
+.team .name { font-size: 1.05rem; font-weight: 700; margin-top: 4px; }
+.team .rank { font-size: 0.72rem; color: var(--text2); }
+.vs { font-size: 1.1rem; font-weight: 700; color: var(--text2); padding: 0 12px; }
+.prediction-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 24px 14px; }
+.pred-label { font-size: 0.82rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; }
+.pred-home { background: rgba(0,200,83,0.15); color: #00c853; }
+.pred-away { background: rgba(68,138,255,0.15); color: #448aff; }
+.pred-upset { background: rgba(255,61,90,0.15); color: #ff3d5a; }
+.conf-ring { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; border: 3px solid; }
+.conf-high { border-color: #00c853; color: #00c853; background: rgba(0,200,83,0.08); }
+.conf-mid { border-color: #ffc107; color: #ffc107; background: rgba(255,193,7,0.08); }
+.conf-low { border-color: #ff3d5a; color: #ff3d5a; background: rgba(255,61,90,0.08); }
+.score-section { padding: 14px 24px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.15); }
+.score-section .section-title { font-size: 0.75rem; color: var(--text2); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; }
+.score-grid { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.score-chip { font-size: 0.82rem; padding: 5px 10px; border-radius: 8px; background: var(--card2); border: 1px solid var(--border); text-align: center; min-width: 65px; }
+.score-chip.top { border-color: var(--accent); background: rgba(124,77,255,0.1); font-weight: 700; }
+.prob-triple { display: flex; gap: 6px; margin-top: 8px; }
+.prob-bar-wrap { flex:1; position:relative; height:24px; background:var(--card2); border-radius:5px; overflow:hidden; text-align:center; font-size:0.75rem; font-weight:600; line-height:24px; }
+.prob-bar-wrap .fill { position:absolute; left:0; top:0; bottom:0; border-radius:5px; opacity:0.25; }
+.fill-home { background:#00c853; } .fill-draw { background:#ffc107; } .fill-away { background:#448aff; }
+.prob-bar-wrap span { position:relative; z-index:1; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 24px 14px; }
+.stat-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; padding: 5px 8px; background: var(--card2); border-radius: 5px; }
+.stat-label { color: var(--text2); } .stat-val { font-weight: 600; } .stat-val.warn { color: #ff9100; } .stat-val.red { color: #ff3d5a; }
+.signals { padding: 10px 24px 14px; border-top: 1px solid var(--border); }
+.signal-row { font-size: 0.78rem; padding: 2px 0; }
+.warnings { padding: 6px 24px 12px; }
+.warning-item { font-size: 0.75rem; color: var(--text2); padding: 1px 0; padding-left: 12px; }
+.decision-path { padding: 10px 24px; background: rgba(124,77,255,0.06); border-top: 1px solid var(--border); font-size: 0.8rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.decision-path .path-num { display:inline-flex; align-items:center; justify-content:center; width:24px;height:24px; border-radius:50%; background:var(--accent); color:#fff; font-size:0.72rem; font-weight:700; flex-shrink:0; }
+.decision-path .arrow { color: var(--text2); }
+.summary-table { margin-top: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.summary-table h3 { padding: 14px 24px; font-size: 0.95rem; border-bottom: 1px solid var(--border); background: var(--card2); }
+.summary-table table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.summary-table th { text-align: left; padding: 10px 14px; color: var(--text2); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--card2); }
+.summary-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.note-box { margin-top: 24px; padding: 14px 24px; background: rgba(255,145,0,0.06); border: 1px solid rgba(255,145,0,0.2); border-radius: 12px; font-size: 0.8rem; color: var(--text2); }
+.note-box strong { color: #ff9100; }
+.kol { color: #ff3d5a; font-weight: 700; }
+@media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>世界杯预测报告 — 6月25日</h1>
+  <div class="subtitle">V3.35 · 决策树11路径 · 回测34/44=77.3% · 数据刷新21:15 CST</div>
+  <div class="meta">
+    <span>2026年6月25日 (周四)</span>
+    <span>数据更新 21:15 CST</span>
+    <span class="badge">6场 · MD3 A/B/C组</span>
+  </div>
+</div>
+
+<div class="match-grid">
+
+<!-- 瑞士VS加拿大 -->
+<div class="match-card">
+  <div class="card-header">
+    <div><span class="time">B组 MD3</span><div class="group">BMO Field · Toronto</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-moderate">MOD</span>
+      <span style="font-size:0.75rem;color:var(--text2)">22C · 双方争B1</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">CH</div><div class="name">瑞士</div><div class="rank">#19 · 333M · 7.9</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">CA</div><div class="name">加拿大</div><div class="rank">#30 · 204M · 5.4</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-upset">热门不胜</span>
+    <div class="conf-ring conf-low">55%</div>
+    <span style="font-size:0.8rem;color:var(--text2)">低置信</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">泊松比分 · xG 1.59–1.24</div>
+    <div class="score-grid">
+      <div class="score-chip top">1-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">13.9%</span></div>
+      <div class="score-chip">0-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">8.7%</span></div>
+      <div class="score-chip">1-2<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">8.6%</span></div>
+      <div class="score-chip">1-0<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">7.3%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:46%"></div><span>主 45.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:25%"></div><span>平 24.7%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:29%"></div><span>客 29.4%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力</span><span class="stat-val">排名差11 · 身价1.2x</span></div>
+    <div class="stat-item"><span class="stat-label">欧赔</span><span class="stat-val">2.39 / 3.05 / 3.25</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val red">主+43 (真过热)</span></div>
+    <div class="stat-item"><span class="stat-label">全票</span><span class="stat-val">87% bearish strong</span></div>
+    <div class="stat-item"><span class="stat-label">亚盘</span><span class="stat-val red">半球平半 降盘!</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val" style="color:#448aff">小球 2.32 (信45%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val red">1/3 加拿大有戴维等</span></div>
+    <div class="stat-item"><span class="stat-label">热方/赔率</span><span class="stat-val">home/home·XLS全面bearish</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">双方争B1避强敌 · 加拿大主场 · 亚盘12家降盘 · 平局非双方最优</div>
+    <div class="signal-row">MOD真过热+43 · 庄家血亏1.60M · XLS共识+77%看空瑞士</div>
+    <div class="signal-row">41K+15K客胜大单 · 平赔-4.6%预警 · 共识污染差20%</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">4</span><span class="arrow"></span>MOD+真过热+顶级攻击手<span class="arrow"></span><span style="color:#ff3d5a;font-weight:700">热门不胜</span>
+  </div>
+</div>
+
+<!-- 波黑VS卡塔尔 -->
+<div class="match-card">
+  <div class="card-header">
+    <div><span class="time">B组 MD3</span><div class="group">Gillette Stadium · Boston</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-close">CLOSE</span>
+      <span style="font-size:0.75rem;color:var(--text2)">24C · 双方都必须赢</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">BA</div><div class="name">波黑</div><div class="rank">#64 · 139M · 6.1</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">QA</div><div class="name">卡塔尔</div><div class="rank">#56 · 20M · 4.5</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-upset">热门不胜</span>
+    <div class="conf-ring conf-low">41%</div>
+    <span style="font-size:0.8rem;color:#ff3d5a">极低! 回避</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">泊松比分 · xG 1.50–0.60</div>
+    <div class="score-grid">
+      <div class="score-chip top">1-0<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">18.5%</span></div>
+      <div class="score-chip">2-0<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">13.8%</span></div>
+      <div class="score-chip">0-0<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">12.3%</span></div>
+      <div class="score-chip">1-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">11.0%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:59%"></div><span>主 58.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:26%"></div><span>平 26.1%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:15%"></div><span>客 14.7%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力</span><span class="stat-val">排名差8 · 身价7x · CLOSE</span></div>
+    <div class="stat-item"><span class="stat-label">欧赔</span><span class="stat-val">1.37 / 5.19 / 7.58</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val red">主+27 (真过热边缘)</span></div>
+    <div class="stat-item"><span class="stat-label">全票</span><span class="stat-val">98% bullish extreme</span></div>
+    <div class="stat-item"><span class="stat-label">亚盘</span><span class="stat-val" style="color:#00c853">半球球半 跳3档!</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 2.99 (信55%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val" style="color:#00c853">3/3 全通过</span></div>
+    <div class="stat-item"><span class="stat-label">共识污染</span><span class="stat-val red">差20%</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">XLS极端看多(共识<b>-100%</b>) vs 必发过热矛盾 · 100%一致性</div>
+    <div class="signal-row">五笔2万+大单狙击波黑 · 庄家血亏1.67M</div>
+    <div class="signal-row">CLOSE+过热热门不胜·泊松59%波黑胜 vs V2.6热方不胜·<b>模型内部矛盾最激烈</b></div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">-</span><span class="arrow"></span>CLOSE+真过热<span class="arrow"></span><span style="color:#ff3d5a;font-weight:700">热门不胜</span><span style="color:var(--text2)">·41%极低信</span>
+  </div>
+</div>
+
+<!-- 苏格兰VS巴西 -->
+<div class="match-card">
+  <div class="card-header">
+    <div><span class="time">C组 MD3</span><div class="group">Hard Rock Stadium · Miami</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="font-size:0.75rem;color:var(--text2)">30C · 巴西争C1</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">SCO</div><div class="name">苏格兰</div><div class="rank">#42 · 208M · 6.6</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">BRA</div><div class="name">巴西</div><div class="rank">#6 · 909M · 6.1</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-away">客胜</span>
+    <div class="conf-ring conf-high">77%</div>
+    <span style="font-size:0.8rem;color:var(--text2)">置信度</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">泊松比分 · xG 0.85–2.28</div>
+    <div class="score-grid">
+      <div class="score-chip top">0-2<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">11.2%</span></div>
+      <div class="score-chip">0-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">9.7%</span></div>
+      <div class="score-chip">1-2<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">9.0%</span></div>
+      <div class="score-chip">0-3<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">8.3%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:12%"></div><span>主 12.3%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:18%"></div><span>平 18.4%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:69%"></div><span>客 69.3%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力</span><span class="stat-val">排名差36 · 身价4.4x</span></div>
+    <div class="stat-item"><span class="stat-label">欧赔</span><span class="stat-val">9.75 / 5.42 / 1.31</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val" style="color:#00c853">客+13 (无过热)</span></div>
+    <div class="stat-item"><span class="stat-label">全票</span><span class="stat-val">92% bearish extreme</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">原26%调44% (让1.5球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 2.65 (信70%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val warn">1/3 苏格兰EPL多</span></div>
+    <div class="stat-item"><span class="stat-label">热方/赔率</span><span class="stat-val">away/away 同向</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">无过热 · 冷热仅+13·BIG实力碾压 · 三行一致(77%/69%/89%)</div>
+    <div class="signal-row">内马尔冲击贝利95球纪录 · 巴西中场碾压(8.0 vs 6.0) · 共识+92%</div>
+    <div class="signal-row">穿盘率仅26%·赢球输盘59% · 平局PNL突出·平局概率18%</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">9</span><span class="arrow"></span>BIG+无过热(+13)<span class="arrow"></span>实力优先<span class="arrow"></span><span style="color:#00c853;font-weight:700">热门胜</span>
+  </div>
+</div>
+
+<!-- 摩洛哥VS海地 -->
+<div class="match-card">
+  <div class="card-header">
+    <div><span class="time">C组 MD3</span><div class="group">Mercedes-Benz · Atlanta · 室内</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-extreme">EXTREME</span>
+      <span style="font-size:0.75rem;color:var(--text2)">22C · 摩洛哥争C1</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">MAR</div><div class="name">摩洛哥</div><div class="rank">#7 · 7.0</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">HAI</div><div class="name">海地</div><div class="rank">#83 · 4.8</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-home">主胜 (实力碾压)</span>
+    <div class="conf-ring conf-mid">70%</div>
+    <span style="font-size:0.8rem;color:var(--text2)">碾压指数0.98</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">碾压指数0.98>0.80  跳过泊松直接实力预测</div>
+    <div style="font-size:0.82rem;color:var(--text2);padding:6px 0">
+      排名差<b>76</b> · 身价比<b>14x</b> · 全票92%看多 · EXTREME不预测比分
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力</span><span class="stat-val">排名差76 · 身价14x</span></div>
+    <div class="stat-item"><span class="stat-label">欧赔</span><span class="stat-val">1.19 / 7.06 / 15.44</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val">客+25 (d12覆盖)</span></div>
+    <div class="stat-item"><span class="stat-label">全票</span><span class="stat-val">92% bullish extreme</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val">原38%调52% (让2球)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">EXTREME跳过</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val" style="color:#00c853">3/3 全通过</span></div>
+    <div class="stat-item"><span class="stat-label">热方/赔率</span><span class="stat-val warn">home/away 冷热倒挂</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">碾压指数0.98 · 海地排名83攻击零 · 摩洛哥需争C1确保淘汰赛优势路径</div>
+    <div class="signal-row">庄家客胜亏损1.36M · 平局PNL突出</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">6</span><span class="arrow"></span>EXTREME+碾压0.98<span class="arrow"></span>跳过泊松<span class="arrow"></span><span style="color:#00c853;font-weight:700">热门胜</span>
+  </div>
+</div>
+
+<!-- 捷克VS墨西哥 -->
+<div class="match-card">
+  <div class="card-header">
+    <div><span class="time">A组 MD3</span><div class="group">Estadio Azteca · Mexico City</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="font-size:0.75rem;color:var(--text2)">2250m · 墨西哥已出线轮换60%</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">CZ</div><div class="name">捷克</div><div class="rank">#40 · 4.6 · 战意10</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">MX</div><div class="name">墨西哥</div><div class="rank">#14 · 8.2 · 战意3</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-away">客胜</span>
+    <div class="conf-ring conf-low">52%</div>
+    <span style="font-size:0.8rem;color:var(--text2)">过热分歧低信</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">泊松比分 · xG 1.47–1.48 (几乎平局!)</div>
+    <div class="score-grid">
+      <div class="score-chip top">1-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">10.2%</span></div>
+      <div class="score-chip">1-2<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">9.9%</span></div>
+      <div class="score-chip">0-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">9.1%</span></div>
+      <div class="score-chip">2-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">7.5%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:37%"></div><span>主 37.4%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:25%"></div><span>平 24.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:38%"></div><span>客 37.8%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力</span><span class="stat-val">排名差26 · 身价1.8x</span></div>
+    <div class="stat-item"><span class="stat-label">欧赔</span><span class="stat-val">3.71 / 3.75 / 1.94</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val red">客+65 (爆热分歧)</span></div>
+    <div class="stat-item"><span class="stat-label">全票</span><span class="stat-val">否 (67%)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val">原49%调78% (让0.75)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 2.50 (信65%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val red">1/3 捷克有希克等</span></div>
+    <div class="stat-item"><span class="stat-label">共识污染</span><span class="stat-val red">差31%</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">墨西哥已出线轮换60% · 战意3/10 vs 捷克必须赢10/10</div>
+    <div class="signal-row">客胜过热+65·d12分歧·降权0.8 · 共识污染31% · 庄亏3.11M</div>
+    <div class="signal-row">墨西哥真主场·Azteca 2250m海拔 · 泊松几乎平局(38% vs 38%)</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">11</span><span class="arrow"></span>BIG+过热分歧<span class="arrow"></span>降权0.8<span class="arrow"></span><span style="color:#ffc107;font-weight:700">热门胜(平局风险)</span>
+  </div>
+</div>
+
+<!-- 南非VS韩国 -->
+<div class="match-card">
+  <div class="card-header">
+    <div><span class="time">A组 MD3</span><div class="group">Estadio BBVA · Monterrey</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="font-size:0.75rem;color:var(--text2)">32C · 双方都必须赢</span>
+    </div>
+  </div>
+  <div class="teams-row">
+    <div class="team"><div class="flag">ZA</div><div class="name">南非</div><div class="rank">#60 · 6.0</div></div>
+    <div class="vs">VS</div>
+    <div class="team"><div class="flag">KR</div><div class="name">韩国</div><div class="rank">#25 · 6.0</div></div>
+  </div>
+  <div class="prediction-bar">
+    <span class="pred-label pred-away">客胜</span>
+    <div class="conf-ring conf-mid">67%</div>
+    <span style="font-size:0.8rem;color:var(--text2)">过热分歧平局风险</span>
+  </div>
+  <div class="score-section">
+    <div class="section-title">泊松比分 · xG 0.50–1.44</div>
+    <div class="score-grid">
+      <div class="score-chip top">0-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">20.9%</span></div>
+      <div class="score-chip">0-2<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">15.0%</span></div>
+      <div class="score-chip">0-0<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">14.5%</span></div>
+      <div class="score-chip">1-1<span class="prob" style="display:block;font-size:0.65rem;color:var(--text2)">10.4%</span></div>
+    </div>
+    <div class="prob-triple">
+      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:13%"></div><span>主 12.7%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:27%"></div><span>平 26.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:60%"></div><span>客 60.2%</span></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><span class="stat-label">实力</span><span class="stat-val">排名差35 · 身价2.3x</span></div>
+    <div class="stat-item"><span class="stat-label">欧赔</span><span class="stat-val">5.48 / 3.86 / 1.64</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val red">客+48 (过热分歧)</span></div>
+    <div class="stat-item"><span class="stat-label">全票</span><span class="stat-val">83% bearish strong</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val">原40%调47% (让0.75)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">大球 2.50 (信51%)</span></div>
+    <div class="stat-item"><span class="stat-label">三条件</span><span class="stat-val" style="color:#00c853">3/3 全通过</span></div>
+    <div class="stat-item"><span class="stat-label">共识污染</span><span class="stat-val red">差25%</span></div>
+  </div>
+  <div class="signals">
+    <div class="signal-row">韩国中场碾压(7.0 vs 4.0)·三条件全通过·南非攻击零(场均0.7球)</div>
+    <div class="signal-row">客胜过热+48·d12分歧·降权0.8 · 共识+77%·庄亏1.29M</div>
+    <div class="signal-row">双方都必须赢·韩国淘汰赛路径更优(B2)·平局PNL突出</div>
+  </div>
+  <div class="decision-path">
+    <span class="path-num">11</span><span class="arrow"></span>BIG+过热分歧<span class="arrow"></span>降权0.8<span class="arrow"></span><span style="color:#00c853;font-weight:700">热门胜</span><span style="color:var(--text2)">(平局风险)</span>
+  </div>
+</div>
+
+</div>
+
+<div class="summary-table">
+  <h3>6月25日 六场预测总览 (V3.35 · 数据21:15CST)</h3>
+  <table>
+    <thead>
+      <tr><th>组</th><th>对阵</th><th>差距</th><th>路径</th><th>预测</th><th>比分</th><th>信</th><th>关键信号</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>B</td><td>瑞士 vs 加拿大</td><td><span class="gap-badge gap-moderate">MOD</span></td><td style="font-size:0.75rem">4 热门不胜</td><td><span class="pred-label pred-upset">热不胜</span></td><td>1-1 13.9%</td><td><b class="kol">55%</b></td><td style="font-size:0.75rem">争B1·亚盘降盘·过热+43·加拿大主场</td></tr>
+      <tr><td>B</td><td>波黑 vs 卡塔尔</td><td><span class="gap-badge gap-close">CLOSE</span></td><td style="font-size:0.75rem">- 热门不胜</td><td><span class="pred-label pred-upset">热不胜</span></td><td>1-0 18.5%</td><td><b class="kol">41%</b></td><td style="font-size:0.75rem">共识-100%·XLS极端看多 vs 过热矛盾</td></tr>
+      <tr><td>C</td><td>苏格兰 vs 巴西</td><td><span class="gap-badge gap-big">BIG</span></td><td style="font-size:0.75rem">9 实力优先</td><td><span class="pred-label pred-away">客胜</span></td><td>0-2 11.2%</td><td><b style="color:#00c853">77%</b></td><td style="font-size:0.75rem">无过热·内马尔纪录·巴西争C1</td></tr>
+      <tr><td>C</td><td>摩洛哥 vs 海地</td><td><span class="gap-badge gap-extreme">EXT</span></td><td style="font-size:0.75rem">6 碾压指数</td><td><span class="pred-label pred-home">主胜</span></td><td>-</td><td><b style="color:#ffc107">70%</b></td><td style="font-size:0.75rem">碾压0.98·摩洛哥争C1·海地攻击零</td></tr>
+      <tr><td>A</td><td>捷克 vs 墨西哥</td><td><span class="gap-badge gap-big">BIG</span></td><td style="font-size:0.75rem">11 过热分歧</td><td><span class="pred-label pred-away">客胜</span></td><td>1-1 10.2%</td><td><b class="kol">52%</b></td><td style="font-size:0.75rem">墨西哥已出线轮换60%·Azteca 2250m</td></tr>
+      <tr><td>A</td><td>南非 vs 韩国</td><td><span class="gap-badge gap-big">BIG</span></td><td style="font-size:0.75rem">11 过热分歧</td><td><span class="pred-label pred-away">客胜</span></td><td>0-1 20.9%</td><td><b style="color:#ffc107">67%</b></td><td style="font-size:0.75rem">韩国中场碾压·南非攻击零·共识+77%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note-box">
+  <strong>V3.35 风险提示 · 淘汰赛路径考量</strong><br>
+  所有球队均需争夺小组头名以确保淘汰赛有利对阵。B1/C1路径明显优于B2/C2。<br>
+  <b>三场热门不胜预警</b>: 瑞士(55%)·波黑(41%)——XLS极端看多但必发过热+大单狙击，建议谨慎或回避 ·
+  <b>两场过热分歧</b>: 捷克(52%)·韩国(67%)——过热触发d12分歧降权0.8平局风险不可忽视 ·
+  <b>一场无过热实力碾压</b>: 巴西(77%)——冷热仅+13三行一致最强信号 ·<br>
+  <strong>数据源: 500.com XLS + 必发 + 竞彩 · V3.35 · 回测34/44=77.3% · 刷新于21:15 CST</strong>
+</div>
+
+<div style="text-align:center;padding:32px 0;color:var(--text2);font-size:0.78rem">
+  V3.35 · 决策树11路径 · 熔断渐进式·BIG分歧降权 · <a href="predictions_june24.html" style="color:#b39dff">6月24日预测</a> · <a href="group_predictions.html" style="color:#b39dff">12组排名预测</a>
+</div>
+
+</div>
+</body>
+</html>
