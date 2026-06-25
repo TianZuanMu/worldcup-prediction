@@ -26,7 +26,13 @@
       "Bash(ls -lt D:/英格兰* 2>/dev/null)",
       "Bash(awk -F: '{if \\($1+0 <= 2280 && $1+0 >= 2080\\) print}')",
       "Bash(awk -F: '{if \\($1+0 > 946\\) print; if \\($1+0 > 2200\\) exit}')",
-      "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june24.html\")"
+      "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june24.html\")",
+      "Bash(ls \"D:/英格兰VS加纳\"* 2>/dev/null | head -30)",
+      "Bash(ls \"D:/巴拿马VS克罗地亚\"* 2>/dev/null | head -30)",
+      "Bash(ls \"D:/哥伦比亚VS民主刚果\"* 2>/dev/null | wc -l && ls \"D:/哥伦比亚VS民主刚果\"* 2>/dev/null | head -30)",
+      "Bash(ls \"D:/瑞士VS加拿大\"* 2>/dev/null | wc -l && ls \"D:/瑞士VS加拿大\"* 2>/dev/null | tail -10)",
+      "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && ls -la \"betfair_data/\"*英格兰* \"betfair_data/\"*加纳* D:/英格兰* D:/加纳* 2>/dev/null; echo \"---\"; ls -la \"betfair_data/\" 2>/dev/null | grep -i 'eng\\\\|ghan\\\\|英格兰\\\\|加纳' | head -5)",
+      "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june25_md3.html\")"
     ]
   }
 }
