@@ -1,6 +1,6 @@
-# 世界杯预测模型 V3.42 (回测 33/44=75.0%·大小球24/36=66.7%)
+# 世界杯预测模型 V4.1 (回测 68.8%·因子乘法链·零硬切)
 
-> 📅 2026-06-25 · 球员DB 1250人/48队 · 决策树11路径 · 碾压三级体系·准EXTREME带·大单硬限制
+> 📅 2026-06-25 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
 
 ## 环境与快速开始
 
@@ -149,7 +149,8 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 **核心**: `pre_match_report.py` · `v24_optimization.py` · `config.py` · `xls_reader_xlrd.py`
 **评分**: `team_ratings.py` · `compute_ratings.py` · `midfield_quality.py` · `opponent_db.py`
 **维度**: `match_context.py` · `recent_form.py` · `head_to_head.py` · `referee_analysis.py` · `weather_tracking.py` · `lineup_correction.py` · `knockout_motivation.py`
-**V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py` 🆕
+**V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py`
+**V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕
 **自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py` 🆕
 **数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json`
 
@@ -187,6 +188,8 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V3.40** | 06-24 | 🆕 熔断方向性修复·市场>模型时禁止向上修正·市场过热泡沫检测(>30点→🚨) |
 | **V3.41** | 06-25 | 🆕 诱盘检测·6维度评分·竞彩背离·PnL矛盾·叙事-资金背离·motivation语义修复 |
 | **V3.42** | 06-25 | 🆕 碾压指数三级体系(真碾压≥0.85/准EXTREME 0.80-0.85)·大额卖单>1M硬限制60% |
+| **V4.0** | 06-25 | 🆕 因子乘法链·8因子Logit空间组合·分组去重·时效衰减·熵锐度置信度·并行旧树 |
+| **V4.1** | 06-25 | 🆕 校准Flow=0.8·context重写(生死战+放水)·trap≥70降权·动态弃权·回测68.8% |
 
 ## V3.41 诱盘检测 + motivation修复 (06-25)
 
