@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0",
     "generated_at": "2026-06-23 01:00 CST",
-    "last_updated": "2026-06-23 01:09 CST",
+    "last_updated": "2026-06-26 22:37 CST",
     "model_version": "V3.34",
     "auto_update": true,
     "description": "12组小组赛最终排名预测。每次运行 update_group_predictions.py 自动刷新。"
@@ -395,36 +395,36 @@
         {
           "pos": 1,
           "team": "美国",
-          "pts": 9,
-          "gd": 7,
+          "pts": 6,
+          "gd": 4,
           "gf": 8,
-          "ga": 1,
+          "ga": 4,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "澳大利亚",
-          "pts": 6,
-          "gd": 1,
-          "gf": 4,
-          "ga": 3,
+          "pts": 4,
+          "gd": 0,
+          "gf": 2,
+          "ga": 2,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "巴拉圭",
-          "pts": 3,
-          "gd": -3,
-          "gf": 3,
-          "ga": 6,
+          "pts": 4,
+          "gd": -2,
+          "gf": 2,
+          "ga": 4,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "土耳其",
-          "pts": 0,
-          "gd": -5,
-          "gf": 0,
+          "pts": 3,
+          "gd": -2,
+          "gf": 3,
           "ga": 5,
           "qualified": false
         }
@@ -501,37 +501,37 @@
         {
           "pos": 1,
           "team": "德国",
-          "pts": 9,
-          "gd": 9,
-          "gf": 11,
-          "ga": 2,
+          "pts": 6,
+          "gd": 6,
+          "gf": 10,
+          "ga": 4,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "科特迪瓦",
           "pts": 6,
-          "gd": 3,
-          "gf": 5,
+          "gd": 2,
+          "gf": 4,
           "ga": 2,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "厄瓜多尔",
-          "pts": 1,
-          "gd": -3,
-          "gf": 0,
-          "ga": 3,
+          "pts": 4,
+          "gd": 0,
+          "gf": 2,
+          "ga": 2,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "库拉索",
           "pts": 1,
-          "gd": -9,
+          "gd": -8,
           "gf": 1,
-          "ga": 10,
+          "ga": 9,
           "qualified": false
         }
       ],
@@ -608,35 +608,35 @@
           "pos": 1,
           "team": "荷兰",
           "pts": 7,
-          "gd": 7,
+          "gd": 6,
           "gf": 10,
-          "ga": 3,
+          "ga": 4,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "日本",
-          "pts": 7,
-          "gd": 5,
-          "gf": 8,
+          "pts": 5,
+          "gd": 4,
+          "gf": 7,
           "ga": 3,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "瑞典",
-          "pts": 3,
-          "gd": -1,
+          "pts": 4,
+          "gd": 0,
           "gf": 7,
-          "ga": 8,
+          "ga": 7,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "突尼斯",
           "pts": 0,
-          "gd": -11,
-          "gf": 1,
+          "gd": -10,
+          "gf": 2,
           "ga": 12,
           "qualified": false
         }
@@ -713,7 +713,7 @@
         {
           "pos": 1,
           "team": "比利时",
-          "pts": 4,
+          "pts": 5,
           "gd": 2,
           "gf": 3,
           "ga": 1,
@@ -722,7 +722,7 @@
         {
           "pos": 2,
           "team": "伊朗",
-          "pts": 4,
+          "pts": 5,
           "gd": 1,
           "gf": 3,
           "ga": 2,
@@ -731,19 +731,19 @@
         {
           "pos": 3,
           "team": "埃及",
-          "pts": 1,
-          "gd": -1,
-          "gf": 1,
-          "ga": 2,
+          "pts": 4,
+          "gd": 1,
+          "gf": 4,
+          "ga": 3,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "新西兰",
           "pts": 1,
-          "gd": -2,
-          "gf": 2,
-          "ga": 4,
+          "gd": -4,
+          "gf": 3,
+          "ga": 7,
           "qualified": false
         }
       ],
@@ -819,37 +819,37 @@
         {
           "pos": 1,
           "team": "西班牙",
-          "pts": 4,
-          "gd": 1,
-          "gf": 2,
+          "pts": 7,
+          "gd": 5,
+          "gf": 6,
           "ga": 1,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "佛得角",
-          "pts": 4,
+          "pts": 5,
           "gd": 1,
-          "gf": 1,
-          "ga": 0,
+          "gf": 3,
+          "ga": 2,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "乌拉圭",
-          "pts": 1,
+          "pts": 2,
           "gd": -1,
-          "gf": 2,
-          "ga": 3,
+          "gf": 4,
+          "ga": 5,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "沙特阿拉伯",
           "pts": 1,
-          "gd": -1,
+          "gd": -5,
           "gf": 1,
-          "ga": 2,
+          "ga": 6,
           "qualified": false
         }
       ],
@@ -942,36 +942,36 @@
           "pos": 1,
           "team": "法国",
           "pts": 9,
-          "gd": 6,
-          "gf": 8,
-          "ga": 2,
+          "gd": 8,
+          "gf": 9,
+          "ga": 1,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "挪威",
-          "pts": 4,
-          "gd": 2,
-          "gf": 6,
+          "pts": 7,
+          "gd": 4,
+          "gf": 8,
           "ga": 4,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "塞内加尔",
-          "pts": 4,
-          "gd": 0,
+          "pts": 1,
+          "gd": -3,
           "gf": 4,
-          "ga": 4,
+          "ga": 7,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "伊拉克",
           "pts": 0,
-          "gd": -8,
+          "gd": -9,
           "gf": 1,
-          "ga": 9,
+          "ga": 10,
           "qualified": false
         }
       ],
@@ -1064,36 +1064,36 @@
           "pos": 1,
           "team": "阿根廷",
           "pts": 9,
-          "gd": 8,
-          "gf": 8,
+          "gd": 7,
+          "gf": 7,
           "ga": 0,
           "qualified": true
         },
         {
           "pos": 2,
-          "team": "奥地利",
-          "pts": 4,
-          "gd": 0,
-          "gf": 4,
+          "team": "阿尔及利亚",
+          "pts": 6,
+          "gd": -1,
+          "gf": 3,
           "ga": 4,
           "qualified": true
         },
         {
           "pos": 3,
-          "team": "阿尔及利亚",
-          "pts": 4,
+          "team": "奥地利",
+          "pts": 3,
           "gd": -2,
-          "gf": 2,
-          "ga": 4,
+          "gf": 3,
+          "ga": 5,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "约旦",
           "pts": 0,
-          "gd": -6,
-          "gf": 1,
-          "ga": 7,
+          "gd": -4,
+          "gf": 2,
+          "ga": 6,
           "qualified": false
         }
       ],
@@ -1185,37 +1185,46 @@
         {
           "pos": 1,
           "team": "哥伦比亚",
-          "pts": 7,
-          "gd": 4,
+          "pts": 9,
+          "gd": 5,
           "gf": 6,
-          "ga": 2,
+          "ga": 1,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "葡萄牙",
-          "pts": 5,
-          "gd": 3,
-          "gf": 5,
-          "ga": 2,
+          "pts": 7,
+          "gd": 8,
+          "gf": 9,
+          "ga": 1,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "刚果(金)",
-          "pts": 4,
+          "pts": 3,
           "gd": -1,
-          "gf": 2,
-          "ga": 3,
+          "gf": 1,
+          "ga": 2,
           "qualified": false
         },
         {
           "pos": 4,
+          "team": "民主刚果",
+          "pts": 1,
+          "gd": -1,
+          "gf": 1,
+          "ga": 2,
+          "qualified": false
+        },
+        {
+          "pos": 5,
           "team": "乌兹别克斯坦",
           "pts": 0,
-          "gd": -6,
+          "gd": -11,
           "gf": 1,
-          "ga": 7,
+          "ga": 12,
           "qualified": false
         }
       ],
@@ -1307,19 +1316,19 @@
         {
           "pos": 1,
           "team": "英格兰",
-          "pts": 9,
-          "gd": 7,
-          "gf": 9,
+          "pts": 7,
+          "gd": 4,
+          "gf": 6,
           "ga": 2,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "克罗地亚",
-          "pts": 4,
-          "gd": 0,
+          "pts": 6,
+          "gd": 1,
           "gf": 5,
-          "ga": 5,
+          "ga": 4,
           "qualified": true
         },
         {
@@ -1327,17 +1336,17 @@
           "team": "加纳",
           "pts": 4,
           "gd": -1,
-          "gf": 2,
-          "ga": 3,
+          "gf": 1,
+          "ga": 2,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "巴拿马",
           "pts": 0,
-          "gd": -6,
+          "gd": -4,
           "gf": 0,
-          "ga": 6,
+          "ga": 4,
           "qualified": false
         }
       ],
