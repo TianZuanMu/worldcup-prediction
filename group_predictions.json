@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0",
     "generated_at": "2026-06-23 01:00 CST",
-    "last_updated": "2026-06-26 23:07 CST",
+    "last_updated": "2026-06-27 22:07 CST",
     "model_version": "V3.34",
     "auto_update": true,
     "description": "12组小组赛最终排名预测。每次运行 update_group_predictions.py 自动刷新。"
@@ -78,36 +78,36 @@
           "pos": 1,
           "team": "墨西哥",
           "pts": 9,
-          "gd": 5,
-          "gf": 5,
+          "gd": 6,
+          "gf": 6,
           "ga": 0,
           "qualified": true
         },
         {
           "pos": 2,
-          "team": "韩国",
-          "pts": 6,
-          "gd": 1,
-          "gf": 3,
-          "ga": 2,
+          "team": "南非",
+          "pts": 4,
+          "gd": -1,
+          "gf": 2,
+          "ga": 3,
           "qualified": true
         },
         {
           "pos": 3,
-          "team": "捷克",
-          "pts": 1,
-          "gd": -3,
+          "team": "韩国",
+          "pts": 3,
+          "gd": -1,
           "gf": 2,
-          "ga": 5,
+          "ga": 3,
           "qualified": false
         },
         {
           "pos": 4,
-          "team": "南非",
+          "team": "捷克",
           "pts": 1,
-          "gd": -3,
-          "gf": 1,
-          "ga": 4,
+          "gd": -4,
+          "gf": 2,
+          "ga": 6,
           "qualified": false
         }
       ],
@@ -182,19 +182,19 @@
       "final": [
         {
           "pos": 1,
-          "team": "加拿大",
-          "pts": 5,
-          "gd": 6,
-          "gf": 8,
-          "ga": 2,
+          "team": "瑞士",
+          "pts": 7,
+          "gd": 4,
+          "gf": 7,
+          "ga": 3,
           "qualified": true
         },
         {
           "pos": 2,
-          "team": "瑞士",
-          "pts": 5,
-          "gd": 3,
-          "gf": 6,
+          "team": "加拿大",
+          "pts": 4,
+          "gd": 5,
+          "gf": 8,
           "ga": 3,
           "qualified": true
         },
@@ -203,8 +203,8 @@
           "team": "波黑",
           "pts": 4,
           "gd": -1,
-          "gf": 4,
-          "ga": 5,
+          "gf": 5,
+          "ga": 6,
           "qualified": false
         },
         {
@@ -212,8 +212,8 @@
           "team": "卡塔尔",
           "pts": 1,
           "gd": -8,
-          "gf": 1,
-          "ga": 9,
+          "gf": 2,
+          "ga": 10,
           "qualified": false
         }
       ],
@@ -290,8 +290,8 @@
           "pos": 1,
           "team": "巴西",
           "pts": 7,
-          "gd": 5,
-          "gf": 6,
+          "gd": 6,
+          "gf": 7,
           "ga": 1,
           "qualified": true
         },
@@ -300,17 +300,17 @@
           "team": "摩洛哥",
           "pts": 7,
           "gd": 3,
-          "gf": 4,
-          "ga": 1,
+          "gf": 6,
+          "ga": 3,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "苏格兰",
           "pts": 3,
-          "gd": -2,
+          "gd": -3,
           "gf": 1,
-          "ga": 3,
+          "ga": 4,
           "qualified": false
         },
         {
@@ -318,8 +318,8 @@
           "team": "海地",
           "pts": 0,
           "gd": -6,
-          "gf": 0,
-          "ga": 6,
+          "gf": 2,
+          "ga": 8,
           "qualified": false
         }
       ],
@@ -714,26 +714,26 @@
           "pos": 1,
           "team": "比利时",
           "pts": 5,
-          "gd": 2,
-          "gf": 3,
-          "ga": 1,
-          "qualified": true
-        },
-        {
-          "pos": 2,
-          "team": "伊朗",
-          "pts": 5,
-          "gd": 1,
-          "gf": 3,
+          "gd": 4,
+          "gf": 6,
           "ga": 2,
           "qualified": true
         },
         {
-          "pos": 3,
+          "pos": 2,
           "team": "埃及",
-          "pts": 4,
-          "gd": 1,
-          "gf": 4,
+          "pts": 5,
+          "gd": 2,
+          "gf": 5,
+          "ga": 3,
+          "qualified": true
+        },
+        {
+          "pos": 3,
+          "team": "伊朗",
+          "pts": 3,
+          "gd": 0,
+          "gf": 3,
           "ga": 3,
           "qualified": false
         },
@@ -741,9 +741,9 @@
           "pos": 4,
           "team": "新西兰",
           "pts": 1,
-          "gd": -4,
-          "gf": 3,
-          "ga": 7,
+          "gd": -6,
+          "gf": 4,
+          "ga": 10,
           "qualified": false
         }
       ],
@@ -821,16 +821,16 @@
           "team": "西班牙",
           "pts": 7,
           "gd": 5,
-          "gf": 6,
-          "ga": 1,
+          "gf": 5,
+          "ga": 0,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "佛得角",
-          "pts": 5,
-          "gd": 1,
-          "gf": 3,
+          "pts": 3,
+          "gd": 0,
+          "gf": 2,
           "ga": 2,
           "qualified": true
         },
@@ -839,17 +839,17 @@
           "team": "乌拉圭",
           "pts": 2,
           "gd": -1,
-          "gf": 4,
-          "ga": 5,
+          "gf": 3,
+          "ga": 4,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "沙特阿拉伯",
-          "pts": 1,
-          "gd": -5,
+          "pts": 2,
+          "gd": -4,
           "gf": 1,
-          "ga": 6,
+          "ga": 5,
           "qualified": false
         }
       ],
@@ -943,35 +943,35 @@
           "team": "法国",
           "pts": 9,
           "gd": 8,
-          "gf": 9,
-          "ga": 1,
+          "gf": 10,
+          "ga": 2,
           "qualified": true
         },
         {
           "pos": 2,
           "team": "挪威",
-          "pts": 7,
-          "gd": 4,
+          "pts": 6,
+          "gd": 1,
           "gf": 8,
-          "ga": 4,
+          "ga": 7,
           "qualified": true
         },
         {
           "pos": 3,
           "team": "塞内加尔",
-          "pts": 1,
-          "gd": -3,
-          "gf": 4,
-          "ga": 7,
+          "pts": 3,
+          "gd": 2,
+          "gf": 8,
+          "ga": 6,
           "qualified": false
         },
         {
           "pos": 4,
           "team": "伊拉克",
           "pts": 0,
-          "gd": -9,
+          "gd": -11,
           "gf": 1,
-          "ga": 10,
+          "ga": 12,
           "qualified": false
         }
       ],

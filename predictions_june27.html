@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>世界杯预测报告 — 6月27日 R32 · G/H/I组</title>
+<title>世界杯预测报告 — 6月27日 MD3 · G/H/I组</title>
 <style>
 :root {
   --bg: #0f1117; --card: #1a1d27; --card2: #212433;
@@ -16,18 +16,33 @@ body { font-family: -apple-system, 'Microsoft YaHei', sans-serif; background: va
 .container { max-width: 1400px; margin:0 auto; }
 
 .header { text-align: center; padding: 32px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
-.header h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, #7c4dff, #448aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.header .subtitle { color: var(--text2); font-size: 0.92rem; max-width: 700px; margin: 8px auto 0; }
+.header h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, #7c4dff, #448aff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+.header .subtitle { color: var(--text2); font-size: 0.92rem; }
 .header .meta { display: flex; justify-content: center; gap: 24px; margin-top: 16px; font-size: 0.85rem; color: var(--text2); flex-wrap: wrap; }
 .header .badge { display: inline-block; background: rgba(124,77,255,0.15); color: #b39dff; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
 
+.summary-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; text-align: center; }
+.stat-card .num { font-size: 1.6rem; font-weight: 800; }
+.stat-card .lbl { font-size: 0.72rem; color: var(--text2); margin-top: 2px; }
+.num.green { color: #00c853; } .num.red { color: #ff3d5a; } .num.yellow { color: #ffc107; } .num.blue { color: #448aff; }
+
+.group-section { margin-bottom: 32px; }
+.group-title { font-size: 1rem; font-weight: 700; padding: 10px 0 14px; color: var(--accent); border-bottom: 2px solid rgba(124,77,255,0.3); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.group-title .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
 .match-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(620px, 1fr)); gap: 20px; }
-.match-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.match-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.2s; }
+.match-card:hover { border-color: #4a3d80; }
+.match-card.skip { border-color: rgba(255,61,90,0.4); }
+
 .card-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--card2); }
+.card-header .venue-info { display: flex; flex-direction: column; gap: 2px; }
 .card-header .group-tag { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
 .card-header .stadium { font-size: 0.72rem; color: var(--text2); }
+.card-header .right-tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-.gap-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; }
+.gap-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
 .gap-big { background: rgba(255,145,0,0.15); color: #ff9100; }
 .gap-extreme { background: rgba(255,61,90,0.15); color: #ff3d5a; }
 .gap-moderate { background: rgba(255,193,7,0.15); color: #ffc107; }
@@ -38,22 +53,21 @@ body { font-family: -apple-system, 'Microsoft YaHei', sans-serif; background: va
 .team .flag { font-size: 2.6rem; line-height: 1.2; }
 .team .name { font-size: 1.1rem; font-weight: 700; margin-top: 6px; }
 .team .sub { font-size: 0.72rem; color: var(--text2); margin-top: 2px; }
-.motivation { display: inline-block; font-size: 0.65rem; padding: 2px 7px; border-radius: 8px; margin-top: 4px; }
+.team .motivation { display: inline-block; font-size: 0.65rem; padding: 2px 7px; border-radius: 8px; margin-top: 4px; }
 .must-win { background: rgba(255,61,90,0.18); color: #ff3d5a; }
 .can-draw { background: rgba(255,193,7,0.18); color: #ffc107; }
-.both-qual { background: rgba(68,138,255,0.18); color: #448aff; }
 .vs { font-size: 1rem; font-weight: 700; color: var(--text2); padding: 0 8px; text-align: center; }
+.vs .draw-warn { font-size: 0.65rem; color: #ff9100; margin-top: 4px; }
 
 .prediction-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 0 24px 10px; }
 .pred-label { font-size: 0.82rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; }
 .pred-home { background: rgba(0,200,83,0.15); color: #00c853; }
 .pred-away { background: rgba(68,138,255,0.15); color: #448aff; }
-.pred-upset { background: rgba(255,61,90,0.15); color: #ff3d5a; }
-.pred-skip { background: rgba(139,143,167,0.15); color: #8b8fa7; }
+.pred-skip { background: rgba(255,61,90,0.15); color: #ff3d5a; }
 .conf-ring { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; border: 3px solid; flex-shrink: 0; }
-.conf-high { border-color: #00c853; color: #00c853; background: rgba(0,200,83,0.08); }
 .conf-mid { border-color: #ffc107; color: #ffc107; background: rgba(255,193,7,0.08); }
 .conf-low { border-color: #ff3d5a; color: #ff3d5a; background: rgba(255,61,90,0.08); }
+.conf-skip { border-color: #8b8fa7; color: #8b8fa7; background: rgba(139,143,167,0.06); }
 
 .key-alert { margin: 6px 24px; padding: 8px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
 .alert-danger { background: rgba(255,61,90,0.08); border: 1px solid rgba(255,61,90,0.25); color: #ff3d5a; }
@@ -61,406 +75,448 @@ body { font-family: -apple-system, 'Microsoft YaHei', sans-serif; background: va
 .alert-info { background: rgba(68,138,255,0.08); border: 1px solid rgba(68,138,255,0.25); color: #448aff; }
 
 .score-section { padding: 14px 24px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.15); }
-.section-title { font-size: 0.73rem; color: var(--text2); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; }
+.score-section .section-title { font-size: 0.73rem; color: var(--text2); font-weight: 600; text-transform: uppercase; margin-bottom: 10px; }
 .score-grid { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .score-chip { font-size: 0.82rem; padding: 5px 10px; border-radius: 8px; background: var(--card2); border: 1px solid var(--border); text-align: center; min-width: 70px; }
-.score-chip.top { border-color: var(--accent); background: rgba(124,77,255,0.1); font-weight: 700; }
+.score-chip.pattern { font-size: 0.78rem; border-color: var(--accent); background: rgba(124,77,255,0.08); font-weight: 600; color: #b39dff; }
 .prob-triple { display: flex; gap: 6px; margin-top: 8px; }
 .prob-bar-wrap { flex:1; position:relative; height:24px; background:var(--card2); border-radius:5px; overflow:hidden; text-align:center; font-size:0.75rem; font-weight:600; line-height:24px; }
-.prob-bar-wrap .fill { position:absolute; left:0; top:0; bottom:0; border-radius:5px; opacity:0.25; }
-.fill-home { background:#00c853; } .fill-draw { background:#ffc107; } .fill-away { background:#448aff; }
+.fill-home { position:absolute; left:0; top:0; bottom:0; border-radius:5px 0 0 5px; background:#00c853; opacity:0.25; }
+.fill-draw { position:absolute; top:0; bottom:0; border-radius:0; background:#ffc107; opacity:0.25; }
+.fill-away { position:absolute; right:0; top:0; bottom:0; border-radius:0 5px 5px 0; background:#448aff; opacity:0.25; }
 .prob-bar-wrap span { position:relative; z-index:1; font-size:0.75rem; }
 
 .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 24px 14px; }
 .stat-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; padding: 5px 8px; background: var(--card2); border-radius: 5px; }
-.stat-label { color: var(--text2); } .stat-val { font-weight: 600; } .stat-val.warn { color: #ff9100; } .stat-val.red { color: #ff3d5a; } .stat-val.green { color: #00c853; }
+.stat-label { color: var(--text2); } .stat-val { font-weight: 600; } .stat-val.warn { color: #ff9100; } .stat-val.danger { color: #ff3d5a; } .stat-val.good { color: #00c853; }
 
 .risk-signals { padding: 0 24px 12px; }
 .risk-row { font-size: 0.78rem; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
 .risk-row:last-child { border-bottom: none; }
 
-.summary-table { margin-top: 36px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-.summary-table h3 { padding: 16px 24px; font-size: 0.95rem; border-bottom: 1px solid var(--border); background: var(--card2); }
-.summary-table table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-.summary-table th { text-align: left; padding: 11px 14px; color: var(--text2); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--card2); }
-.summary-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.decision-path { padding: 10px 24px; background: rgba(124,77,255,0.06); border-top: 1px solid var(--border); font-size: 0.8rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.decision-path .path-num { display:inline-flex; align-items:center; justify-content:center; width:24px;height:24px; border-radius:50%; background:var(--accent); color:#fff; font-size:0.72rem; font-weight:700; flex-shrink:0; }
 
-.note-box { margin-top: 24px; padding: 14px 24px; background: rgba(255,145,0,0.06); border: 1px solid rgba(255,145,0,0.2); border-radius: 12px; font-size: 0.8rem; color: var(--text2); }
-.note-box strong { color: #ff9100; }
+.nowrap { white-space: nowrap; }
 
-.rec { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
-.rec-bet { background: rgba(0,200,83,0.12); color: #00c853; }
-.rec-caution { background: rgba(255,193,7,0.12); color: #ffc107; }
-.rec-avoid { background: rgba(255,61,90,0.12); color: #ff3d5a; }
-
-@media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+/* Flags CSS fallback */
+.flag-icon { font-size: 2.2rem; }
 </style>
 </head>
 <body>
 <div class="container">
 
 <div class="header">
-  <h1>🏆 世界杯预测报告 — 6月27日 R32</h1>
-  <div class="subtitle">V4.2 · xG管道重构·三维对齐·H2H锁定·48队最佳第3名规则 · 数据刷新 21:51 CST</div>
+  <h1>世界杯预测报告 — 6月27日 MD3</h1>
+  <p class="subtitle">G组 / H组 / I组 · 小组赛最后一轮 · 出线生死战</p>
   <div class="meta">
-    <span>📅 2026年6月27日 (周六)</span>
-    <span>🕘 数据更新 20:25 CST</span>
-    <span class="badge">6场 · G/H/I组 · MD3</span>
+    <span class="badge">V4.3</span>
+    <span>6场 · 生成时间 2026-06-26 23:55 CST</span>
+    <span>回测 54场 73.5%</span>
   </div>
 </div>
 
+<div class="summary-stats">
+  <div class="stat-card"><div class="num blue">6</div><div class="lbl">总场次</div></div>
+  <div class="stat-card"><div class="num green">5</div><div class="lbl">热门胜预测</div></div>
+  <div class="stat-card"><div class="num red">1</div><div class="lbl">EXTREME跳过</div></div>
+  <div class="stat-card"><div class="num yellow">53%</div><div class="lbl">平均置信度</div></div>
+  <div class="stat-card"><div class="num yellow">4/6</div><div class="lbl">平局风险 ≥high</div></div>
+</div>
+
+<!-- ═══════════════ I组 ═══════════════ -->
+<div class="group-section">
+<div class="group-title"><span class="dot"></span>I组 · MD3 <span style="color:var(--text2);font-weight:400;font-size:0.82rem;">双方平局即可出线 vs 双方必须赢球</span></div>
 <div class="match-grid">
 
 <!-- 挪威VS法国 -->
 <div class="match-card">
   <div class="card-header">
-    <div><span class="group-tag">I组 · MD3</span><div class="stadium">🏟 AT&T Stadium · Arlington · 室内 · 03:00 CST</div></div>
-    <span class="gap-badge gap-big">BIG</span>
+    <div class="venue-info">
+      <div class="group-tag">I组 · 03:00 CST</div>
+      <div class="stadium">🏟 AT&T Stadium · 美国福克斯堡 (室内)</div>
+    </div>
+    <div class="right-tags">
+      <span class="gap-badge gap-big">BIG</span>
+      <span style="color:#ff3d5a;font-size:0.75rem;">排名差28</span>
+    </div>
   </div>
   <div class="teams-row">
     <div class="team">
-      <div class="flag">🇳🇴</div><div class="name">挪威</div>
-      <div class="sub">FIFA #31 · 6pt · 需赢球争I1</div>
-      <div class="motivation must-win">哈兰德4球冲金靴·战意9/10</div>
+      <div class="flag-icon">🇳🇴</div>
+      <div class="name">挪威</div>
+      <div class="sub">E2 · 6分 · GD+? · 状态 9.5</div>
+      <span class="motivation can-draw">平局即可出线</span>
     </div>
-    <div class="vs">VS</div>
+    <div class="vs">VS
+      <div class="draw-warn">⚠️ 双方平局即出线</div>
+    </div>
     <div class="team">
-      <div class="flag">🇫🇷</div><div class="name">法国</div>
-      <div class="sub">FIFA #3 · 6pt · 平局即锁I1</div>
-      <div class="motivation can-draw">萨利巴轮休·姆巴佩冲金靴·战意8/10</div>
+      <div class="flag-icon">🇫🇷</div>
+      <div class="name">法国</div>
+      <div class="sub">E1 · 6分 · GD+? · 状态 9.4 · FIFA#3</div>
+      <span class="motivation can-draw">平局即可出线</span>
     </div>
   </div>
   <div class="prediction-bar">
-    <span class="pred-label pred-away">热门胜（法国）</span>
-    <div class="conf-ring conf-mid">55%</div>
-    <span class="conf-tag">中信 · V4.3修复</span>
+    <span class="pred-label pred-away">热门胜 · 法国</span>
+    <div class="conf-ring conf-low">45%</div>
+    <span class="nowrap" style="font-size:0.78rem;color:var(--text2);">低置信度</span>
   </div>
-  <div class="key-alert alert-info">⚡ 竞争性传导·d12豁免·平局moderate · 穿盘率42%<胜率52%·逻辑自洽</div>
+  <div class="key-alert alert-danger">⚠️ 平局风险高 · 市场过热31点 · 大额卖单2笔107万 · d12分歧降权</div>
 
   <div class="score-section">
-    <div class="section-title">⚽ 模型校准xG · 挪威 1.08 – 1.95 法国 (总 3.03)</div>
+    <div class="section-title">比分格局</div>
     <div class="score-grid">
-      <span class="score-chip top">1-1 10.2%</span><span class="score-chip">1-2 9.9%</span><span class="score-chip">0-1 9.5%</span>
-      <span class="score-chip">0-2 9.2%</span><span class="score-chip">1-3 6.5%</span><span class="score-chip">0-3 6.0%</span>
+      <span class="score-chip pattern">客胜·小胜格局</span>
+      <span class="score-chip">1-2 10%</span><span class="score-chip">0-1 9%</span><span class="score-chip">0-2 9%</span>
+      <span class="score-chip">1-1 11%</span><span class="score-chip">1-3 6%</span>
     </div>
     <div class="prob-triple">
-      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:18%"></div><span>挪威 18.5%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:30%"></div><span>平 29.6%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:52%"></div><span>法国 51.9%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-home" style="width:20.4%"></div><span>主胜 20.4%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-draw" style="width:21.8%"></div><span>平局 21.8%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-away" style="width:57.3%"></div><span>客胜 57.3%</span></div>
     </div>
   </div>
+
   <div class="stats-grid">
-    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">4.62 / 4.47 / 1.63</span></div>
-    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val ">away -18 无过热</span></div>
-    <div class="stat-item"><span class="stat-label">共识</span><span class="stat-val">neutral +8% (52家)</span></div>
-    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val green">大球 66% (盘口 3.1)</span></div>
-    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val green">68% (让1.0球)</span></div>
-    <div class="stat-item"><span class="stat-label">中场</span><span class="stat-val">挪威7.6 vs 法国9.4</span></div>
-    <div class="stat-item"><span class="stat-label">状态差</span><span class="stat-val">+0.1 → 均势</span></div>
-    <div class="stat-item"><span class="stat-label">战意差</span><span class="stat-val">+1 → neutral</span></div>
+    <div class="stat-item"><span class="stat-label">xG</span><span class="stat-val">挪威 1.08 - 1.95 法国 (总3.03)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">41% · 可能不穿盘</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val danger">-30 · 真过热(d12假)</span></div>
+    <div class="stat-item"><span class="stat-label">中场</span><span class="stat-val">挪威 7.6 vs 法国 9.4</span></div>
   </div>
-  <div class="risk-signals">
-    <div class="risk-row">🔑 <b>冷热从-23→-18</b>：跨过20真过热阈值→置信度35%→45% (+10pp)</div>
-    <div class="risk-row">🔴 <b>平局CRITICAL</b>：双方平局即携手出线·上限锁50%</div>
-    <div class="risk-row">⚠️ <b>法国中场9.4 vs 挪威7.6</b>：控制力碾压·战术克制-7/10</div>
-    <div class="risk-row">⚠️ <b>萨利巴轮休</b>：法国防线深度足够·影响有限</div>
-    <div class="risk-row" style="color:#ff9100">⚠️ <b>模型偏差</b>：法国进攻低估·挪威防线高估·挪威进攻含金量虚高(塞内加尔失误)</div>
-    <div class="risk-row" style="color:#00c853">✅ 竞彩让胜(挪威+1) @2.25 — 覆盖概率~70%·今日最佳投注价值</div>
+
+  <div class="decision-path">
+    <span class="path-num">⑨</span> BIG + 庄家结构无过热 → <span style="color:#ffc107;">热度虚高·实力优先</span>
+    <span class="nowrap" style="color:var(--text2);font-size:0.72rem;">↳ d12分歧→降权×0.8</span>
   </div>
 </div>
 
 <!-- 塞内加尔VS伊拉克 -->
 <div class="match-card">
   <div class="card-header">
-    <div><span class="group-tag">I组 · MD3</span><div class="stadium">🏟 Arrowhead Stadium · Kansas City · 室外 · 03:00 CST</div></div>
-    <span class="gap-badge gap-moderate">MOD</span>
+    <div class="venue-info">
+      <div class="group-tag">I组 · 03:00 CST</div>
+      <div class="stadium">🏟 Arrowhead Stadium · 加拿大多伦多</div>
+    </div>
+    <div class="right-tags">
+      <span class="gap-badge gap-moderate">MOD</span>
+      <span style="color:#ffc107;font-size:0.75rem;">排名差42</span>
+    </div>
   </div>
   <div class="teams-row">
     <div class="team">
-      <div class="flag">🇸🇳</div><div class="name">塞内加尔</div>
-      <div class="sub">FIFA #15 · 0pt · GD-3</div>
-      <div class="motivation must-win">争最佳第3名·需刷GD·战意9.5/10</div>
+      <div class="flag-icon">🇸🇳</div>
+      <div class="name">塞内加尔</div>
+      <div class="sub">I3 · 0分 · GD? · 状态 5.4</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
     <div class="vs">VS</div>
     <div class="team">
-      <div class="flag">🇮🇶</div><div class="name">伊拉克</div>
-      <div class="sub">FIFA #57 · 0pt · GD-6</div>
-      <div class="motivation must-win">争最佳第3名·需刷GD·战意9/10</div>
+      <div class="flag-icon">🇮🇶</div>
+      <div class="name">伊拉克</div>
+      <div class="sub">I4 · 0分 · GD? · 状态 4.3</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
   </div>
   <div class="prediction-bar">
-    <span class="pred-label pred-home">热门胜·可能穿盘</span>
-    <div class="conf-ring conf-mid">61%</div>
-    <span class="conf-tag">中信</span>
+    <span class="pred-label pred-home">热门胜 · 塞内加尔</span>
+    <div class="conf-ring conf-mid">63%</div>
+    <span class="nowrap" style="font-size:0.78rem;color:var(--text2);">中等置信度</span>
   </div>
-  <div class="key-alert alert-warn">⚡ 三条件3/3·冷热-29假过热 · 市场92% vs 模型61%背离31点 · 赢球输盘69%</div>
+  <div class="key-alert alert-warn">⚠️ 平局风险high · 市场过热29点 · 全票通过96% bullish · 三条件3/3全满足</div>
 
   <div class="score-section">
-    <div class="section-title">⚽ 模型校准xG · 塞内加尔 1.95 – 0.70 伊拉克 (总 2.65)</div>
+    <div class="section-title">比分格局</div>
     <div class="score-grid">
-      <span class="score-chip top">1-0 13.8%</span><span class="score-chip">2-0 13.4%</span><span class="score-chip">1-1 9.6%</span>
-      <span class="score-chip">2-1 9.4%</span><span class="score-chip">3-0 8.7%</span><span class="score-chip">0-0 7.1%</span>
+      <span class="score-chip pattern">主胜·小胜格局</span>
+      <span class="score-chip">1-0 11%</span><span class="score-chip">2-0 11%</span><span class="score-chip">2-1 8%</span>
+      <span class="score-chip">1-1 13%</span><span class="score-chip">0-0 10%</span>
     </div>
     <div class="prob-triple">
-      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:66%"></div><span>塞内加尔 66.5%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:21%"></div><span>平 20.5%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:12%"></div><span>伊拉克 12.4%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-home" style="width:66.5%"></div><span>主胜 66.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-draw" style="width:20.5%"></div><span>平局 20.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-away" style="width:12.4%"></div><span>客胜 12.4%</span></div>
     </div>
   </div>
+
   <div class="stats-grid">
-    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">1.22 / 6.63 / 12.40</span></div>
-    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val ">away -29 假过热</span></div>
-    <div class="stat-item"><span class="stat-label">共识</span><span class="stat-val">bullish -92% (51家)</span></div>
-    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val warn">大球 46% (盘口 3.1)</span></div>
-    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">52% (让2.0球)</span></div>
-    <div class="stat-item"><span class="stat-label">伤停</span><span class="stat-val red">门迪❌ vs 侯赛因❌+阿里❌</span></div>
-    <div class="stat-item"><span class="stat-label">状态差</span><span class="stat-val">+1.2 → 塞内加尔优</span></div>
-    <div class="stat-item"><span class="stat-label">战意</span><span class="stat-val">双方9-10·死战</span></div>
+    <div class="stat-item"><span class="stat-label">xG</span><span class="stat-val">塞内加尔 1.95 - 0.70 伊拉克 (总2.65)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">37% · 赢球输盘风险70%</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val good">+15 · 无过热</span></div>
+    <div class="stat-item"><span class="stat-label">中场</span><span class="stat-val">塞内加尔 6.4 vs 伊拉克 4.2</span></div>
   </div>
-  <div class="risk-signals">
-    <div class="risk-row">🔑 <b>48队赛制·最佳第3名</b>：0分赢球→3分可竞争12取8·战意从2.0→9.5</div>
-    <div class="risk-row">⚠️ <b>赢球输盘69%</b>：胜率66%但穿盘仅36%·让2球高风险</div>
-    <div class="risk-row">⚠️ <b>双方攻击受损</b>：门迪(塞)❌ + 侯赛因+阿里(伊)❌ → 小球倾向</div>
+
+  <div class="decision-path">
+    <span class="path-num">—</span> MOD: <span style="color:#00c853;">按共识方向</span> · 三条件全满足
+    <span class="nowrap" style="color:var(--text2);font-size:0.72rem;">↳ 平局风险上限60%</span>
   </div>
 </div>
+
+</div></div>
+
+<!-- ═══════════════ H组 ═══════════════ -->
+<div class="group-section">
+<div class="group-title"><span class="dot"></span>H组 · MD3 <span style="color:var(--text2);font-weight:400;font-size:0.82rem;">西班牙平局即出线 vs 乌拉圭必须赢球 | 佛得角vs沙特生死战</span></div>
+<div class="match-grid">
 
 <!-- 乌拉圭VS西班牙 -->
 <div class="match-card">
   <div class="card-header">
-    <div><span class="group-tag">H组 · MD3</span><div class="stadium">🏟 Hard Rock Stadium · Miami · 室外 · 08:00 CST</div></div>
-    <span class="gap-badge gap-moderate">MOD</span>
+    <div class="venue-info">
+      <div class="group-tag">H组 · 08:00 CST</div>
+      <div class="stadium">🏟 Hard Rock Stadium · 墨西哥瓜达拉哈拉</div>
+    </div>
+    <div class="right-tags">
+      <span class="gap-badge gap-moderate">MOD</span>
+      <span style="color:#ffc107;font-size:0.75rem;">排名差14</span>
+    </div>
   </div>
   <div class="teams-row">
     <div class="team">
-      <div class="flag">🇺🇾</div><div class="name">乌拉圭</div>
-      <div class="sub">FIFA #16 · 2pt · 必须赢球</div>
-      <div class="motivation must-win">3核缺阵·战意10/10</div>
+      <div class="flag-icon">🇺🇾</div>
+      <div class="name">乌拉圭</div>
+      <div class="sub">H2 · 2分 · GD? · 状态 5.6</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
-    <div class="vs">VS</div>
+    <div class="vs">VS
+      <div class="draw-warn">🔴 平赔暴跌 -8.1%</div>
+    </div>
     <div class="team">
-      <div class="flag">🇪🇸</div><div class="name">西班牙</div>
-      <div class="sub">FIFA #2 · 4pt · 平局即出线</div>
-      <div class="motivation can-draw">全力争胜避阿根廷·战意9/10</div>
+      <div class="flag-icon">🇪🇸</div>
+      <div class="name">西班牙</div>
+      <div class="sub">H1 · 4分 · GD+? · 状态 8.3 · FIFA#2</div>
+      <span class="motivation can-draw">平局即可出线</span>
     </div>
   </div>
   <div class="prediction-bar">
-    <span class="pred-label pred-away">热门胜（精英例外）</span>
-    <div class="conf-ring conf-mid">53%</div>
-    <span class="conf-tag">中信 · 临场弱化</span>
+    <span class="pred-label pred-away">热门胜 · 西班牙</span>
+    <div class="conf-ring conf-low">53%</div>
+    <span class="nowrap" style="font-size:0.78rem;color:var(--text2);">低置信度</span>
   </div>
-  <div class="key-alert alert-warn">⚠️ 共识+46%·冷热-39·两小时内降19pp·精英例外仍覆盖但信号在弱化</div>
+  <div class="key-alert alert-danger">🔴 平赔暴跌critical -8.1% · 诱盘中度58分 · 共识污染 · 平局风险critical上限50%</div>
 
   <div class="score-section">
-    <div class="section-title">⚽ 模型校准xG · 乌拉圭 0.70 – 1.95 西班牙 (总 2.65)</div>
+    <div class="section-title">比分格局</div>
     <div class="score-grid">
-      <span class="score-chip top">0-1 13.5%</span><span class="score-chip">0-2 13.2%</span><span class="score-chip">1-1 10.2%</span>
-      <span class="score-chip">1-2 9.2%</span><span class="score-chip">0-3 8.6%</span><span class="score-chip">0-0 7.5%</span>
+      <span class="score-chip pattern">客胜·小胜格局</span>
+      <span class="score-chip">0-1 13%</span><span class="score-chip">0-2 13%</span><span class="score-chip">1-2 9%</span>
+      <span class="score-chip">1-1 10%</span><span class="score-chip">0-3 8%</span>
     </div>
     <div class="prob-triple">
-      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:12%"></div><span>乌拉圭 12.4%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:21%"></div><span>平 20.5%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:66%"></div><span>西班牙 66.5%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-home" style="width:11.3%"></div><span>主 11%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-draw" style="width:28.0%"></div><span>平 28%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-away" style="width:60.6%"></div><span>客 61%</span></div>
     </div>
   </div>
+
   <div class="stats-grid">
-    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">6.08 / 3.75 / 1.61</span></div>
-    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val red">away -43 真过热</span></div>
-    <div class="stat-item"><span class="stat-label">共识</span><span class="stat-val">bearish +67% (52家)</span></div>
-    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val warn">均 25% (盘口 2.3)</span></div>
-    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">51% (让1.0球)</span></div>
-    <div class="stat-item"><span class="stat-label">伤停</span><span class="stat-val red">阿劳霍❌+德阿拉斯❌+卡诺比奥❌</span></div>
-    <div class="stat-item"><span class="stat-label">状态差</span><span class="stat-val">乌拉圭5.6 vs 西班牙8.3</span></div>
-    <div class="stat-item"><span class="stat-label">诱盘</span><span class="stat-val warn">25分 mild</span></div>
+    <div class="stat-item"><span class="stat-label">xG</span><span class="stat-val">乌拉圭 0.70 - 1.95 西班牙 (总2.65)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">42% · 赢球输盘风险80%</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val danger">-39 · 真过热(精英豁免)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val" style="color:#00c853;">小球 · 退盘2.31</span></div>
   </div>
-  <div class="risk-signals">
-    <div class="risk-row">🔑 <b>精英例外</b>：MOD+真过热→默认热门不胜·但FIFA#2覆盖→热门胜</div>
-    <div class="risk-row">🔴 <b>乌拉圭3核全缺</b>：阿劳霍(CB)+德阿拉斯卡埃塔(AM)+卡诺比奥(WG)</div>
-    <div class="risk-row">⚠️ <b>赢球输盘73%</b>：胜率66%但穿盘仅39%·让1球高风险</div>
-    <div class="risk-row">⚠️ <b>大小球严重背离</b>：xG 3.3 vs 盘口2.3·背离44%·不推荐</div>
-    <div class="risk-row" style="color:#ff9100">⚠️ 共识+46%·冷热-39·临场信号弱化·但方向仍明确</div>
+
+  <div class="decision-path">
+    <span class="path-num">①</span> MOD + 真过热 + FIFA#2 → <span style="color:#00c853;">精英例外覆盖·热门胜</span>
+    <span class="nowrap" style="color:var(--text2);font-size:0.72rem;">↳ 平局critical→上限50%</span>
   </div>
 </div>
 
-<!-- 佛得角VS沙特 -->
+<!-- 佛得角VS沙特阿拉伯 -->
 <div class="match-card">
   <div class="card-header">
-    <div><span class="group-tag">H组 · MD3</span><div class="stadium">🏟 Mercedes-Benz Stadium · Atlanta · 室内 · 08:00 CST</div></div>
-    <span class="gap-badge gap-moderate">MOD</span>
+    <div class="venue-info">
+      <div class="group-tag">H组 · 08:00 CST</div>
+      <div class="stadium">🏟 NRG Stadium · 美国休斯顿 (室内)</div>
+    </div>
+    <div class="right-tags">
+      <span class="gap-badge gap-moderate">MOD</span>
+      <span style="color:#ffc107;font-size:0.75rem;">排名差6</span>
+    </div>
   </div>
   <div class="teams-row">
     <div class="team">
-      <div class="flag">🇨🇻</div><div class="name">佛得角</div>
-      <div class="sub">FIFA #67 · 2pt · 赢球稳出线</div>
-      <div class="motivation must-win">卡布拉尔停赛·战意10/10</div>
+      <div class="flag-icon">🇨🇻</div>
+      <div class="name">佛得角</div>
+      <div class="sub">H3 · 2分 · GD? · 状态 7.1</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
     <div class="vs">VS</div>
     <div class="team">
-      <div class="flag">🇸🇦</div><div class="name">沙特</div>
-      <div class="sub">FIFA #61 · 0pt · 必须赢球</div>
-      <div class="motivation must-win">巨人杀手(2022胜阿根廷)·战意10/10</div>
+      <div class="flag-icon">🇸🇦</div>
+      <div class="name">沙特阿拉伯</div>
+      <div class="sub">H4 · 1分 · GD? · 状态 5.1</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
   </div>
   <div class="prediction-bar">
-    <span class="pred-label pred-home">热门胜·不穿盘</span>
+    <span class="pred-label pred-home">热门胜 · 佛得角 · 不穿盘</span>
     <div class="conf-ring conf-mid">60%</div>
-    <span class="conf-tag">中信 · 矛盾信号</span>
+    <span class="nowrap" style="font-size:0.78rem;color:var(--text2);">中等置信度</span>
   </div>
-  <div class="key-alert alert-warn">⚠️ 方向-概率偏差：预测佛得角胜·但对手不败率57%>43%·0-0最高(20.5%)·平局信号强</div>
+  <div class="key-alert alert-info">🟡 穿盘率仅17% · 赢球输盘83% · 平局风险high上限60% · 沙特巨人杀手血统</div>
 
   <div class="score-section">
-    <div class="section-title">⚽ 模型校准xG · 佛得角 1.05 – 0.70 沙特 (总 1.75)</div>
+    <div class="section-title">比分格局</div>
     <div class="score-grid">
-      <span class="score-chip top">0-0 20.5%</span><span class="score-chip">1-1 15.1%</span><span class="score-chip">0-1 14.4%</span>
-      <span class="score-chip">1-0 14.0%</span><span class="score-chip">2-0 7.4%</span><span class="score-chip">1-2 5.3%</span>
+      <span class="score-chip pattern">平局倾向</span>
+      <span class="score-chip">0-0 22%</span><span class="score-chip">1-1 16%</span><span class="score-chip">1-0 13%</span>
+      <span class="score-chip">0-1 15%</span><span class="score-chip">2-0 7%</span>
     </div>
     <div class="prob-triple">
-      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:43%"></div><span>佛得角 43.1%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:33%"></div><span>平 32.7%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:24%"></div><span>沙特 23.9%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-home" style="width:43.1%"></div><span>主 43%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-draw" style="width:32.7%"></div><span>平 33%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-away" style="width:23.9%"></div><span>客 24%</span></div>
     </div>
   </div>
+
   <div class="stats-grid">
-    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">2.63 / 3.28 / 2.71</span></div>
-    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val red">home +45 真过热</span></div>
-    <div class="stat-item"><span class="stat-label">共识</span><span class="stat-val">neutral +2% (51家)</span></div>
-    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val red">大球 39% (盘口 2.3)</span></div>
-    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val red">27% (让-1.0球)</span></div>
-    <div class="stat-item"><span class="stat-label">伤停</span><span class="stat-val red">卡布拉尔❌(停赛)</span></div>
-    <div class="stat-item"><span class="stat-label">平局风险</span><span class="stat-val red">high(37分)·上限60%</span></div>
-    <div class="stat-item"><span class="stat-label">战意</span><span class="stat-val">双方10·死战</span></div>
+    <div class="stat-item"><span class="stat-label">xG</span><span class="stat-val">佛得角 1.05 - 0.70 沙特 (总1.75)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val danger">17% · 极低·不穿盘</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val danger">+31 · 真过热(d12假)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val" style="color:#00c853;">小球 · 退盘2.32</span></div>
   </div>
-  <div class="risk-signals">
-    <div class="risk-row">🔴 <b>0-0概率20.5%</b> — 全场最高·平局庄盈突出</div>
-    <div class="risk-row">⚠️ <b>方向-概率矛盾</b>：预测佛得角胜·但泊松平局32.7%+沙特巨人杀手血统</div>
-    <div class="risk-row">⚠️ <b>今日最不确定</b>：三维接近(排名差6·赔率几乎平手)·平局是最值得关注的价值选项</div>
+
+  <div class="decision-path">
+    <span class="path-num">—</span> MOD + 真过热 + 无进攻威胁 → <span style="color:#00c853;">热门仍赢</span>
+    <span class="nowrap" style="color:var(--text2);font-size:0.72rem;">↳ 穿盘率17%→不穿盘</span>
   </div>
 </div>
+
+</div></div>
+
+<!-- ═══════════════ G组 ═══════════════ -->
+<div class="group-section">
+<div class="group-title"><span class="dot"></span>G组 · MD3 <span style="color:var(--text2);font-weight:400;font-size:0.82rem;">埃及平局即出线 vs 伊朗必须赢球 | 比利时生死战</span></div>
+<div class="match-grid">
 
 <!-- 埃及VS伊朗 -->
 <div class="match-card">
   <div class="card-header">
-    <div><span class="group-tag">G组 · MD3</span><div class="stadium">🏟 Lumen Field · Seattle · 室外 · 11:00 CST</div></div>
-    <span class="gap-badge gap-close">CLOSE</span>
+    <div class="venue-info">
+      <div class="group-tag">G组 · 11:00 CST</div>
+      <div class="stadium">🏟 Lumen Field · 美国西雅图</div>
+    </div>
+    <div class="right-tags">
+      <span class="gap-badge gap-close">CLOSE</span>
+      <span style="color:#448aff;font-size:0.75rem;">排名差9</span>
+    </div>
   </div>
   <div class="teams-row">
     <div class="team">
-      <div class="flag">🇪🇬</div><div class="name">埃及</div>
-      <div class="sub">FIFA #29 · 4pt · 平局即出线</div>
-      <div class="motivation can-draw">防线双主力缺阵·战意8/10</div>
+      <div class="flag-icon">🇪🇬</div>
+      <div class="name">埃及</div>
+      <div class="sub">G1 · 4分 · GD+? · 状态 8.8</div>
+      <span class="motivation can-draw">平局即可出线</span>
     </div>
-    <div class="vs">VS</div>
+    <div class="vs">VS
+      <div class="draw-warn">🔴 平赔暴跌 -12.2%</div>
+    </div>
     <div class="team">
-      <div class="flag">🇮🇷</div><div class="name">伊朗</div>
-      <div class="sub">FIFA #20 · 2pt · 必须赢球</div>
-      <div class="motivation must-win">阿兹蒙❌·美国境内当日往返·战意10/10</div>
+      <div class="flag-icon">🇮🇷</div>
+      <div class="name">伊朗</div>
+      <div class="sub">G2 · 2分 · GD? · 状态 7.4</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
   </div>
   <div class="prediction-bar">
-    <span class="pred-label pred-away">客胜（伊朗）</span>
-    <div class="conf-ring conf-low">50%</div>
-    <span class="conf-tag">极低信 · Coin Flip</span>
+    <span class="pred-label pred-home">热门胜 · 埃及</span>
+    <div class="conf-ring conf-low">53%</div>
+    <span class="nowrap" style="font-size:0.78rem;color:var(--text2);">低置信度</span>
   </div>
-  <div class="key-alert alert-danger">🔴🔴 平赔暴跌 -12.0% CRITICAL · 泊松埃及55.5% vs 模型伊朗胜·三方严重分歧</div>
+  <div class="key-alert alert-danger">🔴 平赔暴跌critical -12.2% · 穿盘率仅17% · 冷热临界20 · 伊朗场外劣势+8% · 平局风险critical</div>
 
   <div class="score-section">
-    <div class="section-title">⚽ 模型校准xG · 埃及 1.73 – 0.70 伊朗 (总 2.42)</div>
+    <div class="section-title">比分格局</div>
     <div class="score-grid">
-      <span class="score-chip top">1-1 15.0%</span><span class="score-chip">0-0 12.4%</span><span class="score-chip">1-0 11.6%</span>
-      <span class="score-chip">2-0 10.0%</span><span class="score-chip">0-1 8.7%</span><span class="score-chip">2-1 7.0%</span>
+      <span class="score-chip pattern">主胜·小胜格局</span>
+      <span class="score-chip">1-0 11%</span><span class="score-chip">2-0 10%</span><span class="score-chip">2-1 7%</span>
+      <span class="score-chip">1-1 14%</span><span class="score-chip">0-0 11%</span>
     </div>
     <div class="prob-triple">
-      <div class="prob-bar-wrap"><div class="fill fill-home" style="width:56%"></div><span>埃及 55.5%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-draw" style="width:31%"></div><span>平 31.3%</span></div>
-      <div class="prob-bar-wrap"><div class="fill fill-away" style="width:13%"></div><span>伊朗 13.2%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-home" style="width:60.6%"></div><span>主 61%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-draw" style="width:28.0%"></div><span>平 28%</span></div>
+      <div class="prob-bar-wrap"><div class="fill-away" style="width:11.3%"></div><span>客 11%</span></div>
     </div>
   </div>
+
   <div class="stats-grid">
-    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">2.46 / 2.63 / 3.70</span></div>
-    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val warn">draw -19 临界</span></div>
-    <div class="stat-item"><span class="stat-label">共识</span><span class="stat-val">bearish +88% (52家)</span></div>
-    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val red">均 33% (盘口 1.8)</span></div>
-    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val red">22% (让-1.0球)</span></div>
-    <div class="stat-item"><span class="stat-label">伤停</span><span class="stat-val red">法特希❌+阿卜杜勒❌ vs 阿兹蒙❌</span></div>
-    <div class="stat-item"><span class="stat-label">平赔暴跌</span><span class="stat-val red">-12.0% CRITICAL</span></div>
-    <div class="stat-item"><span class="stat-label">伊朗场外</span><span class="stat-val red">美国境内当日往返</span></div>
+    <div class="stat-item"><span class="stat-label">xG</span><span class="stat-val">埃及 1.95 - 0.70 伊朗 (总2.65)</span></div>
+    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val danger">17% · 赢球输盘83%</span></div>
+    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val danger">-20 · 临界[18,22)</span></div>
+    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val" style="color:#00c853;">小球 · 退盘1.81</span></div>
   </div>
-  <div class="risk-signals">
-    <div class="risk-row">🔴 <b>平赔暴跌-12%</b>：今日最强平局信号·92%公司同步·49家</div>
-    <div class="risk-row">⚠️ <b>三模型分歧</b>：泊松埃及55.5% vs 赔率伊朗25.6% vs 模型伊朗胜</div>
-    <div class="risk-row">⚠️ <b>置信度50%</b>：模型原始95%→平局critical压制→实质coin flip</div>
-    <div class="risk-row">⚠️ <b>埃及平局即出线</b>·伊朗必须赢球→经典"平局服务强队"格局</div>
+
+  <div class="decision-path">
+    <span class="path-num">①</span> CLOSE + 真过热 + 精英队 → <span style="color:#00c853;">实力碾压·精英例外</span>
+    <span class="nowrap" style="color:var(--text2);font-size:0.72rem;">↳ 平局critical→上限50%</span>
   </div>
 </div>
 
 <!-- 新西兰VS比利时 -->
-<div class="match-card">
+<div class="match-card skip">
   <div class="card-header">
-    <div><span class="group-tag">G组 · MD3</span><div class="stadium">🏟 BC Place · Vancouver · 室内 · 11:00 CST</div></div>
-    <span class="gap-badge gap-extreme">EXT</span>
+    <div class="venue-info">
+      <div class="group-tag">G组 · 11:00 CST</div>
+      <div class="stadium">🏟 BC Place · 加拿大温哥华 (室内)</div>
+    </div>
+    <div class="right-tags">
+      <span class="gap-badge gap-extreme">EXTREME</span>
+      <span style="color:#ff3d5a;font-size:0.75rem;">排名差76</span>
+    </div>
   </div>
   <div class="teams-row">
     <div class="team">
-      <div class="flag">🇳🇿</div><div class="name">新西兰</div>
-      <div class="sub">FIFA #85 · 1pt · 必须赢球</div>
-      <div class="motivation must-win">战意10/10</div>
+      <div class="flag-icon">🇳🇿</div>
+      <div class="name">新西兰</div>
+      <div class="sub">G4 · 1分 · GD? · 状态 6.2</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
     <div class="vs">VS</div>
     <div class="team">
-      <div class="flag">🇧🇪</div><div class="name">比利时</div>
-      <div class="sub">FIFA #9 · 2pt · 必须赢球确保晋级</div>
-      <div class="motivation must-win">2分出线岌岌可危·战意10/10</div>
+      <div class="flag-icon">🇧🇪</div>
+      <div class="name">比利时</div>
+      <div class="sub">G3 · 2分 · GD? · 状态 6.5</div>
+      <span class="motivation must-win">必须赢球 + 刷GD</span>
     </div>
   </div>
   <div class="prediction-bar">
-    <span class="pred-label pred-skip">⚠️ 不预测 (EXTREME)</span>
-    <div class="conf-ring" style="border-color:#8b8fa7;color:#8b8fa7;">0%</div>
-    <span class="conf-tag">强制跳过</span>
+    <span class="pred-label pred-skip">⚠️ 不预测 · EXTREME</span>
+    <div class="conf-ring conf-skip">—</div>
+    <span class="nowrap" style="font-size:0.78rem;color:var(--text2);">强制回避</span>
   </div>
-  <div class="key-alert alert-info">EXTREME·排名差76·身价17x·客胜1.18·冷热-8无过热·方向明确但比分随机</div>
+  <div class="key-alert alert-danger">⛔ EXTREME: 0-0↔7-1随机 · 所有信号降权至0% · 历史EXTREME准确率仅50%</div>
+
+  <div class="score-section">
+    <div class="section-title">参考数据（不构成预测）</div>
+    <div class="score-grid">
+      <span class="score-chip">全票通过 80%</span>
+      <span class="score-chip">穿盘率 36%</span>
+      <span class="score-chip">冷热 -7</span>
+      <span class="score-chip">大小球 升盘3.63</span>
+    </div>
+  </div>
 
   <div class="stats-grid">
-    <div class="stat-item"><span class="stat-label">百家欧赔</span><span class="stat-val">13.94 / 7.57 / 1.18</span></div>
-    <div class="stat-item"><span class="stat-label">冷热</span><span class="stat-val green">away -8 无过热</span></div>
-    <div class="stat-item"><span class="stat-label">共识</span><span class="stat-val">bearish +74% (46家)</span></div>
-    <div class="stat-item"><span class="stat-label">大小球</span><span class="stat-val">均 0% (盘口 3.6)</span></div>
-    <div class="stat-item"><span class="stat-label">穿盘率</span><span class="stat-val warn">45% (让2.0球)</span></div>
-    <div class="stat-item"><span class="stat-label">伤停</span><span class="stat-val">双方轻微</span></div>
-    <div class="stat-item"><span class="stat-label">状态</span><span class="stat-val">新西兰6.2 vs 比利时6.5</span></div>
-    <div class="stat-item"><span class="stat-label">战意</span><span class="stat-val">双方10·死战</span></div>
+    <div class="stat-item"><span class="stat-label">排名差</span><span class="stat-val danger">76</span></div>
+    <div class="stat-item"><span class="stat-label">身价比</span><span class="stat-val danger">17.1x</span></div>
+    <div class="stat-item"><span class="stat-label">出线形势</span><span class="stat-val">双方均必须赢球</span></div>
+    <div class="stat-item"><span class="stat-label">比利时</span><span class="stat-val">FIFA#? · 身价17x</span></div>
   </div>
-  <div class="risk-signals">
-    <div class="risk-row">🔑 <b>方向无悬念</b>：比利时胜·客胜赔率1.18·冷热-8无过热·市场理性</div>
-    <div class="risk-row">⚠️ <b>EXTREME跳过</b>：差距过大→比分随机(0-0到7-1都有可能)·不输出具体比分</div>
-    <div class="risk-row">⚠️ <b>比利时出线形势</b>：2分必须赢球·平局3分待定·赢球5分稳出线</div>
+
+  <div class="decision-path">
+    <span class="path-num">⑧</span> EXTREME → <span style="color:#ff3d5a;">强制回避·不预测</span>
+    <span style="color:var(--text2);font-size:0.72rem;">↳ 差距过大·结果完全随机</span>
   </div>
 </div>
 
-</div>
+</div></div>
 
-<!-- 汇总表 -->
-<div class="summary-table">
-  <h3>📋 6场预测汇总</h3>
-  <table>
-    <thead><tr><th>比赛</th><th>组</th><th>差距</th><th>预测</th><th>信</th><th>大小球</th><th>最可能比分</th><th>冷热</th><th>关键风险</th><th>建议</th></tr></thead>
-    <tbody>
-      <tr><td><b>挪威 VS 法国</b></td><td>I</td><td><span class="gap-badge gap-big">BIG</span></td><td style="color:#448aff">法国胜</td><td style="color:#ff3d5a">45%</td><td style="color:#00c853">大66%</td><td>1-1</td><td style="color:#ff9100">-18</td><td>平局CRITICAL·挪威+1价值</td><td><span class="rec rec-caution">挪威+1</span></td></tr>
-      <tr><td><b>塞内加尔 VS 伊拉克</b></td><td>I</td><td><span class="gap-badge gap-moderate">MOD</span></td><td style="color:#00c853">塞内加尔胜</td><td style="color:#ffc107">61%</td><td style="color:#ff9100">大46%</td><td>1-0</td><td style="color:#ff9100">-29</td><td>赢球输盘69%·双方攻击受损</td><td><span class="rec rec-bet">走胜平负</span></td></tr>
-      <tr><td><b>乌拉圭 VS 西班牙</b></td><td>H</td><td><span class="gap-badge gap-moderate">MOD</span></td><td style="color:#448aff">西班牙胜</td><td style="color:#ffc107">53%</td><td style="color:#ff3d5a">均25%</td><td>0-1</td><td style="color:#ff3d5a">-43</td><td>乌拉圭3核缺阵·赢球输盘73%</td><td><span class="rec rec-bet">西班牙胜</span></td></tr>
-      <tr><td><b>佛得角 VS 沙特</b></td><td>H</td><td><span class="gap-badge gap-moderate">MOD</span></td><td style="color:#00c853">佛得角胜</td><td style="color:#ffc107">60%</td><td style="color:#ff3d5a">大39%</td><td>0-0</td><td style="color:#ff3d5a">+45</td><td>0-0概率20.5%·平局信号强</td><td><span class="rec rec-avoid">回避/关注平局</span></td></tr>
-      <tr><td><b>埃及 VS 伊朗</b></td><td>G</td><td><span class="gap-badge gap-close">CLOSE</span></td><td style="color:#448aff">伊朗胜</td><td style="color:#ff3d5a">50%</td><td style="color:#ff3d5a">均33%</td><td>1-1</td><td style="color:#ff9100">-19</td><td>平赔暴跌-12%·三方分歧</td><td><span class="rec rec-avoid">回避</span></td></tr>
-      <tr><td><b>新西兰 VS 比利时</b></td><td>G</td><td><span class="gap-badge gap-extreme">EXT</span></td><td style="color:#8b8fa7">跳过</td><td>0%</td><td style="color:#8b8fa7">跳过</td><td>—</td><td style="color:#00c853">-8</td><td>EXTREME·比分随机</td><td><span class="rec rec-bet">比利时胜</span></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="note-box">
-  <strong>⚠️ 6月27日 MD3 G/H/I组 · 关键规则提醒</strong><br>
-  • <b>48队赛制</b>：12组取8个最佳第3名·0分赢球可到3分竞争·战意判定已修正<br>
-  • <b>伤停影响</b>：乌拉圭3核全缺(阿劳霍/德阿拉斯卡埃塔/卡诺比奥)·埃及防线双主力缺阵·伊拉克锋线双枪全缺<br>
-  • <b>中信方向</b>：塞内加尔胜60%·西班牙胜53%(临场弱化)<br>
-  • <b>价值选项</b>：挪威+1 @2.25(覆盖~70%)·佛得角VS沙特平局(0-0 20.5%)<br>
-  • <b>建议回避</b>：埃及VS伊朗(50% coin flip)·佛得角VS沙特(方向-概率矛盾)<br>
-  • <b>⚠️ 挪威VS法国偏差</b>：模型低估法国进攻(小组赛3.0GPG vs xG 1.95)·高估挪威防线(对伊拉克+塞内加尔均丢球)·挪威进攻含金量被塞内加尔后卫失误数据污染·45%信度偏低
+<!-- Footer -->
+<div style="text-align:center;padding:40px 0 20px;color:var(--text2);font-size:0.75rem;border-top:1px solid var(--border);margin-top:20px;">
+  <p>V4.3 · 回测54场73.5% · 比分格局化输出 · 波胆仅供参考(Top-1=15%)</p>
+  <p style="margin-top:4px;">⚠️ 所有预测仅供参考，不构成投注建议。数据来源: 500.com + 必发 + the-odds-api</p>
 </div>
 
 </div>
