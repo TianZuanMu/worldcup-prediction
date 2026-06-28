@@ -2,7 +2,7 @@
   "_meta": {
     "version": "1.0",
     "generated_at": "2026-06-23 01:00 CST",
-    "last_updated": "2026-06-28 19:51 CST",
+    "last_updated": "2026-06-28 20:07 CST",
     "model_version": "V3.34",
     "auto_update": true,
     "description": "12组小组赛最终排名预测。每次运行 update_group_predictions.py 自动刷新。"
