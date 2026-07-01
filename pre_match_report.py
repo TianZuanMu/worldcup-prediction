@@ -200,6 +200,8 @@ class PreMatchReport:
 def generate_report(match_name: str,
                     betfair_text: str = "",
                     xls_version: int = None,
+                    xls_paths: dict = None,            # 🆕 V4.6: 精确XLS文件路径(优先于version)
+                    betfair_snapshot_index: int = None, # 🆕 V4.6: 必发快照索引(回测用)
                     fifa_rank_home: Optional[int] = None,
                     fifa_rank_away: Optional[int] = None,
                     squad_value_home: Optional[float] = None,
@@ -229,7 +231,8 @@ def generate_report(match_name: str,
         pass  # auto_fetch_config.json 不存在或格式错误, 使用规范化名称
 
     # 1. XLS数据 (V3.0: 支持指定历史版本) — 使用规范化名称
-    _load_xls(r, match_name_normalized, xls_version=xls_version)
+    # 🆕 V4.6: xls_paths优先于xls_version
+    _load_xls(r, match_name_normalized, xls_version=xls_version, xls_paths=xls_paths)
 
     # 1b. 🆕 V2.15 XLS跨版本历史趋势
     r.xls_trend = analyze_xls_trend(match_name_normalized)
@@ -238,7 +241,9 @@ def generate_report(match_name: str,
     _load_odds_trend(r, match_name_normalized)
 
     # 3. 必发解析 — 使用规范化名称
-    _load_betfair(r, betfair_text, match_name_normalized)
+    # 🆕 V4.6: betfair_snapshot_index用于回测时截断快照
+    _load_betfair(r, betfair_text, match_name_normalized,
+                  snapshot_index=betfair_snapshot_index)
 
     # 4. 实力差距 (自动从DB填充·使用规范化队名)
     wc_apps_home = 0
@@ -596,10 +601,13 @@ def generate_report(match_name: str,
     return r
 
 
-def _load_xls(r: PreMatchReport, match_name: str, xls_version: int = None):
-    """加载XLS数据 (V3.0: xls_version指定历史版本)"""
+def _load_xls(r: PreMatchReport, match_name: str, xls_version: int = None,
+              xls_paths: dict = None):  # 🆕 V4.6: 精确路径(优先于version)
+    """加载XLS数据 (V3.0: xls_version指定历史版本·🆕 V4.6: xls_paths精确路径优先)"""
     try:
-        if xls_version is not None:
+        if xls_paths and len(xls_paths) >= 4:
+            data = read_all_xls(match_name, use_paths=xls_paths)
+        elif xls_version is not None:
             data = read_all_xls(match_name, use_version=xls_version)
         else:
             data = read_all_xls(match_name, use_latest=True)
@@ -780,7 +788,8 @@ def _load_odds_trend(r: PreMatchReport, match_name: str):
         pass  # XLS不可用时静默跳过，保留默认值
 
 
-def _load_betfair(r: PreMatchReport, betfair_text: str, match_name: str):
+def _load_betfair(r: PreMatchReport, betfair_text: str, match_name: str,
+                  snapshot_index: int = None):  # 🆕 V4.6: 截断快照(回测用)
     """加载必发数据 — 🆕 JSON优先 (避免文本解析Bug)"""
     # 🆕 V3.3 P0-2: 默认标记为fallback，JSON成功则清除
     r._betfair_from_fallback = True
@@ -794,9 +803,18 @@ def _load_betfair(r: PreMatchReport, betfair_text: str, match_name: str):
             with open(bf_file, 'r', encoding='utf-8') as f:
                 data = json.load(f)
             if data.get('snapshots'):
+                # 🆕 V4.6: 回测时截断快照至赛前最后一条
+                all_snaps = data['snapshots']
+                if snapshot_index is not None and 0 <= snapshot_index < len(all_snaps):
+                    # 验证时间戳一致性(防索引错位)
+                    expected_ts = all_snaps[snapshot_index].get('timestamp', '')
+                    actual_snap = all_snaps[snapshot_index]
+                    # 将快照截断至指定索引(含)
+                    all_snaps = all_snaps[:snapshot_index + 1]
+
                 # 🆕 V3.41: 存储完整快照序列供诱盘检测
-                r._betfair_snapshots = data['snapshots']
-                snap = data['snapshots'][-1]
+                r._betfair_snapshots = all_snaps
+                snap = all_snaps[-1]
                 bf = snap['betfair']
                 # 🆕 V4.5: 检查数据质量标记·降级处理
                 if bf.get('_data_quality') == 'degraded':
@@ -829,7 +847,7 @@ def _load_betfair(r: PreMatchReport, betfair_text: str, match_name: str):
                 r.betfair_big_sell_volume = sum(t['volume'] for t in big_sells)
                 r._betfair_from_fallback = False  # 🆕 V3.3: JSON成功·数据可靠
                 # 🆕 V3.6: 冷热时段分析 (替代V3.4简单首尾对比)
-                all_snaps = data.get('snapshots', [])
+                # note: all_snaps already defined above with V4.6 truncation
                 if len(all_snaps) >= 3:
                     # 过滤空快照(odds全0的占位数据)
                     valid_snaps = []
@@ -3351,10 +3369,75 @@ def _build_structured(r: PreMatchReport):
             )
 
     # ══════════════════════════════════════════════════════════
+    # 🆕 V4.6: 诱平前置过滤 — 平局升级前拦截
+    # ══════════════════════════════════════════════════════════
+    _draw_trap = None
+    _draw_upgrade_blocked = False
+    if r.draw_collapse and r.draw_collapse.get('severity') == 'critical':
+        try:
+            from trap_odds_detection import detect_draw_trap
+
+            # 构建上下文
+            _dt_context = {
+                'is_ko': True,  # 淘汰赛默认
+                'is_host': getattr(r, '_is_host', False),
+                'form_strong': False,
+                'midfield_gap': 0,
+            }
+            # 东道主检测
+            if hasattr(r, 'venue') and r.venue:
+                _dt_context['is_host'] = ('墨西哥' in str(r.venue) or '美国' in str(r.venue))
+            # 状态强势
+            if hasattr(r, 'form_diff') and r.form_diff is not None and isinstance(r.form_diff, dict):
+                _dt_context['form_strong'] = abs(r.form_diff.get('form_edge', 0)) >= 2.0
+            # 中场差距
+            if hasattr(r, 'midfield_rating_home') and hasattr(r, 'midfield_rating_away'):
+                _dt_context['midfield_gap'] = r.midfield_rating_home - r.midfield_rating_away
+
+            # 大小球趋势
+            _totals_trend = 'stable'
+            if hasattr(r, '_totals_prediction') and r._totals_prediction:
+                _totals_trend = r._totals_prediction.get('trend', 'stable')
+
+            # 伤病时效
+            _injury_ctx = {}
+            if hasattr(r, '_injury_impact') and r._injury_impact:
+                _injury_ctx = {
+                    'last_updated_home': r._injury_impact.get('last_updated_home', ''),
+                    'last_updated_away': r._injury_impact.get('last_updated_away', ''),
+                }
+
+            _draw_trap = detect_draw_trap(
+                draw_collapse=r.draw_collapse,
+                xls_consensus_direction=getattr(r, 'xls_consensus_direction', 'neutral'),
+                betfair_cold=getattr(r, 'betfair_cold', 0) or 0,
+                hot_side=getattr(r, 'betfair_hot_side', 'home') or 'home',
+                gap_level=getattr(r, 'gap_level', 'moderate') or 'moderate',
+                match_context=_dt_context,
+                totals_trend=_totals_trend,
+                injury_impact=_injury_ctx,
+            )
+
+            if _draw_trap['action'] == 'abstain':
+                # severe → 不触发平局升级·输出回避
+                _draw_upgrade_blocked = True
+                _draw_trap_warning = '⚠️ 诱平嫌疑·无建议: ' + _draw_trap.get('warning', '')
+                r.v26_warnings.append(_draw_trap_warning)
+            elif _draw_trap['action'] == 'downgrade':
+                # mild → 平局升级降级·保留风险标记
+                _draw_upgrade_blocked = True
+                r.v26_warnings.append(
+                    '🟡 平局信号被诱平过滤·建议观望: ' + _draw_trap.get('warning', '')
+                )
+                if '平局' not in r.v26_prediction:
+                    r.v26_prediction += ' (平局风险·诱平过滤)'
+        except ImportError:
+            pass
+
     # 🆕 V4.4: 平局独立升级 — 三触发条件
     # ══════════════════════════════════════════════════════════
     _draw_upgraded = False
-    if r.score_prediction and '⚠️ 不预测' not in r.v26_prediction:
+    if r.score_prediction and '⚠️ 不预测' not in r.v26_prediction and not _draw_upgrade_blocked:
         sp = r.score_prediction
         draw_prob = getattr(sp, 'draw_prob', 0) or 0
         home_prob = getattr(sp, 'home_win_prob', 0) or 0

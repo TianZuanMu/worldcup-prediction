@@ -227,6 +227,23 @@ class Config:
     trap_narrative_heat_divergence: float = 15.0     # 热度变动>15点触发叙事矛盾
     trap_confidence_adj_range: Tuple[float, float] = (-15, 5)  # 诱盘置信度调整范围
 
+    # 🆕 V4.6: 诱平检测 (Draw Trap Detection)
+    # 平赔暴跌可能被操纵·诱平检测作为平局升级的前置守卫
+    draw_trap_severe_group: int = 45       # 小组赛severe阈值(≥45→回避)
+    draw_trap_mild_group: int = 30         # 小组赛mild阈值(≥30→降级)
+    draw_trap_ko_multiplier: float = 1.2   # 淘汰赛阈值乘数(45→54, 30→36)
+    draw_trap_signals: dict = field(default_factory=lambda: {
+        # 支持信号(加分→诱平嫌疑)
+        'consensus_aligned': 20,       # 平赔暴跌+共识极端同向(>80%)
+        'totals_downgrade': 15,        # 大小球退盘伴随平赔暴跌
+        'cold_diverged': 20,           # 冷热未跟随平赔(资金流向≠平赔方向)
+        # 反信号(减分→降低诱平嫌疑)
+        'cold_follows_draw': -20,      # 冷热跟随平赔(hot_side='draw', |cold|≥15)
+        'strong_fundamental': -15,     # 基本面强势(状态≥8.5/东道主/中场差>2.0)
+        'independent_draw_driver': -25, # 独立平局驱动(伤病48h内变动)
+    })
+    draw_trap_critical_only: bool = True  # 仅critical级别(≥7%)触发诱平评分
+
     # ══════════════════════════════════════════════════════════
     # 🆕 V3.42: 碾压指数分级 + 大额卖单硬限制
     # ══════════════════════════════════════════════════════════

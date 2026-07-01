@@ -676,7 +676,8 @@ def parse_handicap_index(sheet) -> Dict[str, Any]:
 
 # ── 统一入口 ──
 
-def read_all_xls(match_name: str, use_latest: bool = True, use_version: int = None) -> Dict[str, Any]:
+def read_all_xls(match_name: str, use_latest: bool = True, use_version: int = None,
+                 use_paths: dict = None) -> Dict[str, Any]:  # 🆕 V4.6: 精确路径
     """
     读取一场比赛的全部四个XLS文件。
 
@@ -684,11 +685,15 @@ def read_all_xls(match_name: str, use_latest: bool = True, use_version: int = No
         match_name: 比赛名称, 如 '西班牙VS佛得角'
         use_latest: True=自动选择最新版本 (与use_version互斥)
         use_version: 指定版本号 (0=基础版, 1=第1次重下载, ...)
+        use_paths: 🆕 精确文件路径 {'european': 'D:/...xls', ...} (优先于version)
 
     返回:
       {...}
     """
-    paths = _build_paths(match_name, use_latest=use_latest, use_version=use_version)
+    if use_paths and len(use_paths) >= 4:
+        paths = use_paths
+    else:
+        paths = _build_paths(match_name, use_latest=use_latest, use_version=use_version)
     result = {
         'match_name': match_name,
         'files_found': [],

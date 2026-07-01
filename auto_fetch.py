@@ -137,6 +137,43 @@ class FetchResult:
         return self.xls_ready and self.betfair_ready
 
 
+# 🆕 V4.6: 记录XLS文件路径到config
+def _record_xls_paths_to_config(match_name: str, xls_results: dict, config: dict):
+    """下载成功后记录XLS文件路径，供回测数据版本锁定"""
+    try:
+        paths = {}
+        for file_type, result in xls_results.items():
+            if hasattr(result, 'success') and result.success and hasattr(result, 'file_path'):
+                paths[file_type] = result.file_path
+
+        if len(paths) >= 4:  # 四类文件齐全才记录
+            if 'matches' not in config:
+                config['matches'] = {}
+            if match_name not in config['matches']:
+                config['matches'][match_name] = {}
+
+            cfg_entry = config['matches'][match_name]
+            cfg_entry['last_xls_files'] = paths
+            cfg_entry['last_xls_fetched_at'] = datetime.now().strftime('%Y-%m-%dT%H:%M:%S')
+
+            # 同步记录必发快照数量
+            try:
+                from pathlib import Path
+                bf_file = PROJECT_DIR / 'betfair_data' / f'{match_name}.json'
+                if bf_file.exists():
+                    import json
+                    with open(bf_file, encoding='utf-8') as f:
+                        bf_data = json.load(f)
+                    snaps = bf_data.get('snapshots', []) if isinstance(bf_data, dict) else []
+                    cfg_entry['last_bf_snapshot_count'] = len(snaps)
+            except Exception:
+                pass
+
+            save_config(config)
+    except Exception as e:
+        pass  # 静默失败·不影响主流程
+
+
 def fetch_all_for_match(
     match_name: str,
     xls_match_id: str = None,
@@ -212,6 +249,10 @@ def fetch_all_for_match(
         status_parts.append(f'必发: {"✅" if result.betfair else "❌"}')
     print(f'  📋 {match_name}: {", ".join(status_parts)}')
     print(f'{"─"*50}')
+
+    # 🆕 V4.6: 记录XLS文件路径到config，供回测数据锁定
+    if include_xls and result.xls:
+        _record_xls_paths_to_config(match_name, result.xls, config)
 
     return result
 

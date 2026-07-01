@@ -1392,5 +1392,71 @@
     "prediction": {},
     "correct": true,
     "notes": "荷兰1-1摩洛哥(点球2-3)·摩洛哥点球胜出晋级16强"
+  },
+  {
+    "match_name": "科特迪瓦VS挪威",
+    "kickoff": "2026-07-01T01:00",
+    "recorded_at": "2026-07-01T19:16:27",
+    "actual": {
+      "result": "away",
+      "score": "1-2"
+    },
+    "prediction": {
+      "text": "⚠️ 热门不胜 (极端热度)",
+      "confidence": 68.8,
+      "rule": "CLOSE + 真过热(极端) → 热门不胜"
+    },
+    "features": {
+      "strength_gap": "close",
+      "fifa_rank_gap": 2,
+      "squad_value_ratio": 1.3,
+      "betfair_cold": -45
+    },
+    "correct": false,
+    "notes": "挪威2-1科特迪瓦·哈兰德86分绝杀·努萨39分首球·迪亚洛73分扳平·挪威28年首进淘汰赛·热门(挪威)胜→预测热门不胜错误"
+  },
+  {
+    "match_name": "法国VS瑞典",
+    "kickoff": "2026-07-01T05:00",
+    "recorded_at": "2026-07-01T19:16:27",
+    "actual": {
+      "result": "home",
+      "score": "3-0"
+    },
+    "prediction": {
+      "text": "热门胜",
+      "confidence": 73.0,
+      "rule": "MOD: 按共识方向"
+    },
+    "features": {
+      "strength_gap": "moderate",
+      "fifa_rank_gap": 35,
+      "squad_value_ratio": 3.0,
+      "betfair_cold": 14
+    },
+    "correct": true,
+    "notes": "法国3-0瑞典·姆巴佩2球(45+补+74分)·巴尔科拉53分·奥利塞2助·姆巴佩世界杯18球超克洛泽"
+  },
+  {
+    "match_name": "墨西哥VS厄瓜多尔",
+    "kickoff": "2026-07-01T09:00",
+    "recorded_at": "2026-07-01T19:16:27",
+    "actual": {
+      "result": "home",
+      "score": "2-0"
+    },
+    "prediction": {
+      "text": "⚠️ 平局倾向",
+      "confidence": 50.0,
+      "rule": "平局升级: 平赔暴跌critical"
+    },
+    "features": {
+      "strength_gap": "moderate",
+      "fifa_rank_gap": 9,
+      "squad_value_ratio": 1.8,
+      "betfair_cold": 31
+    },
+    "correct": false,
+    "notes": "墨西哥2-0厄瓜多尔·雷暴推迟1h·基尼奥内斯一条龙·希梅内斯抽射·东道主晋级·平赔暴跌误导→预测平局错误"
   }
 ]

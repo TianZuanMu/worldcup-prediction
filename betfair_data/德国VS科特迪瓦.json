@@ -34,7 +34,202 @@
       "notes": "赛前7小时·历史回放",
       "source": "回测构造",
       "index": 1
+    },
+    {
+      "timestamp": "2026-06-30T21:43:36",
+      "phase": "P1",
+      "odds": {
+        "home": 1.46,
+        "draw": 4.69,
+        "away": 6.49
+      },
+      "betfair": {
+        "home_price": 1.5,
+        "draw_price": 5.0,
+        "away_price": 7.6,
+        "home_volume": 50696279.0,
+        "draw_volume": 1773590.0,
+        "away_volume": 1761289.0,
+        "home_pnl": -21813261.0,
+        "draw_pnl": 45363208.0,
+        "away_pnl": 40845362.0,
+        "home_heat": 43.0,
+        "draw_heat": -84.0,
+        "away_heat": -79.0,
+        "home_prob": 0.65,
+        "draw_prob": 0.20199999999999999,
+        "away_prob": 0.147,
+        "home_trade": 0.935,
+        "draw_trade": 0.033,
+        "away_trade": 0.032,
+        "home_profit_idx": -41.0,
+        "draw_profit_idx": 83.0,
+        "away_profit_idx": 75.0
+      },
+      "big_trades": [
+        {
+          "side": "平",
+          "direction": "卖",
+          "volume": 43122.0,
+          "time": "2026-06-21 03:59"
+        },
+        {
+          "side": "主",
+          "direction": "卖",
+          "volume": 780416.0,
+          "time": "2026-06-21 03:59"
+        },
+        {
+          "side": "客",
+          "direction": "卖",
+          "volume": 13486.0,
+          "time": "2026-06-21 03:59"
+        },
+        {
+          "side": "客",
+          "direction": "买",
+          "volume": 31509.0,
+          "time": "2026-06-21 03:58"
+        },
+        {
+          "side": "平",
+          "direction": "卖",
+          "volume": 34403.0,
+          "time": "2026-06-21 03:58"
+        },
+        {
+          "side": "主",
+          "direction": "买",
+          "volume": 1165653.0,
+          "time": "2026-06-21 03:58"
+        },
+        {
+          "side": "平",
+          "direction": "卖",
+          "volume": 8039.0,
+          "time": "2026-06-21 03:57"
+        },
+        {
+          "side": "客",
+          "direction": "买",
+          "volume": 95531.0,
+          "time": "2026-06-21 03:57"
+        },
+        {
+          "side": "主",
+          "direction": "卖",
+          "volume": 1881123.0,
+          "time": "2026-06-21 03:57"
+        },
+        {
+          "side": "客",
+          "direction": "买",
+          "volume": 16439.0,
+          "time": "2026-06-21 03:56"
+        }
+      ],
+      "notes": "本场比赛必发成交量倾向于主胜,与百家欧赔概率相差较大，谨防主胜过热",
+      "source": "auto_fetch:None",
+      "index": 2
+    },
+    {
+      "timestamp": "2026-06-30T21:47:03",
+      "phase": "P1",
+      "odds": {
+        "home": 1.46,
+        "draw": 4.69,
+        "away": 6.49
+      },
+      "betfair": {
+        "home_price": 1.5,
+        "draw_price": 5.0,
+        "away_price": 7.6,
+        "home_volume": 50696279.0,
+        "draw_volume": 1773590.0,
+        "away_volume": 1761289.0,
+        "home_pnl": -21813261.0,
+        "draw_pnl": 45363208.0,
+        "away_pnl": 40845362.0,
+        "home_heat": 43.0,
+        "draw_heat": -84.0,
+        "away_heat": -79.0,
+        "home_prob": 0.65,
+        "draw_prob": 0.20199999999999999,
+        "away_prob": 0.147,
+        "home_trade": 0.935,
+        "draw_trade": 0.033,
+        "away_trade": 0.032,
+        "home_profit_idx": -41.0,
+        "draw_profit_idx": 83.0,
+        "away_profit_idx": 75.0
+      },
+      "big_trades": [
+        {
+          "side": "平",
+          "direction": "卖",
+          "volume": 43122.0,
+          "time": "2026-06-21 03:59"
+        },
+        {
+          "side": "主",
+          "direction": "卖",
+          "volume": 780416.0,
+          "time": "2026-06-21 03:59"
+        },
+        {
+          "side": "客",
+          "direction": "卖",
+          "volume": 13486.0,
+          "time": "2026-06-21 03:59"
+        },
+        {
+          "side": "客",
+          "direction": "买",
+          "volume": 31509.0,
+          "time": "2026-06-21 03:58"
+        },
+        {
+          "side": "平",
+          "direction": "卖",
+          "volume": 34403.0,
+          "time": "2026-06-21 03:58"
+        },
+        {
+          "side": "主",
+          "direction": "买",
+          "volume": 1165653.0,
+          "time": "2026-06-21 03:58"
+        },
+        {
+          "side": "平",
+          "direction": "卖",
+          "volume": 8039.0,
+          "time": "2026-06-21 03:57"
+        },
+        {
+          "side": "客",
+          "direction": "买",
+          "volume": 95531.0,
+          "time": "2026-06-21 03:57"
+        },
+        {
+          "side": "主",
+          "direction": "卖",
+          "volume": 1881123.0,
+          "time": "2026-06-21 03:57"
+        },
+        {
+          "side": "客",
+          "direction": "买",
+          "volume": 16439.0,
+          "time": "2026-06-21 03:56"
+        }
+      ],
+      "notes": "本场比赛必发成交量倾向于主胜,与百家欧赔概率相差较大，谨防主胜过热",
+      "source": "auto_fetch:None",
+      "index": 3
     }
   ],
-  "snapshot_count": 1
+  "snapshot_count": 3,
+  "updated": "2026-06-30T21:47:03"
 }

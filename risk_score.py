@@ -185,19 +185,28 @@ def draw_collapse_signal(draw_changes: list, threshold: float = -5.0, min_books:
         min_books: 最少博彩公司数
 
     Returns:
-        {'triggered': bool, 'avg_change': float, 'down_count': int, 'severity': 'critical'/'warning'/'none'}
+        {'triggered': bool, 'avg_change': float, 'down_count': int, 'severity': 'critical'/'warning'/'none',
+         'suspicious': bool, 'suspicious_reasons': list}  # 🆕 V4.6 诱平可疑标记
     """
     if not draw_changes or len(draw_changes) < min_books:
-        return {'triggered': False, 'avg_change': 0, 'down_count': 0, 'severity': 'none'}
+        return {'triggered': False, 'avg_change': 0, 'down_count': 0, 'severity': 'none',
+                'suspicious': False, 'suspicious_reasons': []}
 
     avg = sum(draw_changes) / len(draw_changes)
     down_count = sum(1 for c in draw_changes if c < -1)
 
     if avg <= threshold and down_count >= len(draw_changes) * 0.7:
         severity = 'critical' if avg <= -7 else 'warning'
-        return {'triggered': True, 'avg_change': avg, 'down_count': down_count, 'severity': severity}
+        # 🆕 V4.6: 可疑标记 — 跌幅异常 + 参与度高 → 可能被操纵
+        suspicious = (avg <= -7 and down_count >= len(draw_changes) * 0.85)
+        reasons = []
+        if suspicious:
+            reasons.append(f'平赔暴跌{abs(avg):.1f}%+{down_count}/{len(draw_changes)}公司同步下调')
+        return {'triggered': True, 'avg_change': avg, 'down_count': down_count,
+                'severity': severity, 'suspicious': suspicious, 'suspicious_reasons': reasons}
 
-    return {'triggered': False, 'avg_change': avg, 'down_count': down_count, 'severity': 'none'}
+    return {'triggered': False, 'avg_change': avg, 'down_count': down_count, 'severity': 'none',
+            'suspicious': False, 'suspicious_reasons': []}
 
 
 def detect_xls_betfair_divergence(xls_direction: str, betfair_trade_ratio: float,

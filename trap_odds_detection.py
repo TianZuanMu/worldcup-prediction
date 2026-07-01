@@ -437,6 +437,137 @@ def _signal_asian_water_contradiction(asian_companies: list) -> dict:
     return {'score': round(score), 'detail': detail, 'direction': direction}
 
 
+# ── 🆕 V4.6 诱平检测 (Draw Trap Detection) ──
+
+def detect_draw_trap(
+    draw_collapse: dict,
+    xls_consensus_direction: str,
+    betfair_cold: float,
+    hot_side: str,
+    gap_level: str,
+    match_context: Optional[dict] = None,
+    totals_trend: str = 'stable',
+    injury_impact: Optional[dict] = None,
+) -> dict:
+    """
+    诱平前置过滤 — 判断平赔暴跌是否为操纵信号。
+
+    作为平局升级的前置守卫：不改变方向预测，仅决定平局升级是否触发。
+
+    Args:
+        draw_collapse: risk_score.draw_collapse_signal() 的返回值
+        xls_consensus_direction: XLS共识方向 'bullish'/'bearish'/'neutral'
+        betfair_cold: 必发冷热指数
+        hot_side: 必发热方 'home'/'draw'/'away'
+        gap_level: 差距级别 'close'/'moderate'/'big'/'extreme'
+        match_context: 比赛上下文 {home, away, is_ko, is_host}
+        totals_trend: 大小球盘口趋势 'up'/'down'/'stable'
+        injury_impact: 伤病影响 {home_impact, away_impact, last_updated_home, last_updated_away}
+
+    Returns:
+        {'level': 'severe'/'mild'/'pass', 'score': float, 'action': 'abstain'/'downgrade'/'allow',
+         'signals': [], 'threshold_applied': float, 'warning': str}
+    """
+    match_context = match_context or {}
+    injury_impact = injury_impact or {}
+    is_ko = match_context.get('is_ko', True)  # 默认淘汰赛(保守)
+
+    # 仅critical级别触发
+    if not draw_collapse.get('triggered') or draw_collapse.get('severity') != 'critical':
+        return {'level': 'pass', 'score': 0, 'action': 'allow',
+                'signals': [], 'threshold_applied': 0, 'warning': ''}
+
+    score = 0
+    signals_detail = []
+
+    # ═══ 支持信号 (加分 → 诱平嫌疑) ═══
+
+    # ① 平赔暴跌+共识极端同向 (>80% companies)
+    consensus_extreme = (xls_consensus_direction in ('bearish', 'bullish')
+                         and abs(draw_collapse.get('avg_change', 0)) >= 7)
+    if consensus_extreme:
+        score += CONF.draw_trap_signals['consensus_aligned']
+        signals_detail.append(
+            f'平赔暴跌{abs(draw_collapse["avg_change"]):.1f}%+共识{draw_collapse.get("down_count",0)}家同向')
+
+    # ② 大小球退盘伴随平赔暴跌
+    if totals_trend == 'down':
+        score += CONF.draw_trap_signals['totals_downgrade']
+        signals_detail.append('大小球退盘伴随平赔暴跌')
+
+    # ③ 冷热未跟随平赔 (资金流向≠平赔方向 → 诱平嫌疑)
+    cold_abs = abs(betfair_cold)
+    cold_follows_draw = (hot_side == 'draw' and cold_abs >= 15)
+    if not cold_follows_draw:
+        score += CONF.draw_trap_signals['cold_diverged']
+        signals_detail.append(f'冷热|cold|={cold_abs:.0f}流向{hot_side}≠平赔方向→诱平嫌疑')
+
+    # ═══ 反信号 (减分 → 降低诱平嫌疑) ═══
+
+    # ③b 冷热跟随平赔 (hot_side='draw', |cold|≥15 → 资金确认平局)
+    if cold_follows_draw:
+        score += CONF.draw_trap_signals['cold_follows_draw']
+        signals_detail.append(f'冷热{cold_abs:.0f}流向平局→资金确认·诱平嫌疑降')
+
+    # ④ 基本面强势 (状态≥8.5 / 东道主 / 中场差>2.0)
+    is_host = match_context.get('is_host', False)
+    form_strong = match_context.get('form_strong', False)  # 需调用方传入
+    midfield_gap = match_context.get('midfield_gap', 0)
+
+    fundamental_strong = is_host or form_strong or abs(midfield_gap) > 2.0
+    if fundamental_strong:
+        score += CONF.draw_trap_signals['strong_fundamental']
+        reasons = []
+        if is_host: reasons.append('东道主')
+        if form_strong: reasons.append('状态强势')
+        if abs(midfield_gap) > 2.0: reasons.append(f'中场差{abs(midfield_gap):.1f}')
+        signals_detail.append(f'基本面强势({",".join(reasons)})→诱平嫌疑降')
+
+    # ⑤ 独立平局驱动因素 (伤病48h内变动)
+    has_recent_injury = False
+    try:
+        from datetime import datetime, timedelta
+        recent_threshold = (datetime.now() - timedelta(hours=48)).strftime('%Y-%m-%d')
+        for side_key in ('last_updated_home', 'last_updated_away'):
+            lu = injury_impact.get(side_key, '')
+            if lu and lu >= recent_threshold:
+                has_recent_injury = True
+                break
+    except Exception:
+        pass
+
+    if has_recent_injury:
+        score += CONF.draw_trap_signals['independent_draw_driver']
+        signals_detail.append('48h内伤病变动→真实平局驱动→诱平嫌疑大幅降')
+
+    # ═══ 阈值判定 ═══
+    multiplier = CONF.draw_trap_ko_multiplier if is_ko else 1.0
+    severe_threshold = CONF.draw_trap_severe_group * multiplier
+    mild_threshold = CONF.draw_trap_mild_group * multiplier
+
+    if score >= severe_threshold:
+        level = 'severe'
+        action = 'abstain'
+        warning = f'诱平嫌疑(严重·{score:.0f}分≥{severe_threshold:.0f}): ' + ' | '.join(signals_detail) + ' → 回避·无建议'
+    elif score >= mild_threshold:
+        level = 'mild'
+        action = 'downgrade'
+        warning = f'诱平嫌疑(轻度·{score:.0f}分≥{mild_threshold:.0f}): ' + ' | '.join(signals_detail) + ' → 平局升级降级·保留风险标记'
+    else:
+        level = 'pass'
+        action = 'allow'
+        warning = ''
+
+    return {
+        'level': level,
+        'score': round(score, 1),
+        'action': action,
+        'signals': signals_detail,
+        'threshold_applied': severe_threshold if level == 'severe' else mild_threshold,
+        'warning': warning,
+    }
+
+
 # ── 主入口 ──
 
 def detect_trap_odds(

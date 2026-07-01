@@ -219,6 +219,12 @@ def discover_match_ids() -> Dict[str, str]:
                     'source': 'live.500.com',
                 }
                 new_count += 1
+            elif not config['matches'][name].get('match_id'):
+                # 已有占位但无ID → 补填
+                config['matches'][name]['match_id'] = mid
+                config['matches'][name]['discovered_at'] = now_str
+                config['matches'][name]['source'] = 'live.500.com'
+                new_count += 1
         if new_count > 0:
             save_config(config)
             print(f"💾 新增 {new_count} 场比赛配置")

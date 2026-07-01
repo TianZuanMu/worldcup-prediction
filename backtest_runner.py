@@ -64,8 +64,110 @@ def run_backtest(verbose: bool = False) -> Dict:
 
     refresh_standings()
 
+    # 🆕 V4.6: 回测数据匹配 — 三级回退策略
+    xls_dir = Path('D:/')
+    bf_dir = Path('C:/Users/A/PyCharmMiscProject/betfair_data')
+    xls_types = ['european', 'asian', 'totals', 'handicap_index']
+    xls_suffixes = ['(世界杯)欧洲数据', '(亚盘)', '(大小)', '(让球指数)']
+
+    # 加载auto_fetch_config
+    af_config = {}
+    try:
+        af_config_file = Path('C:/Users/A/PyCharmMiscProject/auto_fetch_config.json')
+        if af_config_file.exists():
+            with open(af_config_file, 'r', encoding='utf-8') as f:
+                af_config = json.load(f)
+    except Exception:
+        pass
+
+    # 缓存D:盘XLS文件列表
+    xls_cache = list(xls_dir.glob('*.xls')) if xls_dir.exists() else []
+
+    def _match_data_for_match(m: dict) -> tuple:
+        """三级回退: 存储快照 → config → mtime"""
+        name = m['match_name']
+        try:
+            ko = datetime.fromisoformat(m['kickoff'].replace('T', ' '))
+        except Exception:
+            return None, None
+
+        # Tier 1: 存储的data_snapshot
+        snap = m.get('data_snapshot', {})
+        if snap and snap.get('xls_paths') and snap.get('betfair_snapshot_index') is not None:
+            return snap['xls_paths'], snap['betfair_snapshot_index']
+
+        # Tier 2: auto_fetch_config
+        af_entry = af_config.get('matches', {}).get(name, {})
+        af_paths = af_entry.get('last_xls_files')
+        af_bf_count = af_entry.get('last_bf_snapshot_count')
+        if af_paths and len(af_paths) >= 4 and af_bf_count:
+            # 验证BF快照索引
+            bf_file = bf_dir / f'{name}.json'
+            if bf_file.exists():
+                try:
+                    with open(bf_file, encoding='utf-8') as f:
+                        bf_data = json.load(f)
+                    snaps = bf_data.get('snapshots', [])
+                    # 找到最后一条赛前快照的索引
+                    last_pre_idx = None
+                    for idx, s in enumerate(snaps):
+                        ts = s.get('timestamp', '')
+                        if ts:
+                            try:
+                                if datetime.fromisoformat(ts) < ko:
+                                    last_pre_idx = idx
+                            except Exception:
+                                pass
+                    if last_pre_idx is not None:
+                        return af_paths, last_pre_idx
+                except Exception:
+                    pass
+
+        # Tier 3: mtime匹配
+        paths = {}
+        for i, xt in enumerate(xls_suffixes):
+            file_type = xls_types[i]
+            best = None
+            for f in xls_cache:
+                if name in f.name and xt in f.name:
+                    try:
+                        if datetime.fromtimestamp(f.stat().st_mtime) < ko:
+                            if best is None or f.stat().st_mtime > best.stat().st_mtime:
+                                best = f
+                    except Exception:
+                        pass
+            if best:
+                paths[file_type] = str(best)
+
+        if len(paths) < 4:
+            return None, None
+
+        # BF: 匹配最后一条赛前快照
+        bf_idx = None
+        bf_file = bf_dir / f'{name}.json'
+        if bf_file.exists():
+            try:
+                with open(bf_file, encoding='utf-8') as f:
+                    bf_data = json.load(f)
+                snaps = bf_data.get('snapshots', [])
+                for idx, s in enumerate(snaps):
+                    ts = s.get('timestamp', '')
+                    if ts:
+                        try:
+                            if datetime.fromisoformat(ts) < ko:
+                                bf_idx = idx
+                        except Exception:
+                            pass
+            except Exception:
+                pass
+
+        if bf_idx is not None:
+            return paths, bf_idx
+        return None, None
+
     results: List[BacktestResult] = []
     correct = total = skipped = errors = 0
+    skip_reasons = {'xls_missing': 0, 'bf_missing': 0, 'both_missing': 0}
 
     for m in valid:
         name = m['match_name']
@@ -73,8 +175,22 @@ def run_backtest(verbose: bool = False) -> Dict:
         actual_result = actual['result']
         actual_score = actual['score']
 
+        # 🆕 V4.6: 匹配赛前数据
+        xls_paths, bf_index = _match_data_for_match(m)
+        if xls_paths is None:
+            skipped += 1
+            if bf_index is None:
+                skip_reasons['both_missing'] += 1
+            else:
+                skip_reasons['xls_missing'] += 1
+            if verbose:
+                print(f'⏭️ {name:28s} | {"数据不可恢复":25s} | {actual_result:5s} {actual_score:5s} | {"—":5s} | {"—"}')
+            continue
+        if bf_index is None:
+            skip_reasons['bf_missing'] += 1
+
         try:
-            r = generate_report(name)
+            r = generate_report(name, xls_paths=xls_paths, betfair_snapshot_index=bf_index)
         except Exception as e:
             errors += 1
             if verbose:
@@ -152,9 +268,24 @@ def run_backtest(verbose: bool = False) -> Dict:
             if r.correct:
                 by_conf[tier]['c'] += 1
 
-    return {
+    # 🆕 V4.6: 数据跳过列表
+    data_skip_list = [
+        {'name': m['match_name'], 'reason': 'XLS+BF双缺'}
+        for m in valid
+        if not any(r.match_name == m['match_name'] for r in results)
+    ]
+
+    result = {
         'total': total, 'correct': correct, 'skipped': skipped,
         'errors': errors, 'legacy_skipped': len(skipped_list),
+        'data_skipped': skip_reasons['xls_missing'] + skip_reasons['bf_missing'] + skip_reasons['both_missing'],
+        'skip_reasons': dict(skip_reasons),
+        'data_skip_list': data_skip_list,
+        'data_coverage': {
+            'xls': f'{total + skip_reasons["xls_missing"] + skip_reasons["both_missing"]}',
+            'bf': f'{total + skip_reasons["bf_missing"] + skip_reasons["both_missing"]}',
+            'both': f'{total}',
+        },
         'accuracy': f'{correct}/{total} = {correct/total*100:.1f}%' if total > 0 else 'N/A',
         'by_gap': dict(by_gap),
         'by_confidence': dict(by_conf),
@@ -166,14 +297,32 @@ def run_backtest(verbose: bool = False) -> Dict:
         'generated_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
     }
 
+    # 🆕 V4.6: 保存回测报告JSON
+    try:
+        report_file = BACKTEST_DIR / 'backtest_report.json'
+        with open(report_file, 'w', encoding='utf-8') as f:
+            json.dump(result, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+    return result
+
 
 def print_report(result: Dict):
     """打印回测报告"""
     print(f'\n{"="*70}')
-    print(f'  V3.0 回测报告 — {result["generated_at"]}')
+    print(f'  V4.6 回测报告 — {result["generated_at"]}')
     print(f'{"="*70}')
     print(f'  准确率: {result["accuracy"]}')
-    print(f'  跳过: {result["skipped"]} EXTREME | 错误: {result["errors"]} | 跨组旧数据: {result["legacy_skipped"]}')
+
+    skip_info = result.get('skip_reasons', {})
+    data_skip = result.get('data_skipped', 0)
+    print(f'  跳过: {result["skipped"]} EXTREME | 数据缺失: {data_skip} '
+          f'(XLS缺{skip_info.get("xls_missing",0)}·BF缺{skip_info.get("bf_missing",0)}·双缺{skip_info.get("both_missing",0)}) '
+          f'| 错误: {result["errors"]} | 跨组旧数据: {result["legacy_skipped"]}')
+    if result.get('data_coverage'):
+        dc = result['data_coverage']
+        print(f'  数据覆盖: XLS{dc["xls"]}·BF{dc["bf"]}·双全{dc["both"]}')
     print(f'\n  ── 按实力差距 ──')
     for g in ['close', 'moderate', 'big', 'extreme']:
         if g in result['by_gap']:
@@ -182,6 +331,10 @@ def print_report(result: Dict):
     print(f'\n  ── 错误详情 ──')
     for e in result.get('error_list', []):
         print(f'    ❌ {e["name"]:28s} | {e["pred"][:30]:30s} | {e["actual"]:5s} | {e["conf"]}%')
+    if result.get('data_skip_list'):
+        print(f'\n  ── 数据缺失详情 ──')
+        for s in result['data_skip_list']:
+            print(f'    ⏭️ {s["name"]:28s} | {s["reason"]}')
 
 
 if __name__ == '__main__':
