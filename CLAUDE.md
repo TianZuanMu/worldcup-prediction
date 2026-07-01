@@ -1,7 +1,7 @@
-# 世界杯预测模型 V4.5.1 (回测 73.8%·伤病合并·输出重构·6场R16)
+# 世界杯预测模型 V4.6 (回测 86.4%·诱平检测·数据版本锁定)
 
-> 📅 2026-06-30 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
-> 🆕 V4.5.1: 伤病因子合并(删V3.4)·双向差分·热门不胜方向保护·进球分布覆盖场景输出
+> 📅 2026-07-01 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
+> 🆕 V4.6: 诱平前置过滤·回测数据版本锁定·新基线38/44=86.4%
 
 ## 环境与快速开始
 
@@ -24,7 +24,8 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 
 | 模块 | 频率 | 窗口 |
 |------|------|------|
-| `auto_fetch.py --cron` | 每30分钟 | 赛前48h |
+| `auto_fetch.py --cron` | 每30分钟(7,37) | 赛前48h·P4→30min/P2-3→1h/P1→6h |
+| `auto_fetch.py --all` | 手动 | 全量76场(慢·约18min·仅赛后批量) |
 
 ## V3.33 核心阈值
 
@@ -59,6 +60,9 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 | 真碾压阈值 | **≥0.85** | 跳过泊松·直出70% 🆕 V3.42 |
 | 准EXTREME带 | **0.80-0.85** | 不跳过泊松·走BIG+熔断 🆕 V3.42 |
 | 大单硬限制 | **>1M→上限60%** | 单方向大额卖单强制降信 🆕 V3.42 |
+| 诱平severe(小组赛) | **≥45** | 回避·不恢复原方向 🆕 V4.6 |
+| 诱平mild(小组赛) | **≥30** | 平局升级降级·保留风险标记 🆕 V4.6 |
+| 诱平KO乘数 | **×1.2** | 淘汰赛阈值提高(45→54, 30→36) 🆕 V4.6 |
 
 ## 核心规则
 
@@ -152,8 +156,8 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 **维度**: `match_context.py` · `recent_form.py` · `head_to_head.py` · `referee_analysis.py` · `weather_tracking.py` · `lineup_correction.py` · `knockout_motivation.py`
 **V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py`
 **V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕
-**自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py` 🆕
-**数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json`
+**自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py`
+**数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json` · `backtest/backtest_report.json` 🆕
 
 ## 自检清单
 
@@ -196,6 +200,49 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V4.4** | 06-27 | 🆕 平局独立升级(三触发)·状态分赛事权重·灰区标记·高信平局二次校验·回测75.5% |
 | **V4.5** | 06-27 | 🆕 路径倒挂检测(L2地狱·L3更优)·第三名晋级概率·淘汰赛期望难度·公平竞赛占位·66场 |
 | **V4.5.1** | 06-30 | 🆕 伤病因子合并(删V3.4)·双向差分·热门不胜方向保护·进球分布覆盖场景输出·回测73.8% |
+| **V4.6** | 07-01 | 🆕 诱平前置过滤(5维度)·回测数据版本锁定(XLS路径+BF快照索引)·平局升级前拦截·新基线86.4% |
+
+## V4.6 诱平检测 + 回测数据版本锁定 (07-01)
+
+### 诱平前置过滤 (`trap_odds_detection.py` + `pre_match_report.py`)
+
+**问题**: 平赔暴跌无条件触发平局升级，墨西哥VS厄瓜多尔被平赔-7.5%误导→预测平局→实际2-0。
+
+**修复**: 平局升级前增加诱平前置守卫，5维度评分（3支持+3反信号）：
+
+| 支持信号(加分→诱平) | 分值 | 反信号(减分→降低嫌疑) | 分值 |
+|------|:--:|------|:--:|
+| 平赔暴跌+共识极端同向 | +20 | 冷热跟随平赔 | -20 |
+| 大小球退盘伴随 | +15 | 基本面强势 | -15 |
+| 冷热未跟随平赔 | +20 | 独立平局驱动(伤病) | -25 |
+
+阈值：小组赛 mild≥30 / severe≥45，淘汰赛×1.2。
+- severe → 回避·不恢复原方向
+- mild → 平局升级降级·保留风险标记
+- pass → 正常平局升级
+
+**回测**: 墨西哥场触发mild(40≥36)·成功拦截。
+
+### 回测数据版本锁定 (`backtest_runner.py` + `pre_match_report.py`)
+
+**问题**: 回测器用**赛后当前数据**重跑，赔率页面下架后数据已变，准确率从73.8%掉到68.9%。
+
+**修复**: 三级回退匹配赛前数据：
+1. 存储的`data_snapshot`（精确路径）
+2. `auto_fetch_config.json`的`last_xls_files`+BF快照索引
+3. D:盘文件mtime<开球时间匹配
+
+`generate_report()`新增`xls_paths`/`betfair_snapshot_index`参数，回测时锁定版本。
+
+**新基线**: 38/44=86.4%（CLOSE 86%·MOD 85%·BIG 92%·EXT 75%）。24场无赛前数据被跳过。
+
+### 数据路径自动记录 (`auto_fetch.py`)
+
+`fetch_all_for_match()`成功后自动写入`last_xls_files`和`last_bf_snapshot_count`到config。
+
+### auto_fetch_xls.py修复
+
+`discover_match_ids()`新增`elif not match_id`分支：已有占位但ID为空时自动补填（修复7/3三场ID缺失）。
 
 ## V4.5.1 伤病合并 + 输出重构 (06-30)
 
