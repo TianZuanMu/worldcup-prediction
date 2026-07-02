@@ -2168,9 +2168,76 @@ def _apply_v26_rules(r: PreMatchReport):
             r.v26_prediction = '热门胜 (热度调整·MOD)'
             base_conf = 55 + int(r._heat_shift['favorite'])
         else:
-            r.v26_rule = 'MOD: 按共识方向'
-            r.v26_prediction = '热门胜' if r.xls_consensus_direction in ('bullish', 'neutral') else '客胜倾向'
-            base_conf = 70
+            # 🆕 V4.6.1: 共识-基本面交叉矩阵
+            # 共识幅度
+            cons_pct = abs(getattr(r, 'xls_consensus_pct', 0) or 0)
+            if cons_pct >= CONF.consensus_strong_threshold:
+                cons_strength = 'strong'
+            elif cons_pct >= CONF.consensus_weak_threshold:
+                cons_strength = 'moderate'
+            else:
+                cons_strength = 'weak'
+
+            # 基本面强度 = (市场隐含 + 市场隐含) / 2 (赛前无泊松·用市场隐含代理)
+            # 🆕 从XLS欧赔估算市场隐含胜率
+            try:
+                s = getattr(r, 'xls_summary', {}) or {}
+                h_odds = float(s.get('home_avg', 0) or 0)
+                d_odds = float(s.get('draw_avg', 0) or 0)
+                a_odds = float(s.get('away_avg', 0) or 0)
+                if h_odds > 1 and d_odds > 1 and a_odds > 1:
+                    total_inv = 1/h_odds + 1/d_odds + 1/a_odds
+                    market_implied = (1/h_odds) / total_inv * 100  # 主胜隐含概率%
+                    # 客胜倾向场景: 取较强一方的概率
+                    away_implied = (1/a_odds) / total_inv * 100
+                    fundamental_strength = max(market_implied, away_implied)
+                else:
+                    fundamental_strength = 50  # fallback
+            except Exception:
+                fundamental_strength = 50
+
+            if fundamental_strength >= CONF.fundamental_strong_threshold:
+                fund_strength = 'strong'
+            elif fundamental_strength >= CONF.fundamental_weak_threshold:
+                fund_strength = 'moderate'
+            else:
+                fund_strength = 'weak'
+
+            # 交叉矩阵
+            if cons_strength == 'weak':
+                # weak共识 → 回归实力
+                r.v26_rule = f'MOD: 弱共识({cons_pct:.0f}%)→回归实力'
+                r.v26_prediction = '热门胜'
+                base_conf = 65
+            elif cons_strength == 'moderate' and fund_strength == 'strong':
+                # 基本面碾压 → 覆盖共识
+                r.v26_rule = f'MOD: 共识({cons_pct:.0f}%)弱于基本面({fundamental_strength:.0f}%)→回归实力'
+                r.v26_prediction = '热门胜'
+                base_conf = 60
+            elif cons_strength == 'strong' and fund_strength == 'strong':
+                # 三方分歧
+                r.v26_rule = f'MOD: 强共识({cons_pct:.0f}%)vs强基本面({fundamental_strength:.0f}%)→无明确方向'
+                r.v26_prediction = '热门胜 (三方分歧·低信)'
+                base_conf = 45
+            elif cons_strength == 'strong' and fund_strength == 'weak':
+                # 共识主导
+                r.v26_rule = f'MOD: 强共识({cons_pct:.0f}%)→按共识'
+                r.v26_prediction = '热门胜' if r.xls_consensus_direction in ('bullish', 'neutral') else '客胜倾向'
+                base_conf = 65
+            else:
+                # moderate+moderate / strong+moderate → 按共识·降信
+                conf_penalty = -10 if cons_strength == 'moderate' else -5
+                r.v26_rule = f'MOD: 共识({cons_pct:.0f}%)·基本面({fundamental_strength:.0f}%)→按共识{conf_penalty:+d}'
+                r.v26_prediction = '热门胜' if r.xls_consensus_direction in ('bullish', 'neutral') else '客胜倾向'
+                base_conf = 70 + conf_penalty
+                r.v26_warnings.append(
+                    f'📊 共识质量: {cons_strength}共识+{fund_strength}基本面→按共识方向·降信{conf_penalty:+d}%'
+                )
+
+            rule_brief = r.v26_rule.split(':')[-1].strip() if ':' in r.v26_rule else r.v26_rule
+            r.v26_warnings.append(
+                f'📊 共识({cons_pct:.0f}%·{cons_strength})×基本面({fundamental_strength:.0f}%·{fund_strength}) → {rule_brief}'
+            )
         # V2.8: 东道主因子调整置信度
         if is_host_match and host_side == 'home' and host_faded:
             host_mult = host_discount.get('consensus_mult', 1.0)

@@ -404,66 +404,93 @@
       "kickoff": "2026-07-02 00:00",
       "discovered_at": "2026-06-28 14:15",
       "source": "live.500.com",
-      "last_fetch": "2026-07-01 19:07"
+      "last_fetch": "2026-07-01 23:37"
     },
     "比利时VS塞内加尔": {
       "match_id": "1359184",
       "kickoff": "2026-07-02 04:00",
       "discovered_at": "2026-06-28 14:15",
       "source": "live.500.com",
-      "last_fetch": "2026-07-01 19:07"
+      "last_fetch": "2026-07-02 03:37"
     },
     "美国VS波黑": {
       "match_id": "1359181",
       "kickoff": "2026-07-02 08:00",
       "discovered_at": "2026-06-28 14:15",
       "source": "live.500.com",
-      "last_fetch": "2026-07-01 15:37"
+      "last_fetch": "2026-07-02 07:37"
     },
     "西班牙VS奥地利": {
       "match_id": "1359190",
       "kickoff": "2026-07-03 03:00",
       "discovered_at": "2026-06-30 23:07",
       "source": "live.500.com",
-      "last_fetch": "2026-07-01 16:07"
+      "last_fetch": "2026-07-02 20:07"
     },
     "葡萄牙VS克罗地亚": {
       "match_id": "1359187",
       "kickoff": "2026-07-03 07:00",
       "discovered_at": "2026-06-30 23:07",
       "source": "live.500.com",
-      "last_fetch": "2026-07-01 19:07"
+      "last_fetch": "2026-07-02 20:07"
     },
     "瑞士VS阿尔及利亚": {
       "match_id": "1359192",
       "kickoff": "2026-07-03 11:00",
       "discovered_at": "2026-06-30 23:07",
       "source": "live.500.com",
-      "last_fetch": "2026-07-01 17:07"
+      "last_fetch": "2026-07-02 17:07"
     },
     "澳大利亚VS埃及": {
-      "match_id": "",
+      "match_id": "1359197",
       "kickoff": "2026-07-04 02:00",
-      "discovered_at": "2026-06-28 14:15",
-      "source": "live.500.com"
+      "discovered_at": "2026-07-01 22:07",
+      "source": "live.500.com",
+      "last_fetch": "2026-07-02 15:42",
+      "last_xls_files": {
+        "european": "D:澳大利亚VS埃及(世界杯)欧洲数据 (2).xls",
+        "asian": "D:澳大利亚VS埃及(亚盘) (3).xls",
+        "totals": "D:澳大利亚VS埃及(大小) (3).xls",
+        "handicap_index": "D:澳大利亚VS埃及(让球指数) (3).xls"
+      },
+      "last_xls_fetched_at": "2026-07-02T09:43:06",
+      "last_bf_snapshot_count": 4
     },
     "阿根廷VS佛得角": {
-      "match_id": "",
+      "match_id": "1359194",
       "kickoff": "2026-07-04 06:00",
-      "discovered_at": "2026-06-28 14:15",
-      "source": "live.500.com"
+      "discovered_at": "2026-07-01 22:07",
+      "source": "live.500.com",
+      "last_fetch": "2026-07-02 15:42",
+      "last_xls_files": {
+        "european": "D:阿根廷VS佛得角(世界杯)欧洲数据 (2).xls",
+        "asian": "D:阿根廷VS佛得角(亚盘) (2).xls",
+        "totals": "D:阿根廷VS佛得角(大小) (2).xls",
+        "handicap_index": "D:阿根廷VS佛得角(让球指数) (2).xls"
+      },
+      "last_xls_fetched_at": "2026-07-02T09:42:53",
+      "last_bf_snapshot_count": 3
     },
     "哥伦比亚VS加纳": {
-      "match_id": "",
+      "match_id": "1359196",
       "kickoff": "2026-07-04 09:30",
-      "discovered_at": "2026-06-28 14:15",
-      "source": "live.500.com"
+      "discovered_at": "2026-07-01 22:07",
+      "source": "live.500.com",
+      "last_fetch": "2026-07-02 15:43",
+      "last_xls_files": {
+        "european": "D:哥伦比亚VS加纳(世界杯)欧洲数据 (1).xls",
+        "asian": "D:哥伦比亚VS加纳(亚盘) (1).xls",
+        "totals": "D:哥伦比亚VS加纳(大小) (1).xls",
+        "handicap_index": "D:哥伦比亚VS加纳(让球指数) (1).xls"
+      },
+      "last_xls_fetched_at": "2026-07-02T09:43:01",
+      "last_bf_snapshot_count": 2
     }
   },
   "cookie_string": "",
   "download_delay": 2.0,
   "timeout": 30,
   "max_retries": 3,
-  "last_discovery": "2026-07-01 10:37:02",
+  "last_discovery": "2026-07-02 09:42:32",
   "preferred_source": "500com"
 }

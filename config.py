@@ -244,6 +244,12 @@ class Config:
     })
     draw_trap_critical_only: bool = True  # 仅critical级别(≥7%)触发诱平评分
 
+    # 🆕 V4.6.1: 共识质量加权 (Consensus Quality)
+    consensus_weak_threshold: float = 30.0    # <30%→weak共识
+    consensus_strong_threshold: float = 60.0  # >60%→strong共识
+    fundamental_strong_threshold: float = 65.0 # 基本面(泊松+市场)/2 >65%→strong
+    fundamental_weak_threshold: float = 50.0   # <50%→weak基本面
+
     # ══════════════════════════════════════════════════════════
     # 🆕 V3.42: 碾压指数分级 + 大额卖单硬限制
     # ══════════════════════════════════════════════════════════

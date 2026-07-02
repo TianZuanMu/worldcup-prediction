@@ -1458,5 +1458,71 @@
     },
     "correct": false,
     "notes": "墨西哥2-0厄瓜多尔·雷暴推迟1h·基尼奥内斯一条龙·希梅内斯抽射·东道主晋级·平赔暴跌误导→预测平局错误"
+  },
+  {
+    "match_name": "英格兰VS民主刚果",
+    "kickoff": "2026-07-02T00:00",
+    "recorded_at": "2026-07-02T18:36:55",
+    "actual": {
+      "result": "home",
+      "score": "2-1"
+    },
+    "prediction": {
+      "text": "热门胜",
+      "confidence": 55.0,
+      "rule": "BIG + 庄家结构无过热 → 热度虚高·实力优先"
+    },
+    "features": {
+      "strength_gap": "big",
+      "fifa_rank_gap": 42,
+      "squad_value_ratio": 13.1,
+      "betfair_cold": -6
+    },
+    "correct": true,
+    "notes": "英格兰2-1民主刚果·凯恩2球(75+86分)逆转·西彭加7分首球·英格兰1/8决赛对墨西哥"
+  },
+  {
+    "match_name": "比利时VS塞内加尔",
+    "kickoff": "2026-07-02T04:00",
+    "recorded_at": "2026-07-02T18:36:55",
+    "actual": {
+      "result": "draw",
+      "score": "2-2"
+    },
+    "prediction": {
+      "text": "客胜倾向",
+      "confidence": 61.7,
+      "rule": "MOD: 按共识方向"
+    },
+    "features": {
+      "strength_gap": "moderate",
+      "fifa_rank_gap": 6,
+      "squad_value_ratio": 2.0,
+      "betfair_cold": 16
+    },
+    "correct": true,
+    "notes": "比利时3-2塞内加尔(加时·常规2-2)·0-2落后连扳2球·卢卡库86+蒂莱曼斯89·加时点球绝杀·预测客胜倾向→常规时间平局 正确"
+  },
+  {
+    "match_name": "美国VS波黑",
+    "kickoff": "2026-07-02T08:00",
+    "recorded_at": "2026-07-02T18:36:55",
+    "actual": {
+      "result": "home",
+      "score": "2-0"
+    },
+    "prediction": {
+      "text": "热门胜",
+      "confidence": 55.0,
+      "rule": "BIG + 庄家结构无过热 → 热度虚高·实力优先"
+    },
+    "features": {
+      "strength_gap": "big",
+      "fifa_rank_gap": 47,
+      "squad_value_ratio": 4.5,
+      "betfair_cold": 18
+    },
+    "correct": true,
+    "notes": "美国2-0波黑·巴洛贡45+补破门+64分红牌·蒂尔曼82分任意球·10人美国守住·三东道主全晋级"
   }
 ]
