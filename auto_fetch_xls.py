@@ -261,6 +261,33 @@ def find_match_id(match_name: str) -> Optional[str]:
         save_config(config)
         return discovered[match_name]
 
+    # 🆕 V4.7: 500.com可能反转主客顺序→尝试反向队名查找
+    if 'VS' in match_name:
+        home, away = match_name.split('VS', 1)
+        reversed_name = f'{away}VS{home}'
+        if reversed_name in discovered:
+            mid = discovered[reversed_name]
+            if 'matches' not in config:
+                config['matches'] = {}
+            config['matches'][match_name] = {
+                'match_id': mid,
+                'discovered_at': datetime.now().strftime('%Y-%m-%d %H:%M'),
+                'source': 'reverse_alias',
+            }
+            save_config(config)
+            return mid
+        # Also check existing config for reversed name
+        if reversed_name in config.get('matches', {}):
+            mid = config['matches'][reversed_name].get('match_id')
+            if mid:
+                config['matches'][match_name] = {
+                    'match_id': mid,
+                    'discovered_at': datetime.now().strftime('%Y-%m-%d %H:%M'),
+                    'source': 'reverse_alias',
+                }
+                save_config(config)
+                return mid
+
     return None
 
 

@@ -78,14 +78,14 @@ MATCH_SCHEDULE = [
     (7,  4,  6, 0, "阿根廷", "佛得角"),
     (7,  4,  9, 30, "哥伦比亚", "加纳"),
     # ═══ 1/8决赛 ═══ (R16胜者对阵·赛果后自动补全)
-    (7,  5,  1, 0, "M1胜者", "M3胜者"),
-    (7,  5,  5, 0, "M2胜者", "M5胜者"),
-    (7,  6,  4, 0, "M4胜者", "M6胜者"),
-    (7,  6,  8, 0, "M7胜者", "M8胜者"),
-    (7,  7,  3, 0, "M11胜者", "M12胜者"),
-    (7,  7,  8, 0, "M9胜者", "M10胜者"),
-    (7,  8,  0, 0, "M14胜者", "M16胜者"),
-    (7,  8,  4, 0, "M13胜者", "M15胜者"),
+    (7,  5,  1, 0, "M1胜者", "M4胜者"),   # 加拿大 VS 摩洛哥
+    (7,  5,  5, 0, "M3胜者", "M6胜者"),   # 巴拉圭 VS 法国
+    (7,  6,  4, 0, "M2胜者", "M5胜者"),   # 巴西 VS 挪威
+    (7,  6,  8, 0, "M7胜者", "M8胜者"),   # 墨西哥 VS 英格兰
+    (7,  7,  3, 0, "M12胜者", "M11胜者"),  # 葡萄牙 VS 西班牙 (500.com主客顺序)
+    (7,  7,  8, 0, "M10胜者", "M9胜者"),   # 美国 VS 比利时 (500.com主客顺序)
+    (7,  8,  0, 0, "M15胜者", "M14胜者"),  # 阿根廷 VS 埃及
+    (7,  8,  4, 0, "M13胜者", "M16胜者"),  # 瑞士 VS 哥伦比亚
     # ═══ 1/4决赛 ═══
     (7, 10,  4, 0, "Q1胜者", "Q2胜者"),
     (7, 11,  3, 0, "Q5胜者", "Q6胜者"),
@@ -100,11 +100,130 @@ MATCH_SCHEDULE = [
     (7, 20,  3, 0, "S1胜者", "S2胜者"),
 ]
 
+# 🆕 V4.7: R32比赛编号 → 比赛名称映射 (用于淘汰赛占位符自动解析)
+R32_MATCH_MAP = {
+    'M1':  '南非VS加拿大',
+    'M2':  '巴西VS日本',
+    'M3':  '德国VS巴拉圭',
+    'M4':  '荷兰VS摩洛哥',
+    'M5':  '科特迪瓦VS挪威',
+    'M6':  '法国VS瑞典',
+    'M7':  '墨西哥VS厄瓜多尔',
+    'M8':  '英格兰VS民主刚果',
+    'M9':  '比利时VS塞内加尔',
+    'M10': '美国VS波黑',
+    'M11': '西班牙VS奥地利',
+    'M12': '葡萄牙VS克罗地亚',
+    'M13': '瑞士VS阿尔及利亚',
+    'M14': '澳大利亚VS埃及',
+    'M15': '阿根廷VS佛得角',
+    'M16': '哥伦比亚VS加纳',
+}
+
 # 窗口设置 (小时)
 PRE_MATCH_WINDOW = 2.0    # 赛前拉取窗口 (赛前2h开始)
 IN_MATCH_WINDOW = 0       # 赛中不拉取 (比赛开始即停止)
 FETCH_COOLDOWN = 9.5      # 两次拉取最小间隔(分钟) - 略小于10分钟cron
 AUTO_FETCH_COOLDOWN = 20  # auto_fetch 最小间隔(分钟) - XLS/必发变化慢
+
+
+# 🆕 V4.7: 淘汰赛完整对阵树 (递归解析)
+# format: upper_label → (lower_label_a, lower_label_b)
+KO_TREE = {
+    # QF: Q标签 → R16对阵的两个M标签
+    'Q1': ('M1', 'M4'),   'Q2': ('M3', 'M6'),
+    'Q3': ('M2', 'M5'),   'Q4': ('M7', 'M8'),
+    'Q5': ('M11', 'M12'), 'Q6': ('M9', 'M10'),
+    'Q7': ('M15', 'M14'), 'Q8': ('M13', 'M16'),
+    # SF: S标签 → QF对阵的两个Q标签
+    'S1': ('Q1', 'Q2'),   'S2': ('Q5', 'Q6'),
+    'S3': ('Q3', 'Q4'),   'S4': ('Q7', 'Q8'),
+}
+
+
+# 🆕 V4.7: 淘汰赛占位符自动解析 (支持M/Q/S递归)
+def _resolve_placeholder(label: str) -> str:
+    """
+    解析淘汰赛占位符为真实队名。递归支持 M→Q→S 全链路。
+
+    M1胜者 → 查R32赛果 → 返回晋级队名
+    Q1胜者 → 递归M1+M3 → 查R16赛果 → 返回晋级队名
+    S1胜者 → 递归Q1+Q2 → 查QF赛果 → 返回晋级队名
+    """
+    import re
+    import json
+    from pathlib import Path
+
+    match = re.match(r'([MQS]\d+)(胜者|败者)', label)
+    if not match:
+        return label
+
+    key = match.group(1)   # 'M1' / 'Q1' / 'S1'
+    is_loser = (match.group(2) == '败者')
+
+    # 确定来源比赛名
+    source_name = None
+
+    if key.startswith('M'):
+        # M级别: 直接查R32映射
+        source_name = R32_MATCH_MAP.get(key)
+    elif key in KO_TREE:
+        # Q/S级别: 递归解析两个下级 → 拼出比赛名
+        a_key, b_key = KO_TREE[key]
+        team_a = _resolve_placeholder(f'{a_key}胜者')
+        team_b = _resolve_placeholder(f'{b_key}胜者')
+        if '胜者' not in team_a and '胜者' not in team_b:
+            source_name = f'{team_a}VS{team_b}'
+
+    if not source_name:
+        return label
+
+    # 查找赛果
+    try:
+        bf = Path(__file__).parent / 'backtest' / 'matches.json'
+        if not bf.exists():
+            return label
+        with open(bf, 'r', encoding='utf-8') as f:
+            all_matches = json.load(f)
+
+        for m in all_matches:
+            if m.get('match_name') == source_name:
+                actual = m.get('actual', {})
+                result = actual.get('result', '')
+                notes = m.get('notes', '')
+
+                if not result:
+                    return label  # 赛果未录入
+
+                home_team = source_name.split('VS')[0]
+                away_team = source_name.split('VS')[1] if 'VS' in source_name else ''
+
+                if is_loser:
+                    advancing = away_team if result == 'home' else home_team
+                else:
+                    if result == 'home':
+                        advancing = home_team
+                    elif result == 'away':
+                        advancing = away_team
+                    else:  # draw → 点球/加时
+                        advancing = None
+                        for team in [home_team, away_team]:
+                            if re.search(team + r'(晋级|胜出|点球胜|加时胜|加时点球)', notes):
+                                advancing = team
+                                break
+                        if not advancing:
+                            score_match = re.match(r'(\D+?)(\d+)-(\d+)(\D+)', notes)
+                            if score_match:
+                                h_score = int(score_match.group(2))
+                                a_score = int(score_match.group(3))
+                                advancing = home_team if h_score > a_score else away_team
+                        if not advancing:
+                            return label
+
+                return advancing
+        return label
+    except Exception:
+        return label
 
 
 def get_active_matches() -> list:
@@ -114,9 +233,19 @@ def get_active_matches() -> list:
 
     for m in MATCH_SCHEDULE:
         month, day, hour, minute, home, away = m
-        # 跳过未填的比赛
-        if "待更新" in home or "胜者" in home or "败者" in home:
+        # 跳过"待更新"的占位
+        if "待更新" in home or "待更新" in away:
             continue
+
+        # 🆕 V4.7: 尝试解析"胜者/败者"占位符
+        if "胜者" in home or "败者" in home:
+            home = _resolve_placeholder(home)
+            if "胜者" in home or "败者" in home:
+                continue  # 解析失败·跳过
+        if "胜者" in away or "败者" in away:
+            away = _resolve_placeholder(away)
+            if "胜者" in away or "败者" in away:
+                continue  # 解析失败·跳过
 
         try:
             kickoff = datetime(2026, month, day, hour, minute, tzinfo=BJT)

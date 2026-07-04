@@ -446,10 +446,20 @@ def get_match_schedule() -> List[Tuple[str, datetime]]:
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
 
+        # 🆕 V4.7: 淘汰赛占位符自动解析
+        _resolve = getattr(module, '_resolve_placeholder', lambda x: x)
+
         for m in module.MATCH_SCHEDULE:
             month, day, hour, minute, home, away = m
-            if '待更新' in home or '胜者' in home or '败者' in home:
+            if '待更新' in home or '待更新' in away:
                 continue
+            # 尝试解析占位符
+            if '胜者' in home or '败者' in home:
+                home = _resolve(home)
+            if '胜者' in away or '败者' in away:
+                away = _resolve(away)
+            if '胜者' in home or '败者' in home or '胜者' in away or '败者' in away:
+                continue  # 解析失败·跳过
             try:
                 ko = datetime(2026, month, day, hour, minute)
                 match_name = f'{home}VS{away}'

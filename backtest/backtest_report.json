@@ -3,7 +3,7 @@
   "correct": 38,
   "skipped": 28,
   "errors": 0,
-  "legacy_skipped": 7,
+  "legacy_skipped": 16,
   "data_skipped": 24,
   "skip_reasons": {
     "xls_missing": 0,
@@ -137,21 +137,21 @@
       "c": 3,
       "t": 3
     },
+    "70.0-80.0%": {
+      "c": 2,
+      "t": 3
+    },
     "60.0-70.0%": {
-      "c": 8,
-      "t": 11
+      "c": 6,
+      "t": 8
     },
     "50-60%": {
       "c": 11,
       "t": 13
     },
     "60-70%": {
-      "c": 10,
-      "t": 10
-    },
-    "70.0-80.0%": {
-      "c": 1,
-      "t": 1
+      "c": 11,
+      "t": 11
     },
     "40-50%": {
       "c": 5,
@@ -163,14 +163,14 @@
       "name": "荷兰VS日本",
       "pred": "热门胜 (热度调整·MOD)",
       "actual": "draw",
-      "conf": 64.7,
+      "conf": 70.8,
       "gap": "moderate"
     },
     {
       "name": "比利时VS伊朗",
       "pred": "热门胜",
       "actual": "draw",
-      "conf": 65.2,
+      "conf": 65.8,
       "gap": "moderate"
     },
     {
@@ -184,7 +184,7 @@
       "name": "英格兰VS加纳",
       "pred": "热门胜",
       "actual": "draw",
-      "conf": 67.2,
+      "conf": 68.7,
       "gap": "extreme"
     },
     {
@@ -202,5 +202,5 @@
       "gap": "close"
     }
   ],
-  "generated_at": "2026-07-01 19:49:04"
+  "generated_at": "2026-07-04 12:59:26"
 }

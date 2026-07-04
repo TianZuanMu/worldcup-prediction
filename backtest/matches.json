@@ -1524,5 +1524,137 @@
     },
     "correct": true,
     "notes": "美国2-0波黑·巴洛贡45+补破门+64分红牌·蒂尔曼82分任意球·10人美国守住·三东道主全晋级"
+  },
+  {
+    "match_name": "西班牙VS奥地利",
+    "kickoff": "2026-07-03T03:00",
+    "recorded_at": "2026-07-03T19:07:10",
+    "actual": {
+      "result": "home",
+      "score": "3-0"
+    },
+    "prediction": {
+      "text": "热门胜 (精英例外·过热覆盖)",
+      "confidence": 68.0,
+      "rule": "MOD + 真过热 → 精英例外覆盖"
+    },
+    "features": {
+      "strength_gap": "moderate",
+      "fifa_rank_gap": 22,
+      "squad_value_ratio": 3.6,
+      "betfair_cold": 23
+    },
+    "correct": true,
+    "notes": "西班牙3-0奥地利·奥亚萨瓦尔2球(36+89分)·波罗66分头球·西班牙连续34场不败·本届0失球"
+  },
+  {
+    "match_name": "葡萄牙VS克罗地亚",
+    "kickoff": "2026-07-03T07:00",
+    "recorded_at": "2026-07-03T19:07:10",
+    "actual": {
+      "result": "home",
+      "score": "2-1"
+    },
+    "prediction": {
+      "text": "主胜",
+      "confidence": 65.0,
+      "rule": "CLOSE: 按共识方向预测"
+    },
+    "features": {
+      "strength_gap": "close",
+      "fifa_rank_gap": 6,
+      "squad_value_ratio": 2.1,
+      "betfair_cold": 18
+    },
+    "correct": true,
+    "notes": "葡萄牙2-1克罗地亚·佩里希奇53分·C罗68分点球·拉莫斯90+4头球绝杀·C罗世界杯淘汰赛首球·魔笛告别"
+  },
+  {
+    "match_name": "瑞士VS阿尔及利亚",
+    "kickoff": "2026-07-03T11:00",
+    "recorded_at": "2026-07-03T19:07:10",
+    "actual": {
+      "result": "home",
+      "score": "2-0"
+    },
+    "prediction": {
+      "text": "热门胜·不穿盘(竞彩) (平局风险·诱平过滤)",
+      "confidence": 50.0,
+      "rule": "MOD + 真过热 + 无进攻威胁 → 热门仍赢"
+    },
+    "features": {
+      "strength_gap": "moderate",
+      "fifa_rank_gap": 9,
+      "squad_value_ratio": 1.7,
+      "betfair_cold": 34
+    },
+    "correct": true,
+    "notes": "瑞士2-0阿尔及利亚·恩博洛10分·恩多耶46分·瑞士下半场开场1分钟再进球创纪录"
+  },
+  {
+    "match_name": "澳大利亚VS埃及",
+    "kickoff": "2026-07-04T02:00",
+    "recorded_at": "2026-07-04T11:38:38",
+    "actual": {
+      "result": "draw",
+      "score": "1-1"
+    },
+    "prediction": {
+      "text": "热门胜 (热度调整·CLOSE)",
+      "confidence": 58.0,
+      "rule": "CLOSE + 真过热(温和) → 热门胜·热度调整"
+    },
+    "features": {
+      "strength_gap": "close",
+      "fifa_rank_gap": 2,
+      "squad_value_ratio": 1.1,
+      "betfair_cold": -29
+    },
+    "correct": false,
+    "notes": "澳大利亚1-1埃及(埃及晋级)·常规时间平局·预测热门胜(埃及)错误"
+  },
+  {
+    "match_name": "阿根廷VS佛得角",
+    "kickoff": "2026-07-04T06:00",
+    "recorded_at": "2026-07-04T11:38:38",
+    "actual": {
+      "result": "draw",
+      "score": "1-1"
+    },
+    "prediction": {
+      "text": "⚠️ 不预测 (EXTREME: 0-0↔7-1随机)",
+      "confidence": 0,
+      "rule": "EXTREME → 强制回避"
+    },
+    "features": {
+      "strength_gap": "extreme",
+      "fifa_rank_gap": 66,
+      "squad_value_ratio": 31.7,
+      "betfair_cold": 6
+    },
+    "correct": null,
+    "notes": "阿根廷1-1佛得角(阿根廷晋级)·EXTREME跳过不预测"
+  },
+  {
+    "match_name": "哥伦比亚VS加纳",
+    "kickoff": "2026-07-04T09:30",
+    "recorded_at": "2026-07-04T11:38:38",
+    "actual": {
+      "result": "home",
+      "score": "1-0"
+    },
+    "prediction": {
+      "text": "热门胜",
+      "confidence": 55.0,
+      "rule": "BIG + 庄家结构无过热 → 热度虚高·实力优先"
+    },
+    "features": {
+      "strength_gap": "big",
+      "fifa_rank_gap": 60,
+      "squad_value_ratio": 1.7,
+      "betfair_cold": 10
+    },
+    "correct": true,
+    "notes": "哥伦比亚1-0加纳·哥伦比亚晋级8强"
   }
 ]
