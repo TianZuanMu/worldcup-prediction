@@ -1,7 +1,7 @@
-# 世界杯预测模型 V4.7 (回测 86.4%·R16自动解析·R32 8/11=72.7%)
+# 世界杯预测模型 V4.7.1 (回测 86.4%·庄家分歧检测·理论盘口·R16淘汰赛)
 
-> 📅 2026-07-04 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
-> 🆕 V4.7: 淘汰赛占位符自动解析·500.com名字顺序统一·全维度回测·R16 6/8场数据就绪
+> 📅 2026-07-05 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
+> 🆕 V4.7.1: 庄家分歧检测(4维度)·理论盘口(连续质量调整)·R16淘汰赛阶段修复·巴西中场补全
 
 ## 环境与快速开始
 
@@ -63,6 +63,10 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 | 诱平severe(小组赛) | **≥45** | 回避·不恢复原方向 🆕 V4.6 |
 | 诱平mild(小组赛) | **≥30** | 平局升级降级·保留风险标记 🆕 V4.6 |
 | 诱平KO乘数 | **×1.2** | 淘汰赛阈值提高(45→54, 30→36) 🆕 V4.6 |
+| 庄家分歧上限 | **±12** | 4维度合计·单维度不触发(需≥2维度) 🆕 V4.7.1 |
+| 韦德平赔异常 | **降幅>威廉+2pp** | draw_risk +8/+15 🆕 V4.7.1 |
+| 澳彩脱节阈值 | **>12%** | 亚盘隐含 vs 市场欧赔差距 🆕 V4.7.1 |
+| 赔率完全相同 | **≥3家锚点+≥8总** | -4 (市场收敛)·单靠此项不触发 🆕 V4.7.1 |
 
 ## 核心规则
 
@@ -155,7 +159,7 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 **评分**: `team_ratings.py` · `compute_ratings.py` · `midfield_quality.py` · `opponent_db.py`
 **维度**: `match_context.py` · `recent_form.py` · `head_to_head.py` · `referee_analysis.py` · `weather_tracking.py` · `lineup_correction.py` · `knockout_motivation.py`
 **V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py`
-**V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕
+**V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕 · `comprehensive_backtest.py` 🆕 V4.7
 **自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py`
 **数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json` · `backtest/backtest_report.json` 🆕
 
@@ -203,6 +207,7 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V4.6** | 07-01 | 🆕 诱平前置过滤(5维度)·回测数据版本锁定(XLS路径+BF快照索引)·平局升级前拦截·新基线86.4% |
 | **V4.6.1** | 07-02 | 🆕 共识-基本面交叉矩阵·MOD无过热分支共识质量加权·弱共识自动回归实力 |
 | **V4.7** | 07-04 | 🆕 淘汰赛占位符自动解析(M→Q→S递归)·500.com主客顺序统一·全维度回测·双向名字查找 |
+| **V4.7.1** | 07-05 | 🆕 庄家分歧检测(立博/威廉/韦德/澳彩4维度)·理论盘口(连续质量调整)·R16淘汰赛阶段检测·巴西中场补全·Kelly回退 |
 
 ## V4.7 淘汰赛自动解析 + 名字顺序统一 (07-04)
 
@@ -232,6 +237,58 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 ### 全维度回测 (`comprehensive_backtest.py`) 🆕
 
 54场完整回测: 胜平负74.1%·大小球58.1%·进球数±1=64.2%·比分Top-3=37.7%·泊松Brier 0.169。
+
+## V4.7.1 庄家分歧检测 + 理论盘口 + R16淘汰赛修复 (07-05)
+
+### 庄家分歧检测 (`pre_match_report.py`) 🆕
+
+4维度加权评分, 不改变预测方向, 仅调制置信度(±12%):
+
+| 检测维度 | 权重 | 逻辑 | 调整 |
+|------|:--:|------|:--:|
+| **P1-1 立博/威廉方向分歧** | 核心 | 两家变化方向 vs 市场共识方向 | 同向验证+5·flat+active反-8·相反-5·同时反共识-8 |
+| **P1-2 韦德平赔异常** | 平局 | 韦德平赔降幅 > 威廉降幅+2pp + 市场std<3.0 | 初盘已低→draw_risk +8·后期异动→draw_risk +15 |
+| **P1-3 赔率完全相同** | 辅助 | ≥3家锚点公司赔率值完全相同 + ≥8家总 | -4 (市场收敛非操纵)·单靠此项不触发 |
+| **P1-4 澳彩亚盘脱节** | 辅助 | 澳彩盘口隐含概率 vs 市场欧赔隐含概率差距>12% | -5·单靠此项不触发 |
+| **MAX_ADJ** | — | 所有维度合计调整上限 | **±12** |
+
+**锚点公司**: 立博(ladbrokes)·威廉希尔(william_hill)·韦德(wellbet)·澳彩(macau)·竞彩(竞彩官方)
+**名称匹配**: `_find_bookmaker()` 模糊匹配XLS中的公司名
+
+**葡萄牙VS西班牙**: 立博+威廉同时反共识(-8)+澳彩脱节(-5) → V4.7.1总调整-13→cap -12
+
+### 理论盘口 (`_predict_totals()`)
+
+**问题**: 仅依赖市场盘口, 缺少独立的实力基准校验。
+
+**公式**: `(home_gpg + away_gpg + home_gc + away_gc) / 2 + quality_adj`
+- quality_adj: `max(0, min(0.5, (diff-5)/30))` — 连续映射·5-35排名差→0-0.5调整
+- 浅盘(理论-实际>0.5): 降信-8
+- 深盘(实际-理论>0.5): 降信-6
+- 样本<5场: ×0.8 (P2待实现)
+
+### R16淘汰赛阶段检测修复
+
+**问题**: R16比赛不在`matches.json` → `is_knockout_match()`返回False → 使用小组赛逻辑(出线/放水等不适用)。
+
+**修复**:
+- `knockout_motivation.py`: `is_knockout_match()` 检查`matches.json`的`stage`字段
+- `determine_scenario_enhanced()`: 淘汰赛清除`alt_path_better`/`need_goals`
+- `backtest/matches.json`: 新增8场R16 fixtures (stage='R16' + kickoff时间)
+- 5文件 `m['actual']` KeyError → `.get()` 模式 (`recent_form.py`·`confidence_calibration.py`·`knockout_motivation.py`·`market_psychology.py`)
+
+### 巴西中场评分补全 (`opponent_db.py`)
+
+**问题**: 帕奎塔(西汉姆联·61M)和卡塞米罗(曼联)未被识别为顶级中场, 巴西中场评分低于挪威。
+
+**修复**:
+- `has_tournament_xp`: 扩展至 FIFA排名≤8 OR 总身价>500M (原仅FIFA≤5)
+- `_count_attacking_threat`: 新增非五大联赛中场fallback路径
+- 非五大联赛MF贡献: `ex_star_count` → `mf_count` (提高可读性)
+
+### Kelly回退
+
+凯利指数(XLS Col 8-10)实现后用户识别为回归过度, 已完全回退。`xls_reader_xlrd.py`和`pre_match_report.py`中所有Kelly代码已移除。
 
 ## V4.6.1 共识质量加权 (07-02)
 
@@ -626,4 +683,6 @@ diff = abs(db_rating - static_rating)  # 归一化后同量纲 (db_rating = db_r
 - [[v42-upgrade-summary]] — V4.2升级·xG管道·状态分·三维对齐
 - [[v43-midfield-fix]] — V4.3中场量纲修复·db_rating统一
 - [[v44-draw-upgrade]] — V4.4平局升级·状态分赛事权重·回测75.5%
+- [[v47-upgrade-summary]] — V4.7淘汰赛自动解析·500.com顺序·全维度回测
+- [[v471-bookmaker-divergence]] — V4.7.1庄家分歧检测·理论盘口·R16修复
 - [[calibration-tracker]] — 回测逐场详情
