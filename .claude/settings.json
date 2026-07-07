@@ -34,7 +34,11 @@
       "Bash(cd \"C:/Users/A/PyCharmMiscProject\" && ls -la \"betfair_data/\"*英格兰* \"betfair_data/\"*加纳* D:/英格兰* D:/加纳* 2>/dev/null; echo \"---\"; ls -la \"betfair_data/\" 2>/dev/null | grep -i 'eng\\\\|ghan\\\\|英格兰\\\\|加纳' | head -5)",
       "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june25_md3.html\")",
       "Bash(start \"\" \"d:\\\\hyji\\\\预测模型V1.0\\\\predictions_june27.html\")",
-      "WebFetch(domain:live.500.com)"
+      "WebFetch(domain:live.500.com)",
+      "Bash(PYTHONIOENCODING=utf-8 python auto_fetch.py --cron)",
+      "Bash(PYTHONIOENCODING=utf-8 python auto_fetch.py --status)",
+      "Bash(PYTHONIOENCODING=utf-8 python backtest_runner.py)",
+      "Bash(PYTHONIOENCODING=utf-8 python comprehensive_backtest.py)"
     ]
   }
 }
