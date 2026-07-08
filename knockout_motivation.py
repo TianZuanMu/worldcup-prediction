@@ -156,7 +156,7 @@ def _load_actual_results():
 
     loaded = 0
     for m in matches:
-        if m['actual']['result'] == 'pending':
+        if m.get('actual', {}).get('result', 'pending') == 'pending':
             continue
 
         name = m['match_name']
@@ -166,7 +166,7 @@ def _load_actual_results():
 
         home = parts[0].strip()
         away = parts[1].strip()
-        score = m['actual']['score']
+        score = m.get('actual', {}).get('score', '0-0')
 
         # 🆕 V4.2: 队名归一化 — 消除"刚果(金)"="民主刚果"等别名重复
         from match_context import normalize_team_name
@@ -277,7 +277,7 @@ def _build_h2h_cache():
     with open(MATCHES_FILE, 'r', encoding='utf-8') as f:
         matches = json.load(f)
     for m in matches:
-        if m['actual']['result'] == 'pending':
+        if m.get('actual', {}).get('result', 'pending') == 'pending':
             continue
         name = m['match_name']
         parts = name.replace('vs', 'VS').replace('Vs', 'VS').split('VS')
@@ -292,7 +292,7 @@ def _build_h2h_cache():
         if not grp:
             continue
         try:
-            hg, ag = map(int, m['actual']['score'].split('-'))
+            hg, ag = map(int, m.get('actual', {}).get('score', '0-0').split('-'))
         except (ValueError, AttributeError):
             continue
         if grp not in _H2H_CACHE:
@@ -394,7 +394,10 @@ def determine_scenario_enhanced(team: str, group: str, matchday: int) -> dict:
         result['scenario'] = 'knockout'
         result['motivation_base'] = 9.5  # 淘汰赛战意极高·单场淘汰制
         result['rotation_risk'] = 0.0
-        result['detail'] = f'{team}: 1/16决赛·单场淘汰·全力争胜'
+        result['alt_path_better'] = False  # 淘汰赛无小组排名概念
+        result['need_goals'] = False
+        result['knockout_opponent'] = ''
+        result['detail'] = f'{team}: 淘汰赛·单场决胜·全力争胜'
         return result
 
     if matchday == 1:
@@ -992,6 +995,18 @@ def is_knockout_match(match_name: str) -> bool:
                     if '胜者' not in home and '败者' not in home:
                         return True
                 return False
+    except Exception:
+        pass
+    # 🆕 V4.7: 回退到backtest/matches.json (R16/QF等淘汰赛以stage字段标识)
+    try:
+        import json
+        with open('backtest/matches.json', 'r', encoding='utf-8') as f:
+            bm = json.load(f)
+        for m in bm:
+            if m.get('match_name') == match_name:
+                stage = m.get('stage', '')
+                if stage in ('R16', 'QF', 'SF', 'FINAL', '3RD'):
+                    return True
     except Exception:
         pass
     return False

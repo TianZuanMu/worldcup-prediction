@@ -1826,7 +1826,12 @@ def _count_attacking_threat(team_name: str, gap_level: str = "moderate") -> tupl
 
     # 🆕 V3.12: 大赛经验系数 — 老将身价贬值≠能力丧失
     giant_killings = data.get('giant_killings', [])
-    has_tournament_xp = len(giant_killings) > 0
+    # V4.7: 大赛经验来源扩展 — FIFA排名<=8或总身价>5亿 → 世界杯常客
+    rank = data.get('rank', 50)
+    total_value_m = data.get('total_value_m', 0)
+    has_tournament_xp = (len(giant_killings) > 0
+                        or rank <= 8
+                        or total_value_m > 500)
     xp_age_factor_floor = 0.5 if has_tournament_xp else 0.0  # 大赛队老将下限
     # 大赛队年龄分档阈值放宽 (Transfermarkt对老将身价指数贬值的补偿)
     if has_tournament_xp:
@@ -1884,6 +1889,13 @@ def _count_attacking_threat(team_name: str, gap_level: str = "moderate") -> tupl
                     # 不计入mf_count·避免弱队攻击威胁虚增
                     # else: low-value MF silently skipped (likely DM)
 
+            # V4.7: 非五大MF兜底 — 帕奎塔(弗拉门戈/€35M)等非五大顶级MF被忽略
+            elif (pos not in DEFENSIVE_POS and not top5
+                  and pos not in FORWARD_POS and value_m >= mf_val_thresh):
+                discount = 0.5 * age_factor
+                if in_weak_league: discount *= 0.5
+                scorers.append(f"{p['name']}({pos}/ex-5/Euro{value_m:.0f}M)")
+                mf_count += discount  # 计入mf_count使_auto_compute_midfield可读取
             elif pos not in DEFENSIVE_POS and not top5 and pos in FORWARD_POS and value_m >= fw_val_thresh:
                 discount = 0.5 * age_factor
                 if in_weak_league: discount *= 0.5  # V3.5: 弱联赛额外折扣

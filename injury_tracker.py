@@ -191,18 +191,20 @@ INJURY_DB: Dict[str, dict] = {
     '加拿大': {
         'confirmed_out': [
             {'name': 'Ismael Kone', 'position': 'CM', 'status': 'out',
-             'note': '🆕 腿部骨折·赛季报销·缺席剩余全部比赛'},
+             'note': '腿部骨折·赛季报销·缺席剩余全部比赛'},
         ],
         'doubtful': [
+            {'name': 'Alphonso Davies', 'position': 'LB', 'status': 'doubtful',
+             'note': '🆕 队长·小组赛全程缺阵·仅替补复出1场·首发待定'},
             {'name': 'Moise Bombito', 'position': 'CB', 'status': 'doubtful',
              'note': '骨折恢复中·状态不明'},
             {'name': 'Stephen Eustaquio', 'position': 'DM', 'status': 'doubtful',
-             'note': '🆕 肌肉伤势·minor doubt·出战成疑'},
+             'note': '肌肉伤势·minor doubt·出战成疑'},
             {'name': 'Alfie Jones', 'position': 'FB', 'status': 'doubtful',
-             'note': '🆕 健康问题·出战成疑'},
+             'note': '健康问题·出战成疑'},
         ],
-        'notes': '🆕 戴维斯复出(X因素·左路升级)·科内骨折报销·欧斯塔基奥+邦比托+琼斯伤疑·中场+防线双重受损',
-        'last_updated': '2026-06-28',
+        'notes': '🆕 科内骨折报销(中场核心)·戴维斯仅替补复出首发待定(队长)·欧斯塔基奥+邦比托+琼斯伤疑·中场+防线双重受损',
+        'last_updated': '2026-07-04',
     },
     # ── R16 伤病 (6/29) ──
     '巴西': {
@@ -231,14 +233,15 @@ INJURY_DB: Dict[str, dict] = {
     },
     '巴拉圭': {
         'confirmed_out': [
-            {'name': 'Diego Gomez', 'position': 'MF', 'status': 'out', 'note': '累积黄牌停赛'},
+            {'name': 'Omar Alderete', 'position': 'CB', 'status': 'out', 'note': '🆕 主力中卫·小组赛膝盖受伤·确认缺席'},
         ],
         'doubtful': [
-            {'name': 'Omar Alderete', 'position': 'CB', 'status': 'doubtful', 'note': '上场受伤·出战成疑'},
+            {'name': 'Julio Enciso', 'position': 'FW', 'status': 'doubtful', 'note': '🆕 轻伤·预计带伤首发'},
+            {'name': 'Gabriel Avalos', 'position': 'FW', 'status': 'doubtful', 'note': '🆕 轻伤·预计带伤首发'},
             {'name': 'Ramon Sosa', 'position': 'FW', 'status': 'doubtful', 'note': '出战成疑'},
         ],
-        'notes': '戈麦斯停赛·阿尔米隆解禁复出·阿尔德雷特+索萨伤疑',
-        'last_updated': '2026-06-29',
+        'notes': '🆕 阿尔德雷特(主力中卫)伤缺·戈麦斯解禁复出(中场加强)·恩西索+阿瓦洛斯带伤上阵·索萨伤疑',
+        'last_updated': '2026-07-04',
     },
     '荷兰': {
         'confirmed_out': [],
@@ -248,9 +251,12 @@ INJURY_DB: Dict[str, dict] = {
     },
     '摩洛哥': {
         'confirmed_out': [],
-        'doubtful': [],
-        'notes': '无伤停影响·全员健康·阿布德+阿格德已无缘大名单',
-        'last_updated': '2026-06-29',
+        'doubtful': [
+            {'name': 'Chadi Riad', 'position': 'CB', 'status': 'doubtful',
+             'note': '🆕 主力中后卫·上场伤退·未参加合练·赛前医疗评估'},
+        ],
+        'notes': '🆕 里亚德(主力中卫)伤疑·其余主力齐整·阿布德+阿格德已无缘大名单',
+        'last_updated': '2026-07-04',
     },
     # ── R16 伤病 (6/30) ──
     '科特迪瓦': {
@@ -362,17 +368,17 @@ INJURY_DB: Dict[str, dict] = {
     },
     '法国': {
         'confirmed_out': [
+            {'name': 'Aurelien Tchouameni', 'position': 'DM', 'status': 'out',
+             'note': '🆕 中场核心·副队长·赛前训练大腿受伤·确认缺席'},
             {'name': 'Marcus Thuram', 'position': 'FW', 'status': 'out',
              'note': '小腿肌肉伤势·确认缺阵'},
-            {'name': 'Aurélien Tchouaméni', 'position': 'DM', 'status': 'out',
-             'note': '累积黄牌停赛'},
         ],
         'doubtful': [
             {'name': 'N\'Golo Kanté', 'position': 'DM', 'status': 'doubtful',
              'note': '缺席合练·预计不出战'},
         ],
-        'notes': '🔴 中场受损: 楚阿梅尼停赛+坎特存疑+拉比奥伤愈可出战·图拉姆缺阵·萨利巴复出',
-        'last_updated': '2026-06-30',
+        'notes': '🆕 楚阿梅尼(中场核心)训练受伤缺阵·马努科内顶替·图拉姆缺阵·坎特存疑·拉比奥可出战·萨利巴复出',
+        'last_updated': '2026-07-04',
     },
     '巴西': {
         'confirmed_out': [],

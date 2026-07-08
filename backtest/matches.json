@@ -1656,5 +1656,188 @@
     },
     "correct": true,
     "notes": "哥伦比亚1-0加纳·哥伦比亚晋级8强"
+  },
+  {
+    "match_name": "加拿大VS摩洛哥",
+    "home": "加拿大",
+    "away": "摩洛哥",
+    "kickoff": "2026-07-05T01:00",
+    "stage": "R16",
+    "r32_match": "M1胜者VS M4胜者",
+    "actual": {
+      "result": "away",
+      "score": "0-3"
+    },
+    "correct": true,
+    "notes": "R16·摩洛哥3-0加拿大·乌纳希2球(50′82′)+拉希米(90+′)·阿什拉夫+迪亚斯2助攻·布努神扑·6黄牌平淘汰赛纪录·摩洛哥连续2届进8强(非洲首队)"
+  },
+  {
+    "match_name": "巴拉圭VS法国",
+    "home": "巴拉圭",
+    "away": "法国",
+    "kickoff": "2026-07-05T05:00",
+    "stage": "R16",
+    "r32_match": "M3胜者VS M6胜者",
+    "actual": {
+      "result": "away",
+      "score": "0-1"
+    },
+    "correct": true,
+    "notes": "R16·法国1-0巴拉圭·姆巴佩66′点球(VAR改判·杜埃造点)·上半场0射正·姆巴佩19球距梅西纪录差1球·法国QF对摩洛哥"
+  },
+  {
+    "match_name": "巴西VS挪威",
+    "home": "巴西",
+    "away": "挪威",
+    "kickoff": "2026-07-06T04:00",
+    "stage": "R16",
+    "r32_match": "M2胜者VS M5胜者",
+    "actual": {
+      "result": "away",
+      "score": "1-2"
+    },
+    "correct": false,
+    "notes": "R16·挪威2-1巴西·哈兰德2球(80′90′)·内马尔90+10′点球·吉马良斯失点·挪威首进8强·哈兰德7球并列金靴·巴西36年来首次16强出局"
+  },
+  {
+    "match_name": "墨西哥VS英格兰",
+    "home": "墨西哥",
+    "away": "英格兰",
+    "kickoff": "2026-07-06T08:00",
+    "stage": "R16",
+    "r32_match": "M7胜者VS M8胜者",
+    "actual": {
+      "result": "away",
+      "score": "2-3"
+    },
+    "correct": true,
+    "notes": "R16·英格兰3-2墨西哥·贝林厄姆2球(36′38′)·凯恩60′点球·宽萨红牌·基尼奥内斯42′·希门尼斯69′点球·英格兰QF对挪威"
+  },
+  {
+    "match_name": "葡萄牙VS西班牙",
+    "home": "葡萄牙",
+    "away": "西班牙",
+    "kickoff": "2026-07-07T03:00",
+    "stage": "R16",
+    "r32_match": "M12胜者VS M11胜者",
+    "actual": {
+      "result": "away",
+      "score": "0-1"
+    },
+    "prediction": {
+      "direction": "hot_not_win",
+      "confidence": 32,
+      "rule": "MOD + 真过热(极端) + 顶级攻击手 → 热门不胜"
+    },
+    "correct": false,
+    "notes": "❌ 冷热+55极端阈值触发翻转·西班牙(热方)1-0胜·热门不胜32%错判·+52→+55的3点差不应导致方向逆转"
+  },
+  {
+    "match_name": "美国VS比利时",
+    "home": "美国",
+    "away": "比利时",
+    "kickoff": "2026-07-07T08:00",
+    "stage": "R16",
+    "r32_match": "M10胜者VS M9胜者",
+    "actual": {
+      "result": "away",
+      "score": "1-4"
+    },
+    "prediction": {
+      "direction": "home_win",
+      "confidence": 67,
+      "rule": "CLOSE + 真过热(温和) + 精英队 → 实力碾压(精英例外)"
+    },
+    "correct": false,
+    "notes": "❌ 美国1-4比利时·赔率热门≠实力热门(美FIFA17 vs 比FIFA9)·精英例外误判·美国2伤兵+比利时德布劳内2助攻"
+  },
+  {
+    "match_name": "阿根廷VS埃及",
+    "home": "阿根廷",
+    "away": "埃及",
+    "kickoff": "2026-07-08T00:00",
+    "stage": "R16",
+    "r32_match": "M15胜者VS M14胜者",
+    "recorded_at": "2026-07-08T18:40:00",
+    "actual": {
+      "result": "home",
+      "score": "3-2"
+    },
+    "prediction": {
+      "text": "热门胜·BIG真过热·三条件判定",
+      "confidence": 58.0,
+      "rule": "BIG + 真过热(冷热+23) → 三条件部分满足·热门胜",
+      "totals_prediction": "skip(背离60%)"
+    },
+    "features": {
+      "strength_gap": "big",
+      "fifa_rank_gap": 28,
+      "squad_value_ratio": 4.8,
+      "betfair_cold": 23,
+      "cold_trend": "+18→+19→+20→+22→+23"
+    },
+    "correct": true,
+    "notes": "🔄 阿根廷0-2落后连扳3球逆转·梅西罚失点球+1助攻·VAR取消埃及第2球·进球数3-2(5球)远超盘口2.5·理论盘口3.25命中"
+  },
+  {
+    "match_name": "瑞士VS哥伦比亚",
+    "home": "瑞士",
+    "away": "哥伦比亚",
+    "kickoff": "2026-07-08T04:00",
+    "stage": "R16",
+    "r32_match": "M13胜者VS M16胜者",
+    "recorded_at": "2026-07-08T18:40:00",
+    "actual": {
+      "result": "draw",
+      "score": "0-0",
+      "penalties": "4-3"
+    },
+    "prediction": {
+      "text": "热门胜·BIG冷热降温·实力优先",
+      "confidence": 63.0,
+      "rule": "BIG + 冷热降温(+25)·无过热 → 热门胜",
+      "totals_prediction": "over(54%)"
+    },
+    "features": {
+      "strength_gap": "big",
+      "fifa_rank_gap": 6,
+      "squad_value_ratio": 1.0,
+      "betfair_cold": 25,
+      "cold_trend": "+41→+38→+31→+26→+25"
+    },
+    "correct": false,
+    "notes": "❌ 0-0沉闷·点球瑞士4-3晋级·淘汰赛第3场平局·浅盘+弱共识67%平局模式再次命中·进球数0远低预测·理论盘口2.0命中(实际0球)"
+  },
+  {
+    "match_name": "阿根廷VS瑞士",
+    "home": "阿根廷",
+    "away": "瑞士",
+    "kickoff": "2026-07-12T00:00",
+    "stage": "QF",
+    "r16_match": "QF4: 阿根廷VS瑞士"
+  },
+  {
+    "match_name": "法国VS摩洛哥",
+    "home": "法国",
+    "away": "摩洛哥",
+    "kickoff": "2026-07-10T00:00",
+    "stage": "QF",
+    "r16_match": "QF1: 法国VS摩洛哥"
+  },
+  {
+    "match_name": "西班牙VS比利时",
+    "home": "西班牙",
+    "away": "比利时",
+    "kickoff": "2026-07-11T00:00",
+    "stage": "QF",
+    "r16_match": "QF2: 西班牙VS比利时"
+  },
+  {
+    "match_name": "挪威VS英格兰",
+    "home": "挪威",
+    "away": "英格兰",
+    "kickoff": "2026-07-11T04:00",
+    "stage": "QF",
+    "r16_match": "QF3: 挪威VS英格兰"
   }
 ]

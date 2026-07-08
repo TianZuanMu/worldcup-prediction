@@ -628,8 +628,10 @@ def auto_fill_worldcup_results():
 
     added = 0
     for m in matches:
-        if m['actual']['result'] == 'pending':
+        if m.get('actual', {}).get('result') == 'pending':
             continue
+        if 'actual' not in m:
+            continue  # upcoming match, no result yet
         name = m['match_name']
         parts = name.replace('vs', 'VS').replace('Vs', 'VS').split('VS')
         if len(parts) != 2:
@@ -639,7 +641,7 @@ def auto_fill_worldcup_results():
         home = normalize_team_name(home_raw)
         away = normalize_team_name(away_raw)
 
-        score = m['actual']['score']
+        score = m.get('actual', {}).get('score', '0-0')
         try:
             hg, ag = map(int, score.split('-'))
         except (ValueError, AttributeError):

@@ -1,0 +1,221 @@
+{
+  "total": 44,
+  "correct": 37,
+  "skipped": 28,
+  "errors": 0,
+  "legacy_skipped": 24,
+  "data_skipped": 24,
+  "skip_reasons": {
+    "xls_missing": 0,
+    "bf_missing": 0,
+    "both_missing": 24
+  },
+  "data_skip_list": [
+    {
+      "name": "墨西哥VS南非",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "韩国VS捷克",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "加拿大VS波黑",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "美国VS巴拉圭",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "卡塔尔VS瑞士",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "巴西VS摩洛哥",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "澳大利亚VS土耳其",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "西班牙VS佛得角",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "比利时VS埃及",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "沙特阿拉伯VS乌拉圭",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "伊朗VS新西兰",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "葡萄牙VS刚果(金)",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "德国VS科特迪瓦",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "荷兰VS瑞典",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "厄瓜多尔VS库拉索",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "突尼斯VS日本",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "德国VS厄瓜多尔",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "西班牙VS乌拉圭",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "法国VS挪威",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "佛得角VS沙特阿拉伯",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "比利时VS新西兰",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "墨西哥VS捷克",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "韩国VS南非",
+      "reason": "XLS+BF双缺"
+    },
+    {
+      "name": "巴西VS苏格兰",
+      "reason": "XLS+BF双缺"
+    }
+  ],
+  "data_coverage": {
+    "xls": "68",
+    "bf": "68",
+    "both": "44"
+  },
+  "accuracy": "37/44 = 84.1%",
+  "by_gap": {
+    "big": {
+      "c": 12,
+      "t": 13
+    },
+    "moderate": {
+      "c": 16,
+      "t": 20
+    },
+    "close": {
+      "c": 6,
+      "t": 7
+    },
+    "extreme": {
+      "c": 3,
+      "t": 4
+    }
+  },
+  "by_confidence": {
+    "30-40%": {
+      "c": 2,
+      "t": 2
+    },
+    "70.0-80.0%": {
+      "c": 1,
+      "t": 3
+    },
+    "50.0-60.0%": {
+      "c": 4,
+      "t": 4
+    },
+    "40-50%": {
+      "c": 7,
+      "t": 7
+    },
+    "60-70%": {
+      "c": 7,
+      "t": 8
+    },
+    "50-60%": {
+      "c": 10,
+      "t": 13
+    },
+    "60.0-70.0%": {
+      "c": 5,
+      "t": 6
+    },
+    "70-80%": {
+      "c": 1,
+      "t": 1
+    }
+  },
+  "error_list": [
+    {
+      "name": "荷兰VS日本",
+      "pred": "热门胜 (热度调整·MOD)",
+      "actual": "draw",
+      "conf": 76.5,
+      "gap": "moderate"
+    },
+    {
+      "name": "土耳其VS巴拉圭",
+      "pred": "热门胜·不穿盘(竞彩)",
+      "actual": "away",
+      "conf": 68,
+      "gap": "moderate"
+    },
+    {
+      "name": "比利时VS伊朗",
+      "pred": "热门胜",
+      "actual": "draw",
+      "conf": 71.5,
+      "gap": "moderate"
+    },
+    {
+      "name": "乌拉圭VS佛得角",
+      "pred": "热门胜",
+      "actual": "draw",
+      "conf": 50,
+      "gap": "big"
+    },
+    {
+      "name": "英格兰VS加纳",
+      "pred": "热门胜",
+      "actual": "draw",
+      "conf": 69.9,
+      "gap": "extreme"
+    },
+    {
+      "name": "巴拉圭VS澳大利亚",
+      "pred": "热门胜·不穿盘(竞彩)",
+      "actual": "draw",
+      "conf": 50,
+      "gap": "moderate"
+    },
+    {
+      "name": "埃及VS伊朗",
+      "pred": "热门胜 (热度调整·CLOSE)",
+      "actual": "draw",
+      "conf": 53,
+      "gap": "close"
+    }
+  ],
+  "generated_at": "2026-07-08 20:32:33"
+}

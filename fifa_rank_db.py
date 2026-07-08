@@ -51,7 +51,7 @@ TEAM_DB = {
     '突尼斯':    {'rank': 45, 'value_m': 80,  'wc_apps': 6,  'conf': 'CAF'},
 
     # G组
-    '比利时':    {'rank': 9,  'value_m': 600, 'wc_apps': 14, 'conf': 'UEFA'},
+    '比利时':    {'rank': 9, 'value_m': 600, 'wc_apps': 14, 'conf': 'UEFA'},
     '伊朗':      {'rank': 20, 'value_m': 100, 'wc_apps': 6,  'conf': 'AFC'},
     '埃及':      {'rank': 29, 'value_m': 200, 'wc_apps': 4,  'conf': 'CAF'},
     '新西兰':    {'rank': 85,'value_m': 35,  'wc_apps': 3,  'conf': 'OFC'},

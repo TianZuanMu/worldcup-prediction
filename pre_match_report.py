@@ -75,6 +75,27 @@ PROJECT_DIR = Path(r"C:\Users\A\PyCharmMiscProject")
 # V3.4: 赔率趋势改为从XLS版本计算 (替代不可靠的API CSV)
 
 
+
+# ═══ V4.7.1: 博彩公司分歧检测 · 名称模糊匹配 ═══
+ANCHOR_BOOKMAKERS = {
+    'ladbrokes': ['立博', 'ladbrokes', 'ladbrokes'],
+    'william_hill': ['威廉', '威廉希尔', 'william', 'william hill'],
+    'weide': ['韦德', '韦德国际', 'wellbet', 'wed'],
+    'aocai': ['澳门', '澳彩', 'macau', '澳門'],
+    'jingcai': ['竞彩', '竞*官*', '竞彩官方'],
+}
+
+def _find_bookmaker(bookmakers, key):
+    """模糊匹配博彩公司名称"""
+    patterns = ANCHOR_BOOKMAKERS.get(key, [])
+    for b in bookmakers:
+        name_lower = b['name'].lower().replace(' ', '')
+        for p in patterns:
+            if p.lower().replace(' ', '') in name_lower:
+                return b
+    return None
+
+
 @dataclass
 class PreMatchReport:
     match_name: str = ""
@@ -272,12 +293,7 @@ def generate_report(match_name: str,
         r.fifa_rank_gap = gap.fifa_rank_gap
         r.squad_value_ratio = gap.squad_value_ratio
         r.gap_detail = str(gap.level)
-        # 🆕 V3.2: 记录热方FIFA排名 (精英队过热例外)
-        if r.betfair_hot_side == 'home':
-            r.hot_team_fifa_rank = fifa_rank_home
-        elif r.betfair_hot_side == 'away':
-            r.hot_team_fifa_rank = fifa_rank_away
-        # 🆕 V3.35: 赔率热门 (从实际赔率判定·与资金热方区分)
+        # 🆕 V3.35: 赔率热门 (从实际赔率判定·与资金热方区分) — 必须先于V3.2
         try:
             ho = float(getattr(r, '_home_odds', 0) or 0)
             ao = float(getattr(r, '_away_odds', 0) or 0)
@@ -285,6 +301,14 @@ def generate_report(match_name: str,
                 r.odds_favorite = 'home' if ho < ao else 'away'
         except Exception:
             r.odds_favorite = r.betfair_hot_side  # 回退
+        # 🆕 V3.2: 记录热方FIFA排名 (精英队过热例外)
+        # V4.7.1修复: 使用odds_favorite而非betfair_hot_side, 避免显示错位
+        if r.odds_favorite == 'home':
+            r.hot_team_fifa_rank = fifa_rank_home
+        elif r.odds_favorite == 'away':
+            r.hot_team_fifa_rank = fifa_rank_away
+        else:
+            r.hot_team_fifa_rank = fifa_rank_home if r.betfair_hot_side == 'home' else fifa_rank_away
 
     # 4b. 🆕 V2.9 场地与赛程上下文
     try:
@@ -768,9 +792,14 @@ def _load_odds_trend(r: PreMatchReport, match_name: str):
         r.unanimity = unanimity_signal(home_changes)
         r.draw_collapse = draw_collapse_signal(draw_changes)
 
-        # 3. 信号描述
+        # 3. 信号描述 (🆕 V4.8: 欧赔变动降级为辅助确认·最大提升仅+5.7%)
+        eu_dir = _get_european_odds_direction(r)
+        if eu_dir['direction']:
+            r.odds_signals.append(f"📉 欧赔变动({eu_dir['direction']}方向·+{eu_dir['strength']:.1f}%变动)"
+                                 f"·信号弱·仅辅助确认(V4.8)")
         if abs(r.odds_home_chg) > 2:
-            r.odds_signals.append(f"主胜赔率{'上升' if r.odds_home_chg>0 else '下降'}{r.odds_home_chg:+.1f}%")
+            r.odds_signals.append(f"主胜赔率{'上升' if r.odds_home_chg>0 else '下降'}{r.odds_home_chg:+.1f}%"
+                                 f"{' ⚠️反信号' if r.odds_home_chg < -2 else ''}")
         if r.odds_draw_chg < -2:
             r.odds_signals.append(f"平赔下降{r.odds_draw_chg:+.1f}%·平局预警")
         if abs(r.odds_away_chg) > 2:
@@ -1056,13 +1085,33 @@ def _adjust_cover_rate(r: PreMatchReport, home_cn: str, away_cn: str):
     except Exception:
         motivation_factor = 1.0
 
-    # ── 4. 🆕 V3.0 盘口变动动量因子 ──
+    # ── 4. 🆕 V4.8 降盘动量因子 (替代V3.0简单退盘因子) ──
     # 亚盘连续退盘 → 穿盘更难; 连续升盘 → 穿盘更易
+    # V4.8修正: 降盘信号×实力级别交叉决策 (96场趋势分析P0-2)
+    #   MOD微降穿盘率85.7%→豁免降信 | BIG降盘穿盘率30.8%→维持降信
     try:
         if r.xls_trend and r.xls_trend.analyzed:
             if r.xls_trend.cover_rate_trend == 'declining':
-                momentum_factor = CONF.cover_line_momentum_factor  # 0.90
-                notes.append('盘口连续退盘·穿盘更难')
+                # V4.8: 查表决定降盘动作
+                strength_gap = getattr(r, 'gap_level', 'unknown')
+                # 估算亚盘线变: cover_rate_change≈3pp≈降盘0.15 (粗略映射, 精确值从xls_data取)
+                ah_line_change = -0.15  # 兜底值, 实际应从xls_data精确提取
+                try:
+                    if hasattr(r, '_ah_trend_line_change'):
+                        ah_line_change = r._ah_trend_line_change
+                except Exception:
+                    pass
+                action = _get_asian_downgrade_action(strength_gap, ah_line_change)
+                if action == 'exempt':
+                    momentum_factor = 1.0  # MOD微降·穿盘率85.7%→豁免
+                    notes.append('MOD微降·穿盘率85.7%→豁免降信(V4.8)')
+                elif action == 'warn_only':
+                    momentum_factor = 1.0  # CLOSE/小样本→不调整
+                    notes.append('降盘警告(小样本)·不调整(V4.8)')
+                else:  # reduce_confidence
+                    # V4.8: 降盘仅影响穿盘预期, 不影响方向 (BIG降盘热门胜率53.8%)
+                    momentum_factor = CONF.cover_line_momentum_factor  # 0.90
+                    notes.append('盘口连续退盘·穿盘更难(V4.8)')
             elif r.xls_trend.cover_rate_trend == 'rising':
                 momentum_factor = 1.10
             else:
@@ -1196,6 +1245,77 @@ def _ctrace(rpt, reason: str, value=None):
     if value is None:
         value = rpt.v26_confidence
     rpt._confidence_trace.append((reason, value))
+
+
+# ── 🆕 V4.8: 欧赔变动方向判定 ──
+
+def _get_european_odds_direction(r) -> dict:
+    """
+    V4.8: 欧赔变动方向与强度判定
+    返回: {'direction': 'home'|'draw'|'away'|None, 'strength': float, 'conflicts_with_main': bool}
+
+    数据支撑: 96场趋势分析 P1-1
+    - 最大提升仅+5.7% (客胜赔↓→客胜, 阈值0.05)
+    - 主胜赔下降反信号(-2.5%)
+    """
+    from config import CONF
+    eu_cfg = CONF.european_odds_signal_v48
+    thresholds = eu_cfg['thresholds']
+
+    # 检测各方向变动是否超过阈值
+    h_chg = abs(getattr(r, 'odds_home_chg', 0) or 0)
+    d_chg = abs(getattr(r, 'odds_draw_chg', 0) or 0)
+    a_chg = abs(getattr(r, 'odds_away_chg', 0) or 0)
+
+    signals = []
+    # 赔率下降=看好 (但V4.8验证: 预测力极弱)
+    if getattr(r, 'odds_home_chg', 0) < -thresholds['home']:
+        signals.append(('home', h_chg))
+    if getattr(r, 'odds_draw_chg', 0) < -thresholds['draw']:
+        signals.append(('draw', d_chg))
+    if getattr(r, 'odds_away_chg', 0) < -thresholds['away']:
+        signals.append(('away', a_chg))
+
+    if not signals:
+        return {'direction': None, 'strength': 0, 'conflicts_with_main': False}
+
+    # 最强信号
+    best = max(signals, key=lambda x: x[1])
+    return {'direction': best[0], 'strength': best[1], 'conflicts_with_main': False}
+
+
+# ── 🆕 V4.8: 降盘信号查表决策 ──
+
+def _get_asian_downgrade_action(strength_gap: str, ah_line_change: float) -> str:
+    """
+    V4.8: 降盘信号 × 实力级别查表决策
+
+    Args:
+        strength_gap: 'close'/'moderate'/'big'/'extreme'
+        ah_line_change: 亚盘终盘-初盘的线变 (负值=降盘)
+
+    Returns:
+        'reduce_confidence' | 'exempt' | 'warn_only'
+
+    数据支撑: 96场趋势分析 P0-2
+      - MOD微降穿盘率85.7% [48.7%-97.4%] → exempt
+      - BIG+EXTREME明显降盘穿盘率30.8% [12.7%-57.6%] → reduce_confidence
+      - CLOSE/UNKNOWN → 保守降信
+    """
+    from config import CONF
+    config = CONF.asian_downgrade_cover
+
+    # 规范化: 'extreme'→'big', 'moderate'保持不变, 未知→'default'
+    level = strength_gap if strength_gap in config else 'default'
+    if level == 'extreme':
+        level = 'big'
+    level_cfg = config[level]
+
+    severity = 'severe' if abs(ah_line_change) >= 0.15 else 'mild'
+    if severity not in level_cfg:
+        severity = 'mild'
+
+    return level_cfg[severity]['action']
 
 
 # ── 🆕 V3.43: 概率偏移 — 替代二元硬切 ──
@@ -2614,22 +2734,40 @@ def _predict_totals(r: PreMatchReport):
             return
         # 不return — 继续走修正因子管道
 
-    # 🆕 V3.38: 退盘强度分级 + 基础预测
+    # 🆕 V4.8: 退盘分级修正 (替代V3.38线变百分比分级)
+    # 96场趋势分析P0-1: 微退小球率78.1% > 中度退盘66.7%·非单调
     init_line = getattr(r, '_totals_line_init', line) or line
-    line_move_pct = abs(line - init_line) / max(init_line, 2.0) if init_line > 0.5 else 0.0
+    line_move_abs = line - init_line  # 负值=退盘
+    line_move_pct = abs(line_move_abs) / max(init_line, 2.0) if init_line > 0.5 else 0.0
     is_downgrade = line < init_line
-    downgrade_level = 'none'
+
+    # 查V4.8退盘配置表
+    totals_dd_cfg = CONF.totals_drawdown_v48
+    if is_downgrade:
+        if line_move_abs >= -0.10:
+            downgrade_cfg = totals_dd_cfg['micro']
+        elif line_move_abs >= -0.25:
+            downgrade_cfg = totals_dd_cfg['moderate']
+        else:
+            downgrade_cfg = totals_dd_cfg['severe']
+    else:
+        downgrade_cfg = None
 
     if trend == 'up':
         base_dir = 'over'; base_conf = 65
     elif trend == 'down':
         base_dir = 'under'
-        if line_move_pct >= 0.08:
-            downgrade_level = 'severe'; base_conf = 72
-        elif line_move_pct >= 0.04:
-            downgrade_level = 'moderate'; base_conf = 68
+        if downgrade_cfg:
+            downgrade_weight = downgrade_cfg['weight']
+            downgrade_level = downgrade_cfg['desc']
+            if downgrade_weight > 0:
+                base_conf = 63 + downgrade_weight  # 微退+8→71, 等
+            elif downgrade_weight == 0:
+                base_conf = 60  # 中性基值 (中度退盘/严重退盘)
+            else:
+                base_conf = 63  # fallback
         else:
-            downgrade_level = 'mild'; base_conf = 63
+            downgrade_level = 'none'; base_conf = 60
     else:
         base_dir = 'neutral'; base_conf = 50
 
@@ -2846,6 +2984,28 @@ def _predict_totals(r: PreMatchReport):
     if low_confidence and flip_note:
         flip_note += f' [低置信度{final_conf:.0f}%·仅供参考]'
 
+    # V4.7.1 P2-5: 理论大小球盘口 — 独立基准(近期进球·非xG)
+    try:
+        home_gpg = r.home_recent_form.get('avg_goals_scored', 1.5) or 1.5
+        away_gpg = r.away_recent_form.get('avg_goals_scored', 1.5) or 1.5
+        home_gc = r.home_recent_form.get('avg_goals_conceded', 1.0) or 1.0
+        away_gc = r.away_recent_form.get('avg_goals_conceded', 1.0) or 1.0
+        home_opp_q = r.home_recent_form.get('opponent_quality_avg', 40) or 40
+        away_opp_q = r.away_recent_form.get('opponent_quality_avg', 40) or 40
+        quality_diff = abs(home_opp_q - away_opp_q)
+        quality_adj = max(0.0, min(0.5, (quality_diff - 5) / 30))  # 连续映射·5-35排名差→0-0.5调整
+        theoretical_total = (home_gpg + away_gpg + home_gc + away_gc) / 2 + quality_adj
+        theoretical_line = round(theoretical_total * 4) / 4
+        if theoretical_line > 0:
+            gap_theory = r._totals_line - theoretical_line
+            # V4.7.1修复: 低盘口用相对偏差(>15%)·大盘口用绝对偏差(>0.5球)
+            gap_pct = abs(gap_theory) / max(theoretical_line, 0.01)
+            if abs(gap_theory) > 0.5 or gap_pct > 0.12:
+                label = '浅盘' if gap_theory < 0 else '深盘'
+                adjustments.append(f'📐 理论盘口{theoretical_line}(实际{r._totals_line})·{label}(差{abs(gap_theory):.2f}球/{gap_pct*100:.0f}%)')
+    except Exception:
+        pass
+
     # 🆕 V3.36: 背离罚分在方向确定后应用 (不影响翻转判定)
     if diverge_conf_penalty > 0:
         final_conf = max(25, final_conf - diverge_conf_penalty)
@@ -3008,6 +3168,18 @@ def _assess_draw_risk(r: PreMatchReport):
     if getattr(r, 'odds_draw_chg', 0) > 5.0:
         soft_factors.append('平赔上升·机构看淡平局')
         score -= 5
+
+    # V4.7.1 P0-2: 韦德平赔异常检测
+    try:
+        bookmakers = getattr(r, '_euro_bookmakers', []) or []
+        if bookmakers:
+            weide_result = _check_weide_draw_anomaly(r, bookmakers)
+            if weide_result['draw_risk_adj'] != 0:
+                score += weide_result['draw_risk_adj']
+                for w in weide_result['warnings']:
+                    soft_factors.append(w)
+    except Exception:
+        pass
 
     # ═══ 风险定级 ═══
     if hard_triggers or score >= 45:
@@ -3213,6 +3385,203 @@ def _cross_validate_cover_rate(r: PreMatchReport):
             pass
 
 
+
+
+# ═══ V4.7.1: 博彩公司分歧检测 ═══
+
+def _check_anchor_divergence(r, bookmakers, consensus_direction):
+    """P0-1: 立博/威廉希尔分歧检测 · 比较变化方向而非绝对值"""
+    result = {'conf_adj': 0, 'warnings': []}
+    lad = _find_bookmaker(bookmakers, 'ladbrokes')
+    wil = _find_bookmaker(bookmakers, 'william_hill')
+    if not lad or not wil:
+        return result
+
+    l_chg = abs(lad['win_change']); w_chg = abs(wil['win_change'])
+    l_dir = 'down' if lad['win_change'] < -0.5 else ('up' if lad['win_change'] > 0.5 else 'flat')
+    w_dir = 'down' if wil['win_change'] < -0.5 else ('up' if wil['win_change'] > 0.5 else 'flat')
+    same_dir = (l_dir == w_dir)
+
+    both_match_consensus = (
+        (consensus_direction == 'bullish' and l_dir == 'down' and w_dir == 'down') or
+        (consensus_direction == 'bearish' and l_dir == 'up' and w_dir == 'up')
+    )
+
+    if same_dir and both_match_consensus:
+        if l_chg < 1.0 and w_chg > 3.0:
+            result['conf_adj'] = -3
+            result['warnings'].append(f'📐 立博谨慎(变{l_chg:.1f}%)·威廉激进(变{w_chg:.1f}%)→共识信号存疑-3')
+        else:
+            result['conf_adj'] = +5
+            result['warnings'].append(f'📐 立博+威廉同向验证→共识信号可靠+5')
+    elif not same_dir:
+        if l_dir == 'flat' and w_dir != 'flat':
+            result['conf_adj'] = -8
+            result['warnings'].append(f'📐 立博未跟随(变{l_chg:.1f}%)·威廉主动(变{w_chg:.1f}%)→强分歧-8')
+        else:
+            result['conf_adj'] = -5
+            result['warnings'].append(f'📐 立博({l_dir})与威廉({w_dir})反向→共识不可靠-5')
+    elif same_dir and not both_match_consensus:
+        result['conf_adj'] = -8
+        result['warnings'].append(f'📐 立博+威廉同向但与共识背离→强反对-8')
+
+    return result
+
+
+def _check_weide_draw_anomaly(r, bookmakers):
+    """P0-2: 韦德平赔异常检测 · 用变化幅度比较"""
+    result = {'draw_risk_adj': 0, 'warnings': []}
+    weide = _find_bookmaker(bookmakers, 'weide')
+    wil = _find_bookmaker(bookmakers, 'william_hill')
+    lad = _find_bookmaker(bookmakers, 'ladbrokes')
+    if not weide or not wil:
+        return result
+
+    wd_draw_chg = weide['draw_change']
+    wh_draw_chg = wil['draw_change']
+    lad_draw_chg = lad['draw_change'] if lad else 0
+
+    weide_more_bearish = (wd_draw_chg < wh_draw_chg - 2.0)
+    draw_changes = [b['draw_change'] for b in bookmakers if abs(b['draw_change']) < 50]
+    if len(draw_changes) < 3:
+        return result
+    market_mean = sum(draw_changes) / len(draw_changes)
+    market_std = (sum((x - market_mean) ** 2 for x in draw_changes) / len(draw_changes)) ** 0.5
+    lad_not_following = abs(lad_draw_chg) < 1.0
+
+    if weide_more_bearish and market_std < 3.0 and lad_not_following:
+        try:
+            weide_init = float(weide.get('init_draw', 99))
+            wil_init = float(wil.get('init_draw', 99))
+            if weide_init < wil_init - 0.15:
+                result['draw_risk_adj'] = 8
+                result['warnings'].append(f'📐 韦德平赔降{abs(wd_draw_chg):.1f}%·初盘已偏低→诱盘嫌疑·平局风险+8')
+            else:
+                result['draw_risk_adj'] = 15
+                result['warnings'].append(f'📐 韦德独降平赔{abs(wd_draw_chg):.1f}%·威廉仅{abs(wh_draw_chg):.1f}%→平局信号+15')
+        except (ValueError, TypeError):
+            result['draw_risk_adj'] = 15
+            result['warnings'].append(f'📐 韦德独降平赔{abs(wd_draw_chg):.1f}%→平局信号+15')
+
+    return result
+
+
+def _check_exact_odds_match(bookmakers, consensus_direction):
+    """P1-3: 赔率交叉一致检测 · ≥3家公司完全一致(精度0.01)+含锚定公司"""
+    result = {'conf_adj': 0, 'warnings': []}
+    if consensus_direction == 'bullish':
+        key = 'now_win'
+    elif consensus_direction == 'bearish':
+        key = 'now_lose'
+    else:
+        return result
+
+    from collections import Counter
+    odds_values = []
+    for b in bookmakers:
+        try:
+            val = float(b[key])
+            if 1.1 < val < 50:
+                odds_values.append((b['name'], round(val, 2)))
+        except (ValueError, TypeError):
+            pass
+
+    rounded = [v for _, v in odds_values]
+    counter = Counter(rounded)
+    for value, count in counter.items():
+        if count >= 5:
+            matching_names = [n for n, v in odds_values if v == value]
+            # 仅当锚定公司参与一致时才触发
+            anchor_matching = [n for n in matching_names
+                              if _find_bookmaker([{'name': n}], 'ladbrokes')
+                              or _find_bookmaker([{'name': n}], 'william_hill')
+                              or _find_bookmaker([{'name': n}], 'weide')]
+            if len(anchor_matching) >= 3 and count >= 8:  # ≥3家锚定+≥8家总·过滤正常收敛
+                result['conf_adj'] = -4
+                result['warnings'].append(
+                    f'📐 {len(anchor_matching)}家锚定公司+{count-len(anchor_matching)}家其他赔率完全一致({value})→集体炒作-4')
+                break
+    return result
+
+
+def _check_aocai_divergence(r, bookmakers):
+    """P1-4: 澳彩赔率盘口脱节检测"""
+    result = {'conf_adj': 0, 'warnings': []}
+    aocai = _find_bookmaker(bookmakers, 'aocai')
+    if not aocai:
+        return result
+    try:
+        home_odds = float(aocai['now_win'])
+        odds_implied = 1 / home_odds
+    except (ValueError, ZeroDivisionError):
+        return result
+
+    asian_implied_map = {
+        -1.0: 0.28, -0.75: 0.35, -0.5: 0.42, -0.25: 0.45,
+        0.0: 0.50, 0.25: 0.55, 0.5: 0.58, 0.75: 0.62, 1.0: 0.67,
+        1.25: 0.72, 1.5: 0.76, 1.75: 0.80, 2.0: 0.84,
+    }
+    # V4.7.1fix: 从XLS数据提取盘口(而非不存在的xls_handicap_line)
+    handicap = 0
+    try:
+        from xls_reader_xlrd import read_all_xls
+        xls = read_all_xls(r.match_name)
+        la = xls.get('asian', {}).get('line_analysis', {})
+        raw_line = la.get('instant_line') or la.get('init_line')
+        if raw_line is not None:
+            handicap = abs(float(raw_line))
+    except Exception:
+        pass
+    if handicap == 0:
+        return result  # 无盘口数据·跳过
+    handicap_key = round(handicap * 4) / 4
+    asian_implied = asian_implied_map.get(handicap_key, 0.50)
+
+    gap = abs(odds_implied - asian_implied)
+    if gap > 0.12:  # V4.7.1: 放宽阈值(0.08→0.12·映射表离散误差)
+        result['conf_adj'] = -5
+        result['warnings'].append(
+            f'📐 澳彩欧赔({odds_implied:.0%})与亚盘({asian_implied:.0%})脱节{gap:.0%}→矛盾信号-5')
+    return result
+
+
+def _apply_v471_bookmaker_checks(r) -> dict:
+    """V4.7.1: 统一执行博彩公司分歧检测·带总调整上限"""
+    MAX_ADJ = 12
+    result = {'conf_adj': 0, 'warnings': [], 'draw_risk_adj': 0}
+    bookmakers = getattr(r, '_euro_bookmakers', []) or []
+    if not bookmakers or len(bookmakers) < 3:
+        return result
+
+    consensus_dir = getattr(r, 'xls_consensus_direction', 'neutral') or 'neutral'
+    total = 0
+
+    # P0-1: 锚定公司分歧
+    p01 = _check_anchor_divergence(r, bookmakers, consensus_dir)
+    if abs(total + p01['conf_adj']) <= MAX_ADJ:
+        result['conf_adj'] += p01['conf_adj']; total += abs(p01['conf_adj'])
+        result['warnings'].extend(p01['warnings'])
+
+    # P0-2: 韦德平赔异常 (走draw_risk框架·不占conf_adj上限)
+    p02 = _check_weide_draw_anomaly(r, bookmakers)
+    result['draw_risk_adj'] = p02['draw_risk_adj']
+    result['warnings'].extend(p02['warnings'])
+
+    # P1-3: 赔率交叉一致
+    p13 = _check_exact_odds_match(bookmakers, consensus_dir)
+    if abs(total + p13['conf_adj']) <= MAX_ADJ:
+        result['conf_adj'] += p13['conf_adj']; total += abs(p13['conf_adj'])
+        result['warnings'].extend(p13['warnings'])
+
+    # P1-4: 澳彩脱节
+    p14 = _check_aocai_divergence(r, bookmakers)
+    if abs(total + p14['conf_adj']) <= MAX_ADJ:
+        result['conf_adj'] += p14['conf_adj']; total += abs(p14['conf_adj'])
+        result['warnings'].extend(p14['warnings'])
+
+    return result
+
+
 def _build_structured(r: PreMatchReport):
     """V3.0: 生成结构化的预测输出"""
     # 🆕 V3.37: 平局风险评估 (必须在交叉验证前执行)
@@ -3313,7 +3682,16 @@ def _build_structured(r: PreMatchReport):
                 market_imp = max(fav_imp, 100 - fav_imp)  # 模糊→取较大值
         else:
             market_imp = 0
+        # V4.7.1: 博彩公司分歧检测 — 锚定公司/韦德平赔/交叉一致/澳彩脱节
+        v471 = _apply_v471_bookmaker_checks(r)
+        if v471['conf_adj'] != 0:
+            r.v26_confidence = max(15, r.v26_confidence + v471['conf_adj'])
+            for w in v471['warnings']:
+                if w not in r.v26_warnings:
+                    r.v26_warnings.append(w)
+
         # 🆕 V3.8→V3.43: 市场锚定熔断 — 仅模型过于乐观时触发
+
         melt_applied = False
         if market_imp > 0 and poisson_win > 0 and r.v26_confidence > 0:
             divergence = abs(r.v26_confidence - market_imp)

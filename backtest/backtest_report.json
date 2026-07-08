@@ -1,80 +1,16 @@
 {
-  "total": 44,
-  "correct": 38,
-  "skipped": 28,
+  "total": 68,
+  "correct": 46,
+  "skipped": 12,
   "errors": 0,
   "legacy_skipped": 16,
-  "data_skipped": 24,
+  "data_skipped": 7,
   "skip_reasons": {
     "xls_missing": 0,
     "bf_missing": 0,
-    "both_missing": 24
+    "both_missing": 7
   },
   "data_skip_list": [
-    {
-      "name": "墨西哥VS南非",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "韩国VS捷克",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "加拿大VS波黑",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "美国VS巴拉圭",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "卡塔尔VS瑞士",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "巴西VS摩洛哥",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "澳大利亚VS土耳其",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "西班牙VS佛得角",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "比利时VS埃及",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "沙特阿拉伯VS乌拉圭",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "伊朗VS新西兰",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "葡萄牙VS刚果(金)",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "德国VS科特迪瓦",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "荷兰VS瑞典",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "厄瓜多尔VS库拉索",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "突尼斯VS日本",
-      "reason": "XLS+BF双缺"
-    },
     {
       "name": "德国VS厄瓜多尔",
       "reason": "XLS+BF双缺"
@@ -85,10 +21,6 @@
     },
     {
       "name": "法国VS挪威",
-      "reason": "XLS+BF双缺"
-    },
-    {
-      "name": "佛得角VS沙特阿拉伯",
       "reason": "XLS+BF双缺"
     },
     {
@@ -109,82 +41,170 @@
     }
   ],
   "data_coverage": {
-    "xls": "68",
-    "bf": "68",
-    "both": "44"
+    "xls": "75",
+    "bf": "75",
+    "both": "68"
   },
-  "accuracy": "38/44 = 86.4%",
+  "accuracy": "46/68 = 67.6%",
   "by_gap": {
     "big": {
-      "c": 12,
-      "t": 13
+      "c": 16,
+      "t": 23
     },
     "moderate": {
-      "c": 17,
-      "t": 20
+      "c": 21,
+      "t": 31
     },
     "close": {
       "c": 6,
-      "t": 7
+      "t": 9
     },
     "extreme": {
       "c": 3,
-      "t": 4
+      "t": 5
+    }
+  },
+  "bf_source_stats": {
+    "fallback_post_ko": {
+      "c": 6,
+      "t": 14
+    },
+    "pre_ko": {
+      "c": 40,
+      "t": 54
     }
   },
   "by_confidence": {
-    "30-40%": {
-      "c": 3,
-      "t": 3
-    },
-    "70.0-80.0%": {
-      "c": 2,
-      "t": 3
+    "50-60%": {
+      "c": 12,
+      "t": 18
     },
     "60.0-70.0%": {
       "c": 6,
-      "t": 8
-    },
-    "50-60%": {
-      "c": 11,
-      "t": 13
+      "t": 7
     },
     "60-70%": {
-      "c": 11,
-      "t": 11
+      "c": 10,
+      "t": 13
     },
     "40-50%": {
-      "c": 5,
+      "c": 9,
+      "t": 15
+    },
+    "30-40%": {
+      "c": 3,
+      "t": 5
+    },
+    "70.0-80.0%": {
+      "c": 1,
+      "t": 3
+    },
+    "50.0-60.0%": {
+      "c": 4,
       "t": 6
+    },
+    "70-80%": {
+      "c": 1,
+      "t": 1
     }
   },
   "error_list": [
     {
+      "name": "卡塔尔VS瑞士",
+      "pred": "热门胜",
+      "actual": "draw",
+      "conf": 55,
+      "gap": "big"
+    },
+    {
+      "name": "巴西VS摩洛哥",
+      "pred": "热门胜 (过热分歧·平局风险)",
+      "actual": "draw",
+      "conf": 40,
+      "gap": "big"
+    },
+    {
+      "name": "澳大利亚VS土耳其",
+      "pred": "热门胜 (热度调整·CLOSE)",
+      "actual": "home",
+      "conf": 63,
+      "gap": "close"
+    },
+    {
       "name": "荷兰VS日本",
       "pred": "热门胜 (热度调整·MOD)",
       "actual": "draw",
-      "conf": 70.8,
+      "conf": 76.5,
+      "gap": "moderate"
+    },
+    {
+      "name": "比利时VS埃及",
+      "pred": "热门胜 (热度调整·MOD)",
+      "actual": "draw",
+      "conf": 51,
+      "gap": "moderate"
+    },
+    {
+      "name": "沙特阿拉伯VS乌拉圭",
+      "pred": "热门胜 (平局风险·灰区)",
+      "actual": "draw",
+      "conf": 40,
+      "gap": "big"
+    },
+    {
+      "name": "伊朗VS新西兰",
+      "pred": "热门胜 (平局风险·灰区)",
+      "actual": "draw",
+      "conf": 47,
+      "gap": "big"
+    },
+    {
+      "name": "葡萄牙VS刚果(金)",
+      "pred": "热门胜 (平局风险·灰区)",
+      "actual": "draw",
+      "conf": 47,
+      "gap": "big"
+    },
+    {
+      "name": "土耳其VS巴拉圭",
+      "pred": "热门胜·不穿盘(竞彩)",
+      "actual": "away",
+      "conf": 68,
+      "gap": "moderate"
+    },
+    {
+      "name": "厄瓜多尔VS库拉索",
+      "pred": "热门胜 (实力碾压·真EXTREME)",
+      "actual": "draw",
+      "conf": 65,
+      "gap": "extreme"
+    },
+    {
+      "name": "突尼斯VS日本",
+      "pred": "⚠️ 热门不胜",
+      "actual": "away",
+      "conf": 54.2,
       "gap": "moderate"
     },
     {
       "name": "比利时VS伊朗",
       "pred": "热门胜",
       "actual": "draw",
-      "conf": 65.8,
+      "conf": 71.5,
       "gap": "moderate"
     },
     {
       "name": "乌拉圭VS佛得角",
-      "pred": "热门胜 (平局风险·灰区)",
+      "pred": "热门胜",
       "actual": "draw",
-      "conf": 45,
+      "conf": 50,
       "gap": "big"
     },
     {
       "name": "英格兰VS加纳",
       "pred": "热门胜",
       "actual": "draw",
-      "conf": 68.7,
+      "conf": 69.9,
       "gap": "extreme"
     },
     {
@@ -195,12 +215,54 @@
       "gap": "moderate"
     },
     {
+      "name": "佛得角VS沙特阿拉伯",
+      "pred": "热门胜·不穿盘(竞彩) (平局风险·灰区)",
+      "actual": "draw",
+      "conf": 47,
+      "gap": "moderate"
+    },
+    {
       "name": "埃及VS伊朗",
       "pred": "热门胜 (热度调整·CLOSE)",
       "actual": "draw",
       "conf": 53,
       "gap": "close"
+    },
+    {
+      "name": "加拿大VS摩洛哥",
+      "pred": "⚠️ 热门不胜 (极端热度)",
+      "actual": "away",
+      "conf": 30,
+      "gap": "moderate"
+    },
+    {
+      "name": "巴西VS挪威",
+      "pred": "热门胜 (过热分歧·平局风险)",
+      "actual": "away",
+      "conf": 40,
+      "gap": "big"
+    },
+    {
+      "name": "葡萄牙VS西班牙",
+      "pred": "⚠️ 热门不胜 (极端热度)",
+      "actual": "away",
+      "conf": 34,
+      "gap": "moderate"
+    },
+    {
+      "name": "美国VS比利时",
+      "pred": "热门胜 (热度调整·CLOSE)",
+      "actual": "away",
+      "conf": 59.2,
+      "gap": "close"
+    },
+    {
+      "name": "瑞士VS哥伦比亚",
+      "pred": "热门胜 (热度调整·MOD)",
+      "actual": "draw",
+      "conf": 55,
+      "gap": "moderate"
     }
   ],
-  "generated_at": "2026-07-04 12:59:26"
+  "generated_at": "2026-07-08 20:57:03"
 }

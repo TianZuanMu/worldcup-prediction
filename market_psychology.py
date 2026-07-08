@@ -127,7 +127,7 @@ def get_cold_streak_factor(window: int = 8) -> Dict:
         upset_names = []
         for m in recent:
             if _is_upset(m):
-                upset_names.append(f"{m['match_name']}({m['actual']['score']})")
+                upset_names.append(f"{m['match_name']}({m.get('actual', {}).get('score', '?')})")
 
         discount_note = (
             f'📉 市场搏冷心理: 近{len(recent)}场{upsets}冷({upset_rate:.0%})'

@@ -251,6 +251,65 @@ class Config:
     fundamental_weak_threshold: float = 50.0   # <50%→weak基本面
 
     # ══════════════════════════════════════════════════════════
+    # ══════════════════════════════════════════════════════════
+    # 🆕 V4.8: 趋势分析驱动修正 (96场回测验证)
+    # ══════════════════════════════════════════════════════════
+
+    # 1. 降盘信号 × 实力级别交叉阈值
+    # 数据来源: trend_report_v2.py P0-2
+    # BIG+EXTREME明显降盘穿盘率30.8%→降信 | MOD微降穿盘率85.7%→豁免
+    asian_downgrade_cover: dict = field(default_factory=lambda: {
+        'big': {
+            'severe': {'threshold': 0.15, 'cover_rate': 0.308, 'action': 'reduce_confidence'},
+            'mild':   {'threshold': 0.05, 'cover_rate': 0.571, 'action': 'reduce_confidence'},
+        },
+        'moderate': {
+            'severe': {'threshold': 0.15, 'cover_rate': 0.500, 'action': 'reduce_confidence'},  # 50%模糊边界·维持保守降信
+            'mild':   {'threshold': 0.05, 'cover_rate': 0.857, 'action': 'exempt'},              # 85.7%高穿盘率→豁免降信
+        },
+        'close': {
+            'severe': {'threshold': 0.15, 'cover_rate': None,  'action': 'warn_only'},            # N=1·不决策
+            'mild':   {'threshold': 0.05, 'cover_rate': 0.500, 'action': 'warn_only'},            # N=2·仅警告
+        },
+        'default': {
+            'severe': {'threshold': 0.15, 'cover_rate': None,  'action': 'reduce_confidence'},    # UNKNOWN→保守
+            'mild':   {'threshold': 0.05, 'cover_rate': None,  'action': 'reduce_confidence'},
+        },
+    })
+
+    # 2. 退盘信号分级修正
+    # 数据来源: trend_report_v2.py P0-1
+    # 微退小球率78.1% > 中度退盘66.7%·非单调
+    totals_drawdown_v48: dict = field(default_factory=lambda: {
+        'micro':    {'range': (-0.10, 0),     'hit_rate': 0.781, 'weight': +8,  'desc': '微退·小球信号有效'},
+        'moderate': {'range': (-0.25, -0.10), 'hit_rate': 0.667, 'weight': 0,   'desc': '中度退盘·非单调·降为中性'},
+        'severe':   {'range': (-99, -0.25),   'hit_rate': None,  'weight': 0,   'desc': '严重退盘·96场无样本·仅警告'},
+    })
+    # 注: 中度退盘weight=0表示不作为独立信号。xG交叉验证逻辑在调用侧处理
+    #     (若退盘方向与xG一致，在xG模块额外+3，不通过此表)
+
+    # 3. 欧赔变动信号降级
+    # 数据来源: trend_report_v2.py P1-1
+    # 最大提升仅+5.7%·主胜赔下降反信号(-2.5%)
+    european_odds_signal_v48: dict = field(default_factory=lambda: {
+        'max_boost': 3,               # 与其他信号一致时的最大加成
+        'consistent_boost': 2,         # 方向一致·小幅加成
+        'sole_signal_action': 'skip',  # 作为唯一信号时跳过
+        'thresholds': {
+            'home':  0.05,             # 主胜赔↓但主胜率-2.5%→反信号·仅辅助
+            'draw':  0.10,             # 平赔↓→平局+4.9%
+            'away':  0.05,             # 客胜赔↓→客胜+5.7%
+        },
+    })
+
+    # 4. 队伍名称映射 (共享·batch_trend_extract + backtest_runner)
+    # 500.com 文件名使用简称，matches.json 使用全称
+    name_map: dict = field(default_factory=lambda: {
+        '沙特阿拉伯VS乌拉圭': '沙特VS乌拉圭',
+        '葡萄牙VS刚果(金)': '葡萄牙VS民主刚果',
+        '佛得角VS沙特阿拉伯': '佛得角VS沙特',
+    })
+
     # 🆕 V3.42: 碾压指数分级 + 大额卖单硬限制
     # ══════════════════════════════════════════════════════════
     crush_true_threshold: float = 0.85      # ≥0.85真碾压→跳过泊松(原0.80)

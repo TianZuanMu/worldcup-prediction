@@ -40,8 +40,8 @@ def _load_completed():
         matches = json.load(f)
     return [
         m for m in matches
-        if m['actual']['result'] != 'pending'
-        and m['correct'] is not None      # excluded EXTREME
+        if m.get('actual', {}).get('result') != 'pending'
+        and m.get('correct') is not None      # excluded EXTREME
     ]
 
 
