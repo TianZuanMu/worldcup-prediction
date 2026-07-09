@@ -418,16 +418,17 @@ print(format_report(report))
 # ═══════════════════════════════════════════════════════════
 #  智能调度层 — 按预测阶段自动触发·避免重复拉取
 # ═══════════════════════════════════════════════════════════
+# 🆕 V4.8: 阶段过期阈值已废弃 — 改为统一1h强制刷新
+# ═══════════════════════════════════════════════════════════
+# PHASE_STALENESS = {
+#     'P1': {'xls': 6.0, 'betfair': 6.0},    # 赛前24h+: 每6小时刷新
+#     'P2': {'xls': 1.0, 'betfair': 1.0},    # 赛前4-12h: 每1小时刷新
+#     'P3': {'xls': 1.0, 'betfair': 1.0},    # 赛前1.5-4h: 每1小时刷新
+#     'P4': {'xls': 0.5, 'betfair': 0.5},    # 赛前<90min: 每30分钟刷新
+#     'POST': {'xls': 99, 'betfair': 99},     # 已开赛: 不再拉取
+# }
 
-# 阶段 → 数据过期阈值 (小时)
-# XLS和必发变化慢, 按阶段设定合理的刷新间隔
-PHASE_STALENESS = {
-    'P1': {'xls': 6.0, 'betfair': 6.0},    # 赛前24h+: 每6小时刷新
-    'P2': {'xls': 1.0, 'betfair': 1.0},    # 赛前4-12h: 每1小时刷新
-    'P3': {'xls': 1.0, 'betfair': 1.0},    # 赛前1.5-4h: 每1小时刷新
-    'P4': {'xls': 0.5, 'betfair': 0.5},    # 赛前<90min: 每30分钟刷新
-    'POST': {'xls': 99, 'betfair': 99},     # 已开赛: 不再拉取
-}
+UNIFIED_REFRESH_HOURS = 1.0  # 🆕 统一刷新间隔: 每1小时
 
 
 def get_match_schedule() -> List[Tuple[str, datetime]]:
@@ -474,26 +475,29 @@ def get_match_schedule() -> List[Tuple[str, datetime]]:
     return matches
 
 
-def get_phase(hours_to_kickoff: float) -> str:
-    """
-    根据距开球时间判定预测阶段。
-
-    P1: >12h  (早期)
-    P2: 4-12h (中期)
-    P3: 1.5-4h (临场前)
-    P4: 0-1.5h (即场)
-    POST: <0 (已开赛)
-    """
-    if hours_to_kickoff < 0:
-        return 'POST'
-    elif hours_to_kickoff < 1.5:
-        return 'P4'
-    elif hours_to_kickoff < 4:
-        return 'P3'
-    elif hours_to_kickoff < 12:
-        return 'P2'
-    else:
-        return 'P1'
+# ═══════════════════════════════════════════════════════════
+# 🆕 V4.8: 阶段判定已废弃 — 所有比赛统一处理
+# ═══════════════════════════════════════════════════════════
+# def get_phase(hours_to_kickoff: float) -> str:
+#     """
+#     根据距开球时间判定预测阶段。
+#
+#     P1: >12h  (早期)
+#     P2: 4-12h (中期)
+#     P3: 1.5-4h (临场前)
+#     P4: 0-1.5h (即场)
+#     POST: <0 (已开赛)
+#     """
+#     if hours_to_kickoff < 0:
+#         return 'POST'
+#     elif hours_to_kickoff < 1.5:
+#         return 'P4'
+#     elif hours_to_kickoff < 4:
+#         return 'P3'
+#     elif hours_to_kickoff < 12:
+#         return 'P2'
+#     else:
+#         return 'P1'
 
 
 def get_data_freshness(match_name: str) -> Dict[str, Optional[float]]:
@@ -544,34 +548,50 @@ def get_data_freshness(match_name: str) -> Dict[str, Optional[float]]:
     return freshness
 
 
-def is_data_stale(match_name: str, phase: str,
-                  freshness: Dict[str, Optional[float]] = None) -> Dict[str, bool]:
+# ═══════════════════════════════════════════════════════════
+# 🆕 V4.8: 新鲜度检查已废弃 — 改为固定1h阈值, 不区分阶段
+# ═══════════════════════════════════════════════════════════
+# def is_data_stale(match_name: str, phase: str,
+#                   freshness: Dict[str, Optional[float]] = None) -> Dict[str, bool]:
+#     """
+#     判断数据是否过期, 需要刷新。
+#     """
+#     if freshness is None:
+#         freshness = get_data_freshness(match_name)
+#     thresholds = PHASE_STALENESS.get(phase, PHASE_STALENESS['P1'])
+#     stale = {}
+#     for dtype in ('xls', 'betfair'):
+#         age = freshness.get(dtype)
+#         if age is None:
+#             stale[dtype] = True
+#         elif age >= thresholds[dtype]:
+#             stale[dtype] = True
+#         else:
+#             stale[dtype] = False
+#     return stale
+
+def is_data_stale_v48(match_name: str,
+                      freshness: Dict[str, Optional[float]] = None) -> Dict[str, bool]:
     """
-    判断数据是否过期, 需要刷新。
+    🆕 V4.8: 统一1h过期检查·不区分阶段。
 
     Args:
         match_name: 比赛名
-        phase: 当前预测阶段 (P1-P4/POST)
-        freshness: 预计算的新鲜度 (可选, 避免重复计算)
+        freshness: 预计算的新鲜度 (可选)
 
     返回: {'xls': bool, 'betfair': bool}
     """
     if freshness is None:
         freshness = get_data_freshness(match_name)
 
-    thresholds = PHASE_STALENESS.get(phase, PHASE_STALENESS['P1'])
     stale = {}
-
     for dtype in ('xls', 'betfair'):
         age = freshness.get(dtype)
         if age is None:
-            # 从未获取过 → 需要拉取
-            stale[dtype] = True
-        elif age >= thresholds[dtype]:
-            # 超过阈值 → 过期
-            stale[dtype] = True
+            stale[dtype] = True           # 从未获取 → 立即拉取
+        elif age >= UNIFIED_REFRESH_HOURS:
+            stale[dtype] = True           # 超过1h → 过期
         else:
-            # 数据还新鲜
             stale[dtype] = False
 
     return stale
@@ -665,7 +685,7 @@ def auto_fetch_scheduled(config: dict = None, force: bool = False) -> Dict:
     except Exception:
         pass
 
-    # 只关注: 赛前48h内 + 赛后2h内 + 未完赛
+    # 🆕 V4.8: 所有未完赛比赛统一1h刷新·不区分阶段·不限制48h窗口
     active_matches = []
     completed_filtered = 0
     for name, ko in schedule:
@@ -673,20 +693,23 @@ def auto_fetch_scheduled(config: dict = None, force: bool = False) -> Dict:
             completed_filtered += 1
             continue
         hours_to_ko = (ko - now).total_seconds() / 3600
-        if hours_to_ko < 48 and hours_to_ko > -2:  # 赛前48h ~ 赛后2h
-            phase = get_phase(hours_to_ko)
-            active_matches.append((name, ko, phase, hours_to_ko))
+        active_matches.append((name, ko, hours_to_ko))
 
     if not active_matches:
         return {'checked': len(schedule), 'fetched_xls': [], 'fetched_bf': [],
                 'skipped': [m[0] for m in schedule],
-                'message': '无活跃比赛 (赛前48h~赛后2h)'}
+                'message': '无活跃比赛'}
 
     delay = config.get('download_delay', 2)
 
-    for i, (name, ko, phase, hours_to_ko) in enumerate(active_matches):
+    for i, (name, ko, hours_to_ko) in enumerate(active_matches):
+        # 🆕 V4.8: 开赛超过2h → 跳过
+        if hours_to_ko < -2:
+            skipped.append(f'{name} [POST] 已完赛')
+            continue
+
         freshness = get_data_freshness(name)
-        stale = is_data_stale(name, phase, freshness)
+        stale = is_data_stale_v48(name, freshness)  # 🆕 V4.8: 统一1h检查
 
         if force:
             stale['xls'] = True
@@ -698,7 +721,7 @@ def auto_fetch_scheduled(config: dict = None, force: bool = False) -> Dict:
         if not need_xls and not need_bf:
             age_xls = freshness['xls']
             age_bf = freshness['betfair']
-            skipped.append(f'{name} [{phase}] XLS:{age_xls}h前 BF:{age_bf}h前')
+            skipped.append(f'{name} XLS:{age_xls}h前 BF:{age_bf}h前')
             continue
 
         # 需要拉取
@@ -711,7 +734,7 @@ def auto_fetch_scheduled(config: dict = None, force: bool = False) -> Dict:
             age = freshness['betfair']
             reasons.append(f'BF过期({age}h前)' if age else 'BF无数据')
 
-        print(f'\n🔄 [{phase}] {name} ({ko_label} | 距开球{hours_to_ko:.1f}h)')
+        print(f'\n🔄 {name} ({ko_label} | 距开球{hours_to_ko:.1f}h)')
         print(f'   原因: {", ".join(reasons)}')
 
         xls_id = find_match_id(name)
@@ -782,7 +805,7 @@ def auto_fetch_cron_wrapper():
     用法 (cron / 任务计划程序):
       PYTHONIOENCODING=utf-8 python -c "from auto_fetch import auto_fetch_cron_wrapper; auto_fetch_cron_wrapper()"
 
-    建议频率: 每30分钟 (cron: 7,37 * * * *)
+    建议频率: 每1小时 (cron: 7 * * * *)
     """
     # 🆕 V4.5: 每次cron先扫描新比赛ID (淘汰赛对阵小组赛结束后才确定)
     try:

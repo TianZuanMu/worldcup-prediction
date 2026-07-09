@@ -51,15 +51,17 @@ INJURY_DB: Dict[str, dict] = {
     # ── 6月22日 四场 (H+G组 MD3) ──
     '西班牙': {
         'confirmed_out': [
-            {'name': 'Víctor Muñoz', 'position': 'CM', 'status': 'out',
-             'note': '确认缺阵'},
+            {'name': 'Yeremy Pino', 'position': 'WG', 'status': 'out',
+             'note': '锁骨骨折·队内主要伤病'},
+            {'name': 'Robin Le Normand', 'position': 'CB', 'status': 'out',
+             'note': '主力中卫·状态未知·预计缺阵'},
         ],
         'doubtful': [
-            {'name': 'Lamine Yamal', 'position': 'WG', 'status': 'doubtful',
-             'note': '从伤病恢复·自认无法踢满全场·可能替补'},
+            {'name': 'Nico Williams', 'position': 'WG', 'status': 'doubtful',
+             'note': '🆕 内收肌伤愈恢复合练·确认可出战·可能不首发'},
         ],
-        'notes': '尼科·威廉姆斯已痊愈有望首发·亚马尔未完全康复·穆尼奥斯缺阵',
-        'last_updated': '2026-06-21',
+        'notes': '🆕 尼科复出·拉波尔特+库巴西恢复合练·亚马尔可出战·皮诺+勒诺尔芒缺阵·罗德里+鲁伊斯有停赛风险',
+        'last_updated': '2026-07-09',
     },
     '沙特阿拉伯': {
         'confirmed_out': [
@@ -87,17 +89,19 @@ INJURY_DB: Dict[str, dict] = {
     },
     '比利时': {
         'confirmed_out': [
-            {'name': 'Zeno Debast', 'position': 'CB', 'status': 'out',
-             'note': '因伤缺阵'},
+            {'name': 'Amadou Onana', 'position': 'DM', 'status': 'out',
+             'note': '🆕 主力后腰·1/8决赛右膝ACL撕裂·赛季报销·致命打击'},
             {'name': 'Nathan Ngoy', 'position': 'CB', 'status': 'out',
              'note': '停赛'},
         ],
         'doubtful': [
-            {'name': 'Jérémy Doku', 'position': 'WG', 'status': 'doubtful',
-             'note': '出战成疑(此前呼吸道感染·状态待确认)'},
+            {'name': 'Zeno Debast', 'position': 'CB', 'status': 'doubtful',
+             'note': '🆕 中后卫·赛前最后一刻确定能否出场'},
+            {'name': 'Romelu Lukaku', 'position': 'FW', 'status': 'doubtful',
+             'note': '🆕 伤愈时间短·体能未恢复·预计替补'},
         ],
-        'notes': '🆕 德巴斯特伤缺+恩戈伊停赛·多库存疑·卢卡库+特罗萨德+CDK已恢复',
-        'last_updated': '2026-06-30',
+        'notes': '🆕 奥纳纳(主力后腰)ACL撕裂赛季报销·德巴斯特出战成疑·卢卡库体能不足替补·德布劳内充分休息首发',
+        'last_updated': '2026-07-09',
     },
     '波黑': {
         'confirmed_out': [],
@@ -250,13 +254,16 @@ INJURY_DB: Dict[str, dict] = {
         'last_updated': '2026-06-29',
     },
     '摩洛哥': {
-        'confirmed_out': [],
+        'confirmed_out': [
+            {'name': 'Ismael Saibari', 'position': 'FW', 'status': 'out',
+             'note': '🆕 头号射手(本届3球)·1/8决赛腿筋受伤·主帅确认缺席'},
+        ],
         'doubtful': [
             {'name': 'Chadi Riad', 'position': 'CB', 'status': 'doubtful',
-             'note': '🆕 主力中后卫·上场伤退·未参加合练·赛前医疗评估'},
+             'note': '🆕 主力中后卫·膝伤缺席上一场·本场出战成疑→哈尔哈尔顶替'},
         ],
-        'notes': '🆕 里亚德(主力中卫)伤疑·其余主力齐整·阿布德+阿格德已无缘大名单',
-        'last_updated': '2026-07-04',
+        'notes': '🆕 塞巴里(头号射手3球)确认缺阵→拉希米顶替·里亚德(主力中卫)出战成疑·哈基米+哈努斯有停赛风险',
+        'last_updated': '2026-07-09',
     },
     # ── R16 伤病 (6/30) ──
     '科特迪瓦': {
@@ -307,17 +314,23 @@ INJURY_DB: Dict[str, dict] = {
     },
     '英格兰': {
         'confirmed_out': [
+            {'name': 'Jarell Quansah', 'position': 'CB', 'status': 'out',
+             'note': '🆕 红牌停赛·缺席本场'},
+            {'name': 'Jordan Henderson', 'position': 'CM', 'status': 'out',
+             'note': '🆕 庆祝时翻越广告牌滑倒·手臂骨折手术·赛季报销'},
             {'name': 'Tino Livramento', 'position': 'FB', 'status': 'out',
              'note': '小腿伤势·已退出本届世界杯'},
         ],
         'doubtful': [
             {'name': 'Reece James', 'position': 'FB', 'status': 'doubtful',
-             'note': '腿筋伤势·出战存疑'},
-            {'name': 'Jarell Quansah', 'position': 'CB', 'status': 'doubtful',
-             'note': '脚踝扭伤·大概率缺席'},
+             'note': '🆕 腿筋受伤·长期未参加合练·最多替补·右后卫告急'},
+            {'name': 'Declan Rice', 'position': 'DM', 'status': 'doubtful',
+             'note': '🆕 背部伤势困扰·缺席部分训练·预计可赶上'},
+            {'name': 'Marc Guéhi', 'position': 'CB', 'status': 'doubtful',
+             'note': '🆕 肌肉疲劳·缺席部分训练·预计可赶上'},
         ],
-        'notes': '🆕 利夫拉门托伤退·詹姆斯+宽萨存疑·赖斯回归首发·凯恩可出战',
-        'last_updated': '2026-06-30',
+        'notes': '🆕 宽萨红牌停赛·亨德森骨折赛季报销·里斯-詹姆斯长期缺阵·赖斯+格希出战成疑·右后卫位置告急',
+        'last_updated': '2026-07-09',
     },
     '克罗地亚': {
         'confirmed_out': [
@@ -363,22 +376,35 @@ INJURY_DB: Dict[str, dict] = {
     '阿根廷': {
         'confirmed_out': [],
         'doubtful': [],
-        'notes': '梅西健康·全队无伤病',
-        'last_updated': '2026-06-17',
+        'notes': '🆕 26人全员可出战·罗梅罗仅抽筋无碍·冈萨雷斯+梅迪纳已恢复·阵容齐整',
+        'last_updated': '2026-07-09',
+    },
+    '瑞士': {
+        'confirmed_out': [
+            {'name': 'Johan Manzambi', 'position': 'FW', 'status': 'out',
+             'note': '🆕 头号射手(本届3球)·膝盖伤势·主帅确认短期内无法康复'},
+            {'name': 'Luca Jaquez', 'position': 'DF', 'status': 'out',
+             'note': '🆕 后卫·因伤缺阵'},
+            {'name': 'Michel Aebischer', 'position': 'MF', 'status': 'out',
+             'note': '🆕 中场·因伤缺阵'},
+        ],
+        'doubtful': [],
+        'notes': '🆕 曼赞比(头号射手3球)膝盖伤缺·雅克兹+阿比舍尔伤缺·锋线核心缺失',
+        'last_updated': '2026-07-09',
     },
     '法国': {
         'confirmed_out': [
-            {'name': 'Aurelien Tchouameni', 'position': 'DM', 'status': 'out',
-             'note': '🆕 中场核心·副队长·赛前训练大腿受伤·确认缺席'},
-            {'name': 'Marcus Thuram', 'position': 'FW', 'status': 'out',
-             'note': '小腿肌肉伤势·确认缺阵'},
+            {'name': 'Aurélien Tchouaméni', 'position': 'DM', 'status': 'out',
+             'note': '中场核心·副队长·内收肌受伤·缺席赛前训练·确认缺席'},
+            {'name': 'N\'Golo Kanté', 'position': 'DM', 'status': 'out',
+             'note': '缺席合练·确认不出战'},
         ],
         'doubtful': [
-            {'name': 'N\'Golo Kanté', 'position': 'DM', 'status': 'doubtful',
-             'note': '缺席合练·预计不出战'},
+            {'name': 'William Saliba', 'position': 'CB', 'status': 'doubtful',
+             'note': '🆕 背伤困扰·专门恢复计划·预计带伤首发'},
         ],
-        'notes': '🆕 楚阿梅尼(中场核心)训练受伤缺阵·马努科内顶替·图拉姆缺阵·坎特存疑·拉比奥可出战·萨利巴复出',
-        'last_updated': '2026-07-04',
+        'notes': '🆕 楚阿梅尼(中场核心)缺阵→马努·科内顶替·坎特缺阵·萨利巴带伤出战·图拉姆伤愈复出进替补席',
+        'last_updated': '2026-07-09',
     },
     '巴西': {
         'confirmed_out': [],
@@ -396,10 +422,18 @@ INJURY_DB: Dict[str, dict] = {
         'last_updated': '2026-06-17',
     },
     '西班牙': {
-        'confirmed_out': [],
-        'doubtful': [],
-        'notes': '罗德里+佩德里健康·阵容齐整',
-        'last_updated': '2026-06-17',
+        'confirmed_out': [
+            {'name': 'Yeremy Pino', 'position': 'WG', 'status': 'out',
+             'note': '锁骨骨折·队内主要伤病'},
+            {'name': 'Robin Le Normand', 'position': 'CB', 'status': 'out',
+             'note': '主力中卫·状态未知·预计缺阵'},
+        ],
+        'doubtful': [
+            {'name': 'Nico Williams', 'position': 'WG', 'status': 'doubtful',
+             'note': '🆕 内收肌伤愈恢复合练·确认可出战·可能不首发'},
+        ],
+        'notes': '🆕 尼科复出·拉波尔特+库巴西恢复合练·亚马尔可出战·皮诺+勒诺尔芒缺阵·罗德里+鲁伊斯有停赛风险',
+        'last_updated': '2026-07-09',
     },
     '荷兰': {
         'confirmed_out': [],
@@ -409,29 +443,42 @@ INJURY_DB: Dict[str, dict] = {
     },
     '比利时': {
         'confirmed_out': [
-            {'name': 'Zeno Debast', 'position': 'CB', 'status': 'out',
-             'note': '因伤缺阵'},
+            {'name': 'Amadou Onana', 'position': 'DM', 'status': 'out',
+             'note': '🆕 主力后腰·1/8决赛右膝ACL撕裂·赛季报销·致命打击'},
             {'name': 'Nathan Ngoy', 'position': 'CB', 'status': 'out',
              'note': '停赛'},
         ],
         'doubtful': [
-            {'name': 'Jérémy Doku', 'position': 'WG', 'status': 'doubtful',
-             'note': '出战成疑'},
+            {'name': 'Zeno Debast', 'position': 'CB', 'status': 'doubtful',
+             'note': '🆕 中后卫·赛前最后一刻确定能否出场'},
+            {'name': 'Romelu Lukaku', 'position': 'FW', 'status': 'doubtful',
+             'note': '🆕 伤愈时间短·体能未恢复·预计替补'},
         ],
-        'notes': '德巴斯特伤缺+恩戈伊停赛·多库存疑·卢卡库+特罗萨德+CDK健康',
-        'last_updated': '2026-06-30',
+        'notes': '🆕 奥纳纳(主力后腰)ACL撕裂赛季报销·德巴斯特出战成疑·卢卡库体能不足替补·德布劳内充分休息首发',
+        'last_updated': '2026-07-09',
     },
     '挪威': {
         'confirmed_out': [],
-        'doubtful': [],
-        'notes': '无新增伤停·哈兰德+厄德高双核健康·全员可出战',
-        'last_updated': '2026-06-30',
+        'doubtful': [
+            {'name': 'Jørgen Strand Larsen', 'position': 'FW', 'status': 'doubtful',
+             'note': '🆕 流感·发烧·缺席首战·恢复中'},
+            {'name': 'Marcus Holmgren Pedersen', 'position': 'FB', 'status': 'doubtful',
+             'note': '🆕 流感·因病缺席1/8决赛·恢复中'},
+        ],
+        'notes': '🆕 队内流感传播·拉尔森+佩德森曾缺阵·厄德高+尼兰确认有疾病·主帅也咳嗽·队医称已好转(可能烟幕弹)',
+        'last_updated': '2026-07-09',
     },
     '摩洛哥': {
-        'confirmed_out': [],
-        'doubtful': [],
-        'notes': '2022四强班底·主力齐整',
-        'last_updated': '2026-06-17',
+        'confirmed_out': [
+            {'name': 'Ismael Saibari', 'position': 'FW', 'status': 'out',
+             'note': '🆕 头号射手(本届3球)·1/8决赛腿筋受伤·主帅确认缺席'},
+        ],
+        'doubtful': [
+            {'name': 'Chadi Riad', 'position': 'CB', 'status': 'doubtful',
+             'note': '🆕 主力中后卫·膝伤缺席上一场·本场出战成疑→哈尔哈尔顶替'},
+        ],
+        'notes': '🆕 塞巴里(头号射手3球)确认缺阵→拉希米顶替·里亚德(主力中卫)出战成疑·哈基米+哈努斯有停赛风险',
+        'last_updated': '2026-07-09',
     },
     '日本': {
         'confirmed_out': [],

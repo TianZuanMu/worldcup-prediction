@@ -1,0 +1,113 @@
+{
+  "probes": {
+    "2040466": {
+      "name": "西班牙VS比利时",
+      "kickoff": "2026-07-11T03:00:00",
+      "points_done": [
+        "now_0709_2250"
+      ],
+      "points_remaining": [
+        "pre_360m",
+        "pre_120m",
+        "pre_60m",
+        "pre_30m",
+        "pre_15m",
+        "pre_10m",
+        "pre_5m",
+        "kickoff",
+        "post_5m",
+        "post_15m",
+        "post_30m"
+      ],
+      "results": {
+        "now_0709_2250": {
+          "_timestamp": "2026-07-09T22:50:09.196927",
+          "_match_id": "2040466",
+          "_method": "requests",
+          "had_count": 4,
+          "hhad_count": 5,
+          "ttg_count": 1,
+          "hafu_count": 5,
+          "last_had": {
+            "h": "1.46",
+            "d": "3.80",
+            "a": "5.50",
+            "updateTime": "20:12:43",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.20",
+            "a": "2.33",
+            "goalLine": "-1",
+            "updateTime": "20:12:53"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        }
+      }
+    },
+    "2040459": {
+      "name": "挪威VS英格兰",
+      "kickoff": "2026-07-12T05:00:00",
+      "points_done": [
+        "now_0709_2250"
+      ],
+      "points_remaining": [
+        "pre_360m",
+        "pre_120m",
+        "pre_60m",
+        "pre_30m",
+        "pre_15m",
+        "pre_10m",
+        "pre_5m",
+        "kickoff",
+        "post_5m",
+        "post_15m",
+        "post_30m"
+      ],
+      "results": {
+        "now_0709_2250": {
+          "_timestamp": "2026-07-09T22:50:10.346871",
+          "_match_id": "2040459",
+          "_method": "requests",
+          "had_count": 4,
+          "hhad_count": 2,
+          "ttg_count": 1,
+          "hafu_count": 3,
+          "last_had": {
+            "h": "3.81",
+            "d": "3.50",
+            "a": "1.72",
+            "updateTime": "19:41:51",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "1.88",
+            "d": "3.40",
+            "a": "3.30",
+            "goalLine": "+1",
+            "updateTime": "16:34:29"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        }
+      }
+    }
+  },
+  "started_at": "2026-07-09T22:49:55.070098"
+}

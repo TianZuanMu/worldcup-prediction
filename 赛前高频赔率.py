@@ -186,41 +186,56 @@ def _resolve_placeholder(label: str) -> str:
         with open(bf, 'r', encoding='utf-8') as f:
             all_matches = json.load(f)
 
+        # 🆕 V4.8: 500.com命名优先 — 正向+反向双重查找
+        matched = None
+        rev_source = None
+        if 'VS' in source_name:
+            parts = source_name.split('VS')
+            rev_source = f'{parts[1].strip()}VS{parts[0].strip()}'
         for m in all_matches:
-            if m.get('match_name') == source_name:
-                actual = m.get('actual', {})
-                result = actual.get('result', '')
-                notes = m.get('notes', '')
+            mn = m.get('match_name', '')
+            if mn == source_name or (rev_source and mn == rev_source):
+                matched = m
+                break
+        if matched:
+            m = matched
+            actual = m.get('actual', {})
+            result = actual.get('result', '')
+            notes = m.get('notes', '')
+            # 以matches.json中的实际名称为准 (500.com命名)
+            source_name = m.get('match_name', source_name)
 
-                if not result:
-                    return label  # 赛果未录入
+            if not result:
+                return label  # 赛果未录入
 
-                home_team = source_name.split('VS')[0]
-                away_team = source_name.split('VS')[1] if 'VS' in source_name else ''
+            home_team = source_name.split('VS')[0]
+            away_team = source_name.split('VS')[1] if 'VS' in source_name else ''
 
-                if is_loser:
-                    advancing = away_team if result == 'home' else home_team
-                else:
-                    if result == 'home':
-                        advancing = home_team
-                    elif result == 'away':
-                        advancing = away_team
-                    else:  # draw → 点球/加时
-                        advancing = None
-                        for team in [home_team, away_team]:
-                            if re.search(team + r'(晋级|胜出|点球胜|加时胜|加时点球)', notes):
-                                advancing = team
-                                break
-                        if not advancing:
-                            score_match = re.match(r'(\D+?)(\d+)-(\d+)(\D+)', notes)
-                            if score_match:
-                                h_score = int(score_match.group(2))
-                                a_score = int(score_match.group(3))
-                                advancing = home_team if h_score > a_score else away_team
-                        if not advancing:
-                            return label
+            if is_loser:
+                advancing = away_team if result == 'home' else home_team
+            else:
+                if result == 'home':
+                    advancing = home_team
+                elif result == 'away':
+                    advancing = away_team
+                else:  # draw → 点球/加时
+                    advancing = None
+                    for team in [home_team, away_team]:
+                        # 🆕 V4.8: [\d\-]* 允许队名与关键词之间有比分数字 (如 "瑞士4-3晋级")
+                        # 不匹配跨队名场景 (如 "德国...罚失·巴拉圭晋级" 中的德国)
+                        if re.search(team + r'[\d\-]*(晋级|胜出|点球胜|加时胜|加时点球)', notes):
+                            advancing = team
+                            break
+                    if not advancing:
+                        score_match = re.match(r'(\D+?)(\d+)-(\d+)(\D+)', notes)
+                        if score_match:
+                            h_score = int(score_match.group(2))
+                            a_score = int(score_match.group(3))
+                            advancing = home_team if h_score > a_score else away_team
+                    if not advancing:
+                        return label
 
-                return advancing
+            return advancing
         return label
     except Exception:
         return label
