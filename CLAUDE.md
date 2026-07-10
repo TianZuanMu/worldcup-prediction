@@ -1,7 +1,7 @@
-# 世界杯预测模型 V4.8 (淘汰赛 50%·QF四场就绪·R16复盘·平局漏判P0)
+# 世界杯预测模型 V4.9 (竞彩采集层Phase 1完成·双管道守护·500.com赛果)
 
-> 📅 2026-07-08 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
-> 🆕 V4.8: R16完整复盘(4/8=50%)·QF四场数据就绪·淘汰赛平局37.5%模式确认·三项P0待修复
+> 📅 2026-07-11 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
+> 🆕 V4.9: 竞彩赔率采集器+500.com赛果管道·30场DB·探针4场·6h/2h/1h/15min四级频率
 
 ## 环境与快速开始
 
@@ -26,6 +26,8 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 |------|------|------|
 | `auto_fetch.py --cron` | 每30分钟(7,37) | 赛前48h·P4→30min/P2-3→1h/P1→6h |
 | `auto_fetch.py --all` | 手动 | 全量76场(慢·约18min·仅赛后批量) |
+| 🆕 `jingcai_collector.py --daemon` | 每60s tick | 赛前72h→开球·四级频率(6h/2h/1h/15min) |
+| 🆕 `jingcai_result.py --daemon` | 每4h | 500.com开奖页·赛后永久保留 |
 
 ## V3.33 核心阈值
 
@@ -160,12 +162,15 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 **维度**: `match_context.py` · `recent_form.py` · `head_to_head.py` · `referee_analysis.py` · `weather_tracking.py` · `lineup_correction.py` · `knockout_motivation.py`
 **V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py`
 **V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕 · `comprehensive_backtest.py` 🆕 V4.7
+**🆕 竞彩采集**: `jingcai_config.py` · `jingcai_db.py` · `jingcai_collector.py` · `jingcai_result.py` · `jingcai_debug_probe.py`
 **自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py`
-**数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json` · `backtest/backtest_report.json` 🆕
+**数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json` · `backtest/backtest_report.json` 🆕 · `jingcai_data/` 🆕
 
 ## 自检清单
 
 ```
+□ 竞彩采集? → python jingcai_collector.py --daemon (后台·赔率采集)
+□ 竞彩赛果? → python jingcai_result.py --daemon (后台·500.com开奖页)
 □ 赛果更新? → 更新 backtest/matches.json (新赛果录入)  ← 🆕 V3.34
 □ 小组排名? → python update_group_predictions.py --save --web  ← 🆕 V3.34
 □ XLS+必发? → python auto_fetch.py --all
@@ -175,6 +180,7 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 □ 回测? → python backtest_runner.py
 □ 评分? → python team_ratings.py
 □ 重算评分? → python compute_ratings.py --save
+□ 竞彩探针? → python jingcai_debug_probe.py --now (即时诊断)
 ```
 
 ## 版本演进
@@ -209,6 +215,65 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V4.7** | 07-04 | 🆕 淘汰赛占位符自动解析(M→Q→S递归)·500.com主客顺序统一·全维度回测·双向名字查找 |
 | **V4.7.1** | 07-05 | 🆕 庄家分歧检测(立博/威廉/韦德/澳彩4维度)·理论盘口(连续质量调整)·R16淘汰赛阶段检测·巴西中场补全·Kelly回退 |
 | **V4.8** | 07-08 | 🆕 R16完整复盘(4/8=50%)·QF四场就绪·淘汰赛平局37.5%·三项P0·赔率热门≠实力热门 |
+| **V4.9** | 07-11 | 🆕 竞彩采集层Phase 1·双管道守护(赔率+赛果)·30场DB·500.com开奖页·探针4场·四级频率 |
+
+## V4.9 竞彩数据采集层 Phase 1 (07-11)
+
+### 架构
+
+```
+竞彩数据系统
+├── jingcai_config.py     统一配置·COLLECT_SCHEDULE·重试参数
+├── jingcai_db.py         SQLite SCD Type 2·指纹去重·is_backfill
+├── jingcai_collector.py  赔率采集器·双通道(requests+Playwright)·守护进程
+├── jingcai_result.py     500.com开奖页赛果管道·match_num匹配·幂等写入
+└── jingcai_debug_probe.py V2.0探针·--now/--rapid/--summary
+```
+
+### 采集频率 (赛前72h→开球)
+
+| 时段 | 间隔 | 次数 |
+|------|:--:|:--:|
+| 72h→48h | 6h | 4 |
+| 48h→24h | 2h | 12 |
+| 24h→6h | 1h | 18 |
+| 6h→开球 | 15min | ~24 |
+| **合计** | | **~58次/场** |
+
+### 赛果管道 (500.com)
+
+- URL: `zx.500.com/jczq/kaijiang.php?d=YYYY-MM-DD`
+- 编码: gb2312 · class='ld_table' · 17列
+- 匹配键: match_num (周四097) + SUBSTR(kickoff,1,10)
+- 幂等: result_collected=1 永久跳过
+- 额外数据: 让球SPF彩果·总进球彩果·半全场彩果
+
+### 探针核心发现
+
+| 发现 | 详情 |
+|------|------|
+| 世界杯锁盘 | 法国赛前10.9h·西班牙赛前5.2h |
+| HHAD vs HAD | 让球盘可能比胜平负晚55min停调 |
+| 赛后数据不消失 | 法国11/11探针点全部返回完整hadList |
+| WAF反爬 | 高频窗口(赛前≤30min) requests被拦→Playwright降级 |
+| 芬超锁盘 | 赛前3.0h (HAD/HHAD同步) |
+
+### 快速命令
+
+```bash
+# 启动采集
+python jingcai_collector.py --daemon &
+python jingcai_result.py --daemon &
+
+# 即时诊断
+python jingcai_debug_probe.py --now
+
+# 补录赛果
+python jingcai_result.py --date 2026-07-09
+
+# 探针摘要
+python jingcai_debug_probe.py --summary
+```
 
 ## V4.8 R16完整复盘 + QF四场就绪 (07-08)
 
