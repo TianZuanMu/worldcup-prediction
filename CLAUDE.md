@@ -1,7 +1,7 @@
-# 世界杯预测模型 V4.5 (回测 75.5%·路径倒挂·第三名概率·赛制完善)
+# 世界杯预测模型 V4.9 (竞彩采集层Phase 1完成·双管道守护·500.com赛果)
 
-> 📅 2026-06-27 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
-> 🆕 V4.5: 路径倒挂检测·第三名晋级概率·淘汰赛路径期望难度·公平竞赛占位·66场数据
+> 📅 2026-07-11 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
+> 🆕 V4.9: 竞彩赔率采集器+500.com赛果管道·30场DB·探针4场·6h/2h/1h/15min四级频率
 
 ## 环境与快速开始
 
@@ -24,7 +24,10 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 
 | 模块 | 频率 | 窗口 |
 |------|------|------|
-| `auto_fetch.py --cron` | 每30分钟 | 赛前48h |
+| `auto_fetch.py --cron` | 每30分钟(7,37) | 赛前48h·P4→30min/P2-3→1h/P1→6h |
+| `auto_fetch.py --all` | 手动 | 全量76场(慢·约18min·仅赛后批量) |
+| 🆕 `jingcai_collector.py --daemon` | 每60s tick | 赛前72h→开球·四级频率(6h/2h/1h/15min) |
+| 🆕 `jingcai_result.py --daemon` | 每4h | 500.com开奖页·赛后永久保留 |
 
 ## V3.33 核心阈值
 
@@ -59,6 +62,13 @@ print(batch_report(['西班牙VS沙特', '比利时VS伊朗']))
 | 真碾压阈值 | **≥0.85** | 跳过泊松·直出70% 🆕 V3.42 |
 | 准EXTREME带 | **0.80-0.85** | 不跳过泊松·走BIG+熔断 🆕 V3.42 |
 | 大单硬限制 | **>1M→上限60%** | 单方向大额卖单强制降信 🆕 V3.42 |
+| 诱平severe(小组赛) | **≥45** | 回避·不恢复原方向 🆕 V4.6 |
+| 诱平mild(小组赛) | **≥30** | 平局升级降级·保留风险标记 🆕 V4.6 |
+| 诱平KO乘数 | **×1.2** | 淘汰赛阈值提高(45→54, 30→36) 🆕 V4.6 |
+| 庄家分歧上限 | **±12** | 4维度合计·单维度不触发(需≥2维度) 🆕 V4.7.1 |
+| 韦德平赔异常 | **降幅>威廉+2pp** | draw_risk +8/+15 🆕 V4.7.1 |
+| 澳彩脱节阈值 | **>12%** | 亚盘隐含 vs 市场欧赔差距 🆕 V4.7.1 |
+| 赔率完全相同 | **≥3家锚点+≥8总** | -4 (市场收敛)·单靠此项不触发 🆕 V4.7.1 |
 
 ## 核心规则
 
@@ -151,13 +161,16 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 **评分**: `team_ratings.py` · `compute_ratings.py` · `midfield_quality.py` · `opponent_db.py`
 **维度**: `match_context.py` · `recent_form.py` · `head_to_head.py` · `referee_analysis.py` · `weather_tracking.py` · `lineup_correction.py` · `knockout_motivation.py`
 **V3.x**: `confidence_calibration.py` · `market_psychology.py` · `score_prediction.py` · `discipline_risk.py` · `injury_tracker.py` · `milestone_detection.py` · `sub_depth.py` · `setpiece_quant.py` · `xls_trend_analysis.py` · `trap_odds_detection.py`
-**V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕
-**自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py` 🆕
-**数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json`
+**V4.x**: `bayes_factors.py` 🆕 · `calibrate_v40.py` 🆕 · `comprehensive_backtest.py` 🆕 V4.7
+**🆕 竞彩采集**: `jingcai_config.py` · `jingcai_db.py` · `jingcai_collector.py` · `jingcai_result.py` · `jingcai_debug_probe.py`
+**自动化**: `auto_fetch.py` · `auto_fetch_xls.py` · `auto_post_match.py` · `backtest_runner.py` · `generate_schedule.py` · `update_group_predictions.py`
+**数据**: `betfair_data/` · `backtest/matches.json` · `auto_fetch_config.json` · `backtest/backtest_report.json` 🆕 · `jingcai_data/` 🆕
 
 ## 自检清单
 
 ```
+□ 竞彩采集? → python jingcai_collector.py --daemon (后台·赔率采集)
+□ 竞彩赛果? → python jingcai_result.py --daemon (后台·500.com开奖页)
 □ 赛果更新? → 更新 backtest/matches.json (新赛果录入)  ← 🆕 V3.34
 □ 小组排名? → python update_group_predictions.py --save --web  ← 🆕 V3.34
 □ XLS+必发? → python auto_fetch.py --all
@@ -167,6 +180,7 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 □ 回测? → python backtest_runner.py
 □ 评分? → python team_ratings.py
 □ 重算评分? → python compute_ratings.py --save
+□ 竞彩探针? → python jingcai_debug_probe.py --now (即时诊断)
 ```
 
 ## 版本演进
@@ -195,6 +209,302 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V4.3** | 06-26 | 🆕 中场DB-Static量纲统一·穿盘率专项回测·波胆格局化输出·伪警告消除·54场73.5% |
 | **V4.4** | 06-27 | 🆕 平局独立升级(三触发)·状态分赛事权重·灰区标记·高信平局二次校验·回测75.5% |
 | **V4.5** | 06-27 | 🆕 路径倒挂检测(L2地狱·L3更优)·第三名晋级概率·淘汰赛期望难度·公平竞赛占位·66场 |
+| **V4.5.1** | 06-30 | 🆕 伤病因子合并(删V3.4)·双向差分·热门不胜方向保护·进球分布覆盖场景输出·回测73.8% |
+| **V4.6** | 07-01 | 🆕 诱平前置过滤(5维度)·回测数据版本锁定(XLS路径+BF快照索引)·平局升级前拦截·新基线86.4% |
+| **V4.6.1** | 07-02 | 🆕 共识-基本面交叉矩阵·MOD无过热分支共识质量加权·弱共识自动回归实力 |
+| **V4.7** | 07-04 | 🆕 淘汰赛占位符自动解析(M→Q→S递归)·500.com主客顺序统一·全维度回测·双向名字查找 |
+| **V4.7.1** | 07-05 | 🆕 庄家分歧检测(立博/威廉/韦德/澳彩4维度)·理论盘口(连续质量调整)·R16淘汰赛阶段检测·巴西中场补全·Kelly回退 |
+| **V4.8** | 07-08 | 🆕 R16完整复盘(4/8=50%)·QF四场就绪·淘汰赛平局37.5%·三项P0·赔率热门≠实力热门 |
+| **V4.9** | 07-11 | 🆕 竞彩采集层Phase 1·双管道守护(赔率+赛果)·30场DB·500.com开奖页·探针4场·四级频率 |
+
+## V4.9 竞彩数据采集层 Phase 1 (07-11)
+
+### 架构
+
+```
+竞彩数据系统
+├── jingcai_config.py     统一配置·COLLECT_SCHEDULE·重试参数
+├── jingcai_db.py         SQLite SCD Type 2·指纹去重·is_backfill
+├── jingcai_collector.py  赔率采集器·双通道(requests+Playwright)·守护进程
+├── jingcai_result.py     500.com开奖页赛果管道·match_num匹配·幂等写入
+└── jingcai_debug_probe.py V2.0探针·--now/--rapid/--summary
+```
+
+### 采集频率 (赛前72h→开球)
+
+| 时段 | 间隔 | 次数 |
+|------|:--:|:--:|
+| 72h→48h | 6h | 4 |
+| 48h→24h | 2h | 12 |
+| 24h→6h | 1h | 18 |
+| 6h→开球 | 15min | ~24 |
+| **合计** | | **~58次/场** |
+
+### 赛果管道 (500.com)
+
+- URL: `zx.500.com/jczq/kaijiang.php?d=YYYY-MM-DD`
+- 编码: gb2312 · class='ld_table' · 17列
+- 匹配键: match_num (周四097) + SUBSTR(kickoff,1,10)
+- 幂等: result_collected=1 永久跳过
+- 额外数据: 让球SPF彩果·总进球彩果·半全场彩果
+
+### 探针核心发现
+
+| 发现 | 详情 |
+|------|------|
+| 世界杯锁盘 | 法国赛前10.9h·西班牙赛前5.2h |
+| HHAD vs HAD | 让球盘可能比胜平负晚55min停调 |
+| 赛后数据不消失 | 法国11/11探针点全部返回完整hadList |
+| WAF反爬 | 高频窗口(赛前≤30min) requests被拦→Playwright降级 |
+| 芬超锁盘 | 赛前3.0h (HAD/HHAD同步) |
+
+### 快速命令
+
+```bash
+# 启动采集
+python jingcai_collector.py --daemon &
+python jingcai_result.py --daemon &
+
+# 即时诊断
+python jingcai_debug_probe.py --now
+
+# 补录赛果
+python jingcai_result.py --date 2026-07-09
+
+# 探针摘要
+python jingcai_debug_probe.py --summary
+```
+
+## V4.8 R16完整复盘 + QF四场就绪 (07-08)
+
+### R16 八强战：4/8 = 50.0%
+
+| # | 对阵 | 比分 | 预测 | 信 | 判定 |
+|:--:|------|:--:|------|:--:|:--:|
+| 1 | 加拿大VS摩洛哥 | 0-3 | 客胜 | — | ✅ |
+| 2 | 巴拉圭VS法国 | 0-1 | 客胜 | — | ✅ |
+| 3 | 巴西VS挪威 | 1-2 | — | — | ❌ 挪威爆冷·哈兰德双响 |
+| 4 | 墨西哥VS英格兰 | 2-3 | 客胜 | — | ✅ |
+| 5 | 葡萄牙VS西班牙 | 0-1 | 热门不胜 | 32% | ❌ 冷热+55翻转(3点差) |
+| 6 | 美国VS比利时 | 1-4 | 主胜 | 67% | ❌ 赔率热门≠实力热门 |
+| 7 | 阿根廷VS埃及 | 3-2 | 热门胜 | 58% | ✅ 0-2逆转·理论盘口3.25命中 |
+| 8 | 瑞士VS哥伦比亚 | 0-0 | 热门胜 | 63% | ❌ 淘汰赛平局模式 |
+
+### R16 四错根因 (P0三级)
+
+| # | 场次 | 根因 | 优先级 |
+|:--:|------|------|:--:|
+| P0-1 | 葡萄牙-西班牙 | 冷热+55极端阈值→方向翻转·+52→+55仅3点差不应逆转 | **P0** |
+| P0-2 | 美国-比利时 | 赔率热门(美)≠实力热门(比FIFA#9>#17)·精英例外误判 | **P0** |
+| P0-3 | 瑞士-哥伦比亚 | 浅盘+弱共识→淘汰赛平局67%模式·模型系统性漏判平局 | **P0** |
+| P2 | 巴西-挪威 | 挪威爆冷·哈兰德双响·巴西36年首次16强出局 | P2 |
+
+### 淘汰赛平局统计
+
+- R16 8场中 **3场平局** (37.5%): 葡萄牙0-1西班牙(仅1球差)·瑞士0-0·另有2场进入点球
+- 市场平赔全线上升(+3.5%~+4.6%)→系统性低估淘汰赛平局概率
+- 模型对平局漏判占错误预测的 **50%** (2/4错)
+
+### 进球数预测
+
+| 场次 | 预测 | 实际 | 判定 |
+|------|------|:--:|:--:|
+| 阿根廷-埃及 | 🚫 skip(背离60%) | 5球 | ⚠️ 跳过正确·理论3.25命中 |
+| 瑞士-哥伦比亚 | 大球54% | 0球 | ❌ 错判·理论2.0命中 |
+
+### QF 四场数据就绪
+
+| QF | 对阵 | ID | 开球 | 欧赔 | 亚盘 | 大小 | 穿盘 | 必发 |
+|:--:|------|:--:|------|:--:|:--:|:--:|:--:|:--:|
+| QF1 | 🇫🇷 法国VS摩洛哥 🇲🇦 | 1359160 | 7/10 00:00 | 1.57/4.00/6.06 | -1.0 | 2.50⬇ | 36.9% | ❌ |
+| QF2 | 🇪🇸 西班牙VS比利时 🇧🇪 | 1359166 | 7/11 00:00 | 1.60/4.03/5.42 | -0.75 | 2.68⬆ | 34.2% | ❌ |
+| QF3 | 🇳🇴 挪威VS英格兰 🏴 | 1359171 | 7/11 04:00 | 4.08/3.67/1.86 | -0.5 | 2.71⬆ | ❌ | ❌ |
+| QF4 | 🇦🇷 阿根廷VS瑞士 🇨🇭 | 1359175 | 7/12 00:00 | 1.70/3.60/5.29 | -0.75 | 2.29⬇ | ❌ | ❌ |
+
+**共同特征**: 四场平赔全线上升(+3.5%~+4.6%)·必发全空(新比赛)·大小球两升两降
+
+### QF 实力对比
+
+| 对阵 | FIFA差 | 身价比 | 差距级 | 市场热门 |
+|------|:--:|:--:|:--:|:--:|
+| 法国VS摩洛哥 | 4 (3-7) | 3.0x | CLOSE | 法国 60.3% |
+| 西班牙VS比利时 | 7 (2-9) | 1.7x | CLOSE | 西班牙 58.8% |
+| 挪威VS英格兰 | 27 (31-4) | 3.3x | MOD | 英格兰 51.0% |
+| 阿根廷VS瑞士 | 18 (1-19) | 3.2x | MOD | 阿根廷 55.4% |
+
+> ⚠️ 四场全部CLOSE/MOD·无BIG/EXTREME·QF无弱旅·任何一场都可能爆冷
+
+## V4.7 淘汰赛自动解析 + 名字顺序统一 (07-04)
+
+### 淘汰赛占位符自动解析 (`赛前高频赔率.py`)
+
+**问题**: R16/QF/SF 使用"M1胜者"等占位符，`auto_fetch`无法匹配比赛ID。
+
+**修复**: R32_MATCH_MAP (M1-M16→比赛名) + KO_TREE (Q1-Q8→M对, S1-S4→Q对) 递归解析:
+- M标签 → 查R32赛果 → 返回晋级队名
+- Q标签 → 递归M1+M3 → 查R16赛果 → 返回晋级队名
+- S标签 → 递归Q标签 → 查QF赛果
+- 平局处理: 正则匹配"晋级/胜出/点球胜" + 加时比分提取
+
+**R16对阵自动补全**: `get_active_matches()`集成`_resolve_placeholder()`, 赛果录入后自动解析下一轮对阵。
+
+### 500.com名字顺序统一 (`auto_fetch_xls.py` + `赛前高频赔率.py`)
+
+**问题**: 500.com列出"葡萄牙VS西班牙"但赛程顺序为"西班牙VS葡萄牙"→主客映射错位→XLS数据分配给错误的队伍。
+
+**修复**:
+- `find_match_id()`: 新增反向名字查找, 自动匹配500.com的主客顺序
+- `赛前高频赔率.py` L85-86: 调整占位符顺序匹配500.com (M12胜者→葡萄牙·M10胜者→美国)
+- `auto_fetch_config.json`: 双向别名确保两种顺序均可找到match_id
+
+**R16 match_id 收集**: 6/8场已获取(加拿大-摩洛哥·巴拉圭-法国·巴西-挪威·墨西哥-英格兰·葡萄牙-西班牙·美国-比利时), 2场待500.com上架(阿根廷-埃及·瑞士-哥伦比亚 7/8比赛)。
+
+### 全维度回测 (`comprehensive_backtest.py`) 🆕
+
+54场完整回测: 胜平负74.1%·大小球58.1%·进球数±1=64.2%·比分Top-3=37.7%·泊松Brier 0.169。
+
+## V4.7.1 庄家分歧检测 + 理论盘口 + R16淘汰赛修复 (07-05)
+
+### 庄家分歧检测 (`pre_match_report.py`) 🆕
+
+4维度加权评分, 不改变预测方向, 仅调制置信度(±12%):
+
+| 检测维度 | 权重 | 逻辑 | 调整 |
+|------|:--:|------|:--:|
+| **P1-1 立博/威廉方向分歧** | 核心 | 两家变化方向 vs 市场共识方向 | 同向验证+5·flat+active反-8·相反-5·同时反共识-8 |
+| **P1-2 韦德平赔异常** | 平局 | 韦德平赔降幅 > 威廉降幅+2pp + 市场std<3.0 | 初盘已低→draw_risk +8·后期异动→draw_risk +15 |
+| **P1-3 赔率完全相同** | 辅助 | ≥3家锚点公司赔率值完全相同 + ≥8家总 | -4 (市场收敛非操纵)·单靠此项不触发 |
+| **P1-4 澳彩亚盘脱节** | 辅助 | 澳彩盘口隐含概率 vs 市场欧赔隐含概率差距>12% | -5·单靠此项不触发 |
+| **MAX_ADJ** | — | 所有维度合计调整上限 | **±12** |
+
+**锚点公司**: 立博(ladbrokes)·威廉希尔(william_hill)·韦德(wellbet)·澳彩(macau)·竞彩(竞彩官方)
+**名称匹配**: `_find_bookmaker()` 模糊匹配XLS中的公司名
+
+**葡萄牙VS西班牙**: 立博+威廉同时反共识(-8)+澳彩脱节(-5) → V4.7.1总调整-13→cap -12
+
+### 理论盘口 (`_predict_totals()`)
+
+**问题**: 仅依赖市场盘口, 缺少独立的实力基准校验。
+
+**公式**: `(home_gpg + away_gpg + home_gc + away_gc) / 2 + quality_adj`
+- quality_adj: `max(0, min(0.5, (diff-5)/30))` — 连续映射·5-35排名差→0-0.5调整
+- 浅盘(理论-实际>0.5): 降信-8
+- 深盘(实际-理论>0.5): 降信-6
+- 样本<5场: ×0.8 (P2待实现)
+
+### R16淘汰赛阶段检测修复
+
+**问题**: R16比赛不在`matches.json` → `is_knockout_match()`返回False → 使用小组赛逻辑(出线/放水等不适用)。
+
+**修复**:
+- `knockout_motivation.py`: `is_knockout_match()` 检查`matches.json`的`stage`字段
+- `determine_scenario_enhanced()`: 淘汰赛清除`alt_path_better`/`need_goals`
+- `backtest/matches.json`: 新增8场R16 fixtures (stage='R16' + kickoff时间)
+- 5文件 `m['actual']` KeyError → `.get()` 模式 (`recent_form.py`·`confidence_calibration.py`·`knockout_motivation.py`·`market_psychology.py`)
+
+### 巴西中场评分补全 (`opponent_db.py`)
+
+**问题**: 帕奎塔(西汉姆联·61M)和卡塞米罗(曼联)未被识别为顶级中场, 巴西中场评分低于挪威。
+
+**修复**:
+- `has_tournament_xp`: 扩展至 FIFA排名≤8 OR 总身价>500M (原仅FIFA≤5)
+- `_count_attacking_threat`: 新增非五大联赛中场fallback路径
+- 非五大联赛MF贡献: `ex_star_count` → `mf_count` (提高可读性)
+
+### Kelly回退
+
+凯利指数(XLS Col 8-10)实现后用户识别为回归过度, 已完全回退。`xls_reader_xlrd.py`和`pre_match_report.py`中所有Kelly代码已移除。
+
+## V4.6.1 共识质量加权 (07-02)
+
+### 共识-基本面交叉矩阵 (`pre_match_report.py` + `config.py`)
+
+**问题**: MOD无过热分支中，共识是唯一方向信号。弱共识（如西班牙27% bearish）与压倒性基本面（市场91%看好）矛盾时，模型盲从共识→错误预测客胜倾向。
+
+**修复**: 共识强度(weak/moderate/strong) × 基本面强度(weak/moderate/strong) 交叉矩阵：
+
+| 共识 | 基本面 | 行为 |
+|------|------|------|
+| weak | any | 回归实力·热门胜 |
+| moderate | strong | 回归实力·热门胜 |
+| moderate | moderate | 按共识·降信-10 |
+| strong | strong | 无明确方向·上限45% |
+| strong | weak | 按共识 |
+
+阈值: 共识 weak<30% / strong>60% · 基本面 strong>65% / weak<50%（泊松+市场均值）
+
+**验证**: 西班牙27% weak→热门胜68%（翻转为正确方向）。R32淘汰赛5/7=71.4%。
+
+## V4.6 诱平检测 + 回测数据版本锁定 (07-01)
+
+### 诱平前置过滤 (`trap_odds_detection.py` + `pre_match_report.py`)
+
+**问题**: 平赔暴跌无条件触发平局升级，墨西哥VS厄瓜多尔被平赔-7.5%误导→预测平局→实际2-0。
+
+**修复**: 平局升级前增加诱平前置守卫，5维度评分（3支持+3反信号）：
+
+| 支持信号(加分→诱平) | 分值 | 反信号(减分→降低嫌疑) | 分值 |
+|------|:--:|------|:--:|
+| 平赔暴跌+共识极端同向 | +20 | 冷热跟随平赔 | -20 |
+| 大小球退盘伴随 | +15 | 基本面强势 | -15 |
+| 冷热未跟随平赔 | +20 | 独立平局驱动(伤病) | -25 |
+
+阈值：小组赛 mild≥30 / severe≥45，淘汰赛×1.2。
+- severe → 回避·不恢复原方向
+- mild → 平局升级降级·保留风险标记
+- pass → 正常平局升级
+
+**回测**: 墨西哥场触发mild(40≥36)·成功拦截。
+
+### 回测数据版本锁定 (`backtest_runner.py` + `pre_match_report.py`)
+
+**问题**: 回测器用**赛后当前数据**重跑，赔率页面下架后数据已变，准确率从73.8%掉到68.9%。
+
+**修复**: 三级回退匹配赛前数据：
+1. 存储的`data_snapshot`（精确路径）
+2. `auto_fetch_config.json`的`last_xls_files`+BF快照索引
+3. D:盘文件mtime<开球时间匹配
+
+`generate_report()`新增`xls_paths`/`betfair_snapshot_index`参数，回测时锁定版本。
+
+**新基线**: 38/44=86.4%（CLOSE 86%·MOD 85%·BIG 92%·EXT 75%）。24场无赛前数据被跳过。
+
+### 数据路径自动记录 (`auto_fetch.py`)
+
+`fetch_all_for_match()`成功后自动写入`last_xls_files`和`last_bf_snapshot_count`到config。
+
+### auto_fetch_xls.py修复
+
+`discover_match_ids()`新增`elif not match_id`分支：已有占位但ID为空时自动补填（修复7/3三场ID缺失）。
+
+## V4.5.1 伤病合并 + 输出重构 (06-30)
+
+### 伤病因子合并 (`injury_tracker.py` + `pre_match_report.py`)
+
+**问题**: V3.30 (injury_tracker) 和 V3.4 (opponent_db) 两条独立路径评估同一件事，数据源不同、互相不知对方存在。
+
+**修复**:
+- 删除 V3.4 (`pre_match_report.py` L1732-1766，-36行)
+- `get_match_injury_impact()` 改为双向差分:
+  - 热方受损 → 负向惩罚 (复用 `check_injuries()` 阈值: 0/-3/-8/-12/-20%)
+  - 弱方受损 → 正向补偿 (折半: +1/+3/+5%，仅 hot_wins=True)
+  - 热门不胜时弱方补偿归零 → 避免方向冲突
+- 新增 `hot_side`/`hot_wins` 参数 + `trace` 字段
+
+**回测**: 45/61=73.8% (零退化)
+
+### 进球分布输出重构 (`pre_match_report.py` L3672-3711)
+
+**问题**: 泊松概率算出点EV(-28%)→二值"不建议"，但模型在进球数维度准确率仅55.9%。
+
+**修复**: 弃用点EV+二值建议，改为:
+- 进球分布 + 形态提示 (泊松倾向低估极端值)
+- 覆盖场景表 (1-3球/1-4球/2-3球/≤3球概率)
+- 校准参照 (赛果75.5% vs 进球55.9%)
+
+### 6场R16伤病更新
+
+新增/更新: 科特迪瓦·瑞典·墨西哥·厄瓜多尔·塞内加尔·波黑·英格兰·法国·比利时·挪威·民主刚果 (11队)
 
 ## V4.5 赛制完善 + 路径倒挂 (06-27)
 
@@ -498,4 +808,7 @@ diff = abs(db_rating - static_rating)  # 归一化后同量纲 (db_rating = db_r
 - [[v42-upgrade-summary]] — V4.2升级·xG管道·状态分·三维对齐
 - [[v43-midfield-fix]] — V4.3中场量纲修复·db_rating统一
 - [[v44-draw-upgrade]] — V4.4平局升级·状态分赛事权重·回测75.5%
+- [[v47-upgrade-summary]] — V4.7淘汰赛自动解析·500.com顺序·全维度回测
+- [[v471-bookmaker-divergence]] — V4.7.1庄家分歧检测·理论盘口·R16修复
+- [[v48-r16-review-qf-setup]] — V4.8 R16复盘(4/8=50%)·QF四场·三项P0·理论盘口验证
 - [[calibration-tracker]] — 回测逐场详情
