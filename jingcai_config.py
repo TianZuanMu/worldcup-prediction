@@ -86,25 +86,57 @@ def classify_league(league_name: str) -> str:
 
 
 # ═══════════════════════════════════════════════════════════
-# 采集 & 调度
+# 采集 & 调度 (2026-07-10 探针校准·4场数据)
 # ═══════════════════════════════════════════════════════════
 
-# 探针未产出前的保守默认值 (分钟):
-#   开球前多少分钟竞彩停止调赔·之后采集到的是重复数据
-#   探针完成后用 probe_summary.json 中的实测值替换
-PRE_KO_CUTOFF_MINUTES = 10
+# 探针核心发现:
+#   A. 世界杯: 法国赛前10.9h·西班牙赛前5.2h (HHAD比HAD晚55min停调)
+#   B. 芬兰超: 赛前3.0h (HAD/HHAD同步)
+#   C. 🔥 赛后数据不消失 (法国11/11全有数据)
+#   D. 决策: 不设赛前停采——样本量不足(2场世界杯)无法泛化·SCD Type 2去重零浪费
 
-# 动态采集间隔 (分钟)
-COLLECT_INTERVALS = {
-    'far':    30,   # 距开球 > 6h
-    'mid':    15,   # 距开球 2h ~ 6h
-    'near':    5,   # 距开球 0 ~ 2h
-    'cutoff':  0,   # 距开球 < PRE_KO_CUTOFF_MINUTES → 停止
-}
+# 采集频率 (阈值升序·第一个命中即为当前分段)
+COLLECT_SCHEDULE = [
+    (6 * 3600,   15),       # 赛前 0~6h:   每 15min
+    (24 * 3600,  60),       # 赛前 6~24h:  每 1h
+    (48 * 3600,  2 * 60),   # 赛前 24~48h: 每 2h
+    (72 * 3600,  6 * 60),   # 赛前 48~72h: 每 6h
+]
 
-# 活跃比赛窗口 (仍接受采集的比赛范围)
-ACTIVE_WINDOW_BEFORE_KO_HOURS = 72   # 赛前 72h 开始采集
-ACTIVE_WINDOW_AFTER_KO_MINUTES = 0   # 赛后立即停止
+# ⚠️ 必须与 COLLECT_SCHEDULE 最大阈值对齐
+ACTIVE_WINDOW_BEFORE_KO_HOURS = 72
+
+# 赛后: 不采集赔率·仅轮询赛果
+POST_MATCH_RESULT_CHECK_INTERVAL = 30   # 每 30min 检查一次
+POST_MATCH_RESULT_TIMEOUT_HOURS = 4     # 4h 后放弃
+
+# 可靠性: 失败重试 + 指数退避
+MAX_RETRIES = 3
+RETRY_BACKOFF_BASE = 5              # 5 → 10 → 20s
+RETRY_BACKOFF_MAX = 60
+
+# 反爬: 赛前 ≤30min 强制 Playwright 优先 (requests 此时段易被 WAF)
+HIGH_FREQ_WINDOW_SECONDS = 1800     # 赛前 30min
+
+
+def get_collect_interval(seconds_to_ko: float) -> Optional[int]:
+    """返回采集间隔(分钟)·赛后返回 None (不采集赔率)"""
+    if seconds_to_ko < 0:
+        return None
+    for threshold_sec, interval_min in COLLECT_SCHEDULE:
+        if seconds_to_ko <= threshold_sec:
+            return interval_min
+    return None  # 超出 72h 窗口
+
+
+def _calc_seconds_to_ko(kickoff_str: str) -> float:
+    """距开球秒数·正=赛前·负=赛后·兼容 aware/naive 时间字符串"""
+    from datetime import datetime, timezone, timedelta
+    CST = timezone(timedelta(hours=8))
+    ko = datetime.fromisoformat(kickoff_str)
+    if ko.tzinfo is None:
+        ko = ko.replace(tzinfo=CST)
+    return (ko - datetime.now(CST)).total_seconds()
 
 # API 配置
 JC_API_MATCH_LIST = \
@@ -197,5 +229,27 @@ if __name__ == '__main__':
         print(f'{ok} "{name}" → {result} (expected: {expected})')
 
     print(f'\n{"ALL PASSED" if all_ok else "SOME FAILED"}')
-    print(f'PRE_KO_CUTOFF_MINUTES = {PRE_KO_CUTOFF_MINUTES}')
+    print(f'ACTIVE_WINDOW_BEFORE_KO_HOURS = {ACTIVE_WINDOW_BEFORE_KO_HOURS}')
+    print(f'COLLECT_SCHEDULE = {COLLECT_SCHEDULE}')
+    print(f'POST_MATCH_RESULT_TIMEOUT_HOURS = {POST_MATCH_RESULT_TIMEOUT_HOURS}')
+    print(f'MAX_RETRIES = {MAX_RETRIES}')
     print(f'MIN_SAMPLES_PER_LEAGUE = {MIN_SAMPLES_PER_LEAGUE}')
+
+    # 验证 get_collect_interval 分段逻辑
+    print('\n── get_collect_interval 分段验证 ──')
+    tests_ci = [
+        (5 * 3600, 15, '赛前5h'),
+        (10 * 3600, 60, '赛前10h'),
+        (30 * 3600, 120, '赛前30h'),
+        (60 * 3600, 360, '赛前60h'),
+        (80 * 3600, None, '赛前80h (窗口外)'),
+        (-1, None, '赛后 (不采集)'),
+    ]
+    all_ok_ci = True
+    for secs, expected, label in tests_ci:
+        result = get_collect_interval(secs)
+        ok = '✅' if result == expected else '❌'
+        if ok == '❌':
+            all_ok_ci = False
+        print(f'{ok} {label}: {result} (expected: {expected})')
+    print(f'\n{"ALL PASSED" if all_ok_ci else "SOME FAILED"}')

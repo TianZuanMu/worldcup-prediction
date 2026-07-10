@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-07-10T22:49:58.875948",
+  "partial": false,
+  "completion": {
+    "total_probes": 18,
+    "total_matches_in_state": 4
+  },
+  "matches": {
+    "西班牙VS比利时": {
+      "match_id": "2040466",
+      "kickoff": "2026-07-11T03:00:00",
+      "league": "世界杯",
+      "league_tier": "core",
+      "total_points": 3,
+      "real_points": 3,
+      "skipped_count": 0,
+      "skipped_reason": null,
+      "points_with_data": 3,
+      "has_score_in_api": true,
+      "recommended_pre_ko_cutoff_minutes": 313,
+      "cutoff_method": "lower_bound",
+      "cutoff_detail": "refresh_0710_2249/HHAD最后调赔07/10 21:46·距开球313min"
+    },
+    "挪威VS英格兰": {
+      "match_id": "2040459",
+      "kickoff": "2026-07-12T05:00:00",
+      "league": "世界杯",
+      "league_tier": "core",
+      "total_points": 1,
+      "real_points": 1,
+      "skipped_count": 0,
+      "skipped_reason": null,
+      "points_with_data": 1,
+      "has_score_in_api": true,
+      "recommended_pre_ko_cutoff_minutes": 3438,
+      "cutoff_method": "lower_bound",
+      "cutoff_detail": "now_0709_2250/HAD最后调赔07/09 19:41·距开球3438min"
+    },
+    "法国VS摩洛哥": {
+      "match_id": "2040451",
+      "kickoff": "2026-07-10T04:00:00",
+      "league": "世界杯",
+      "league_tier": "core",
+      "total_points": 11,
+      "real_points": 11,
+      "skipped_count": 0,
+      "skipped_reason": null,
+      "points_with_data": 11,
+      "has_score_in_api": true,
+      "recommended_pre_ko_cutoff_minutes": 652,
+      "cutoff_method": "lower_bound",
+      "cutoff_detail": "pre_360m/HHAD最后调赔07/09 17:07·距开球652min"
+    },
+    "瓦萨VS塞伊奈约基": {
+      "match_id": "2040471",
+      "kickoff": "2026-07-11T00:00:00",
+      "league": "芬兰超级联赛",
+      "league_tier": "reference",
+      "total_points": 3,
+      "real_points": 3,
+      "skipped_count": 0,
+      "skipped_reason": null,
+      "points_with_data": 3,
+      "has_score_in_api": true,
+      "recommended_pre_ko_cutoff_minutes": 178,
+      "cutoff_method": "lower_bound",
+      "cutoff_detail": "pre_360m/HHAD最后调赔07/10 21:01·距开球178min"
+    }
+  },
+  "global_recommendation": {
+    "by_league": {
+      "世界杯": {
+        "pre_ko_cutoff_minutes": 253,
+        "raw_min_lock_minutes": 313,
+        "confidence": "high",
+        "evidence": "2场: 西班牙VS比利时, 法国VS摩洛哥"
+      },
+      "芬兰超级联赛": {
+        "pre_ko_cutoff_minutes": 118,
+        "raw_min_lock_minutes": 178,
+        "confidence": "low",
+        "evidence": "1场: 瓦萨VS塞伊奈约基"
+      },
+      "unknown": {
+        "pre_ko_cutoff_minutes": 60,
+        "raw_min_lock_minutes": null,
+        "confidence": "default_fallback",
+        "evidence": "无有效数据·默认60分钟"
+      }
+    },
+    "default": 60
+  }
+}

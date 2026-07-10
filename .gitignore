@@ -17,6 +17,9 @@ __pycache__/
 .vscode/
 .idea/
 
+# Database (live data)
+jingcai_data/jingcai.db
+
 # OS
 .DS_Store
 Thumbs.db

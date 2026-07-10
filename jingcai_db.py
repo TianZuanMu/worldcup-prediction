@@ -92,6 +92,19 @@ def init_db(db_path: str = None):
     """)
 
     conn.commit()
+
+    # 🆕 Phase 1: 采集调度字段 (兼容已存在的 DB)
+    for col, defn in [
+        ('last_odds_collect_unix', 'INTEGER DEFAULT 0'),
+        ('last_result_check_unix', 'INTEGER DEFAULT 0'),
+        ('result_collected',       'INTEGER DEFAULT 0'),
+    ]:
+        try:
+            conn.execute(f"ALTER TABLE match_info ADD COLUMN {col} {defn}")
+        except sqlite3.OperationalError:
+            pass  # 列已存在
+
+    conn.commit()
     conn.close()
 
 
@@ -184,6 +197,7 @@ def get_odds_fingerprint(
     """
     返回该 match+pool 最新一条记录的赔率指纹。
     用于去重比对：None=首次采集, tuple=最新赔率值。
+    只比对最新一条——赔率回调到旧值仍产生新行（SCD Type 2 语义）。
     """
     cols = POOL_COLUMNS.get(pool_code)
     if not cols:
@@ -203,8 +217,11 @@ def save_snapshot_deduped(
     flat_odds: dict, is_final: bool = False
 ) -> bool:
     """
-    SCD Type 2: 赔率变化才 INSERT · 未变则零写入。
-    返回 True=新增行, False=跳过(重复)。
+    SCD Type 2: 只比对最新一条·值变化才 INSERT ·值不变零写入。
+    返回 True=新增行, False=跳过(与最新一条相同)。
+
+    语义: 值回到之前出现过的旧值 → 仍触发 INSERT（新增行）。
+    常规采集用此函数直接去重。回填由 save_all_pools 做行数偏移控制。
     """
     new_fp = tuple(
         flat_odds.get(c) for c in POOL_COLUMNS.get(pool_code, [])
@@ -212,26 +229,31 @@ def save_snapshot_deduped(
     old_fp = get_odds_fingerprint(conn, match_id, pool_code)
 
     if old_fp and old_fp == new_fp:
-        # 赔率未变 → 什么都不做
         return False
 
-    # 赔率变化 → INSERT 新行
+    cols = POOL_COLUMNS[pool_code]
+    values = [flat_odds.get(c) for c in cols]
     conn.execute(
         f"""INSERT INTO odds_snapshot
             (match_id, pool_code, captured_at, is_final_pre_ko,
-             {','.join(POOL_COLUMNS[pool_code])})
-            VALUES (?, ?, ?, ?, {','.join('?' * len(POOL_COLUMNS[pool_code]))})""",
-        (match_id, pool_code, int(time.time()), 1 if is_final else 0, *new_fp)
+             {','.join(cols)})
+            VALUES (?, ?, ?, ?, {','.join('?' * len(cols))})""",
+        (match_id, pool_code, int(time.time()), 1 if is_final else 0, *values)
     )
     return True
 
 
 def save_all_pools(
-    conn: sqlite3.Connection, match_id: int, odds_history: dict
+    conn: sqlite3.Connection, match_id: int, odds_history: dict,
+    is_backfill: bool = False
 ) -> dict:
     """
     一次性保存一场比赛的全部5种赔率的当前快照。
-    返回每种 pool_code 是否新增行。
+
+    is_backfill=False (默认·常规采集): 仅处理 hadList[-1] 最新一条。
+    is_backfill=True (首次拉取): 遍历全部历史快照 (初盘→即时)。
+
+    返回每种 pool_code 的新增行数。
     """
     results = {}
     pool_map = {
@@ -242,15 +264,28 @@ def save_all_pools(
     for pool_code, list_key in pool_map.items():
         entries = odds_history.get(list_key, [])
         if not entries:
-            results[pool_code] = False
+            results[pool_code] = 0
             continue
 
-        # 取最后一个元素(最新版本)
-        latest = entries[-1]
-        flat = flatten_odds(pool_code, latest)
-        results[pool_code] = save_snapshot_deduped(
-            conn, match_id, pool_code, flat
-        )
+        if is_backfill:
+            # 首次拉取: DB已有行数→偏移·只处理新增条目
+            # API返回完整累积历史·已有行数=已回填的条目数
+            existing = conn.execute(
+                "SELECT COUNT(*) FROM odds_snapshot WHERE match_id=? AND pool_code=?",
+                (match_id, pool_code)
+            ).fetchone()[0]
+            saved = 0
+            for entry in entries[existing:]:
+                flat = flatten_odds(pool_code, entry)
+                if save_snapshot_deduped(conn, match_id, pool_code, flat):
+                    saved += 1
+            results[pool_code] = saved
+        else:
+            # 常规采集: 仅取最新一条·只比最后一条
+            flat = flatten_odds(pool_code, entries[-1])
+            results[pool_code] = 1 if save_snapshot_deduped(
+                conn, match_id, pool_code, flat
+            ) else 0
 
     return results
 
@@ -279,6 +314,44 @@ def get_active_matches(
     return [_row_to_dict(row, [
         'match_id', 'home_team', 'away_team', 'league_all_name',
         'league_tier', 'kickoff', 'kickoff_unix', 'status'
+    ]) for row in rows]
+
+
+def get_active_matches_in_window(
+    conn: sqlite3.Connection, hours_before: int = 72,
+    result_timeout_hours: int = 4
+) -> List[dict]:
+    """
+    返回需要采集的比赛 (赔率采集 + 赛果轮询)。
+    包含: last_odds_collect_unix, last_result_check_unix, result_collected。
+    """
+    now_unix = int(time.time())
+    window_end = now_unix + hours_before * 3600
+    result_deadline = now_unix - result_timeout_hours * 3600
+
+    rows = conn.execute("""
+        SELECT match_id, home_team, away_team, league_all_name,
+               league_tier, kickoff, kickoff_unix, status,
+               last_odds_collect_unix, last_result_check_unix, result_collected
+        FROM match_info
+        WHERE (
+            -- 赛前: Selling 且距开球在窗口内
+            (status = 'Selling' AND kickoff_unix BETWEEN ? AND ?)
+            OR
+            -- 赛后: Finished 但赛果未采集·且在超时窗口内
+            (status = 'Finished' AND result_collected = 0
+             AND last_result_check_unix < ?
+             AND kickoff_unix > ?)
+        )
+        ORDER BY kickoff_unix ASC
+    """, (now_unix, window_end,
+          now_unix - 30 * 60,     # 距上次检查 ≥30min
+          result_deadline)).fetchall()
+
+    return [_row_to_dict(row, [
+        'match_id', 'home_team', 'away_team', 'league_all_name',
+        'league_tier', 'kickoff', 'kickoff_unix', 'status',
+        'last_odds_collect_unix', 'last_result_check_unix', 'result_collected'
     ]) for row in rows]
 
 
@@ -354,26 +427,30 @@ if __name__ == '__main__':
     row = conn.execute("SELECT league_tier, analysis_priority FROM match_info WHERE match_id=999999").fetchone()
     print(f'   league_tier={row[0]} priority={row[1]}')
 
-    print('3. 赔率去重测试...')
+    print('3. 赔率去重测试 (只比最后一条)...')
     had1 = {'h_odds': 1.5, 'd_odds': 3.8, 'a_odds': 6.0}
-    had2 = {'h_odds': 1.5, 'd_odds': 3.8, 'a_odds': 6.0}  # 相同
-    had3 = {'h_odds': 1.48, 'd_odds': 3.9, 'a_odds': 6.2}  # 不同
+    had2 = {'h_odds': 1.5, 'd_odds': 3.8, 'a_odds': 6.0}  # 连续相同 → 跳过
+    had3 = {'h_odds': 1.48, 'd_odds': 3.9, 'a_odds': 6.2}  # 变化 → 新增
+    had4 = {'h_odds': 1.5, 'd_odds': 3.8, 'a_odds': 6.0}  # 回到旧值 → 应新增
 
     r1 = save_snapshot_deduped(conn, 999999, 'HAD', had1)
     print(f'   首次写入: {"✅ 新增" if r1 else "❌ 应新增"}')
 
     r2 = save_snapshot_deduped(conn, 999999, 'HAD', had2)
-    print(f'   重复写入: {"✅ 跳过" if not r2 else "❌ 应跳过"}')
+    print(f'   连续相同: {"✅ 跳过" if not r2 else "❌ 应跳过"}')
 
     r3 = save_snapshot_deduped(conn, 999999, 'HAD', had3)
-    print(f'   变化写入: {"✅ 新增" if r3 else "❌ 应新增"}')
+    print(f'   值变化:   {"✅ 新增" if r3 else "❌ 应新增"}')
+
+    r4 = save_snapshot_deduped(conn, 999999, 'HAD', had4)
+    print(f'   回到旧值: {"✅ 新增" if r4 else "❌ 应跳过(过度去重)"}')
 
     count = conn.execute(
         "SELECT COUNT(*) FROM odds_snapshot WHERE match_id=999999"
     ).fetchone()[0]
-    print(f'   总行数: {count} (expected: 2)')
+    print(f'   总行数: {count} (expected: 3)')
 
     # Cleanup
     conn.close()
     os.unlink(tmp_db)
-    print('\n✅ 全部测试通过')
+    print(f'\n{"✅ 全部测试通过" if count == 3 else "❌ 行数不符"}')

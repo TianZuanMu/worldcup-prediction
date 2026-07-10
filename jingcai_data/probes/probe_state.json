@@ -4,10 +4,11 @@
       "name": "西班牙VS比利时",
       "kickoff": "2026-07-11T03:00:00",
       "points_done": [
-        "now_0709_2250"
+        "now_0709_2250",
+        "pre_360m",
+        "refresh_0710_2249"
       ],
       "points_remaining": [
-        "pre_360m",
         "pre_120m",
         "pre_60m",
         "pre_30m",
@@ -51,8 +52,61 @@
             "success",
             "value"
           ]
+        },
+        "pre_360m": {
+          "_timestamp": "2026-07-10T21:00:00.702616",
+          "_match_id": "2040466",
+          "_method": "requests",
+          "had_count": 7,
+          "hhad_count": 7,
+          "ttg_count": 4,
+          "hafu_count": 10,
+          "last_had": {
+            "h": "1.44",
+            "d": "3.85",
+            "a": "5.70",
+            "updateTime": "20:51:10",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "2.63",
+            "d": "3.12",
+            "a": "2.33",
+            "goalLine": "-1",
+            "updateTime": "20:41:25"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "refresh_0710_2249": {
+          "_timestamp": "2026-07-10T22:49:13.840456",
+          "_method": "playwright",
+          "had_count": 7,
+          "last_had": {
+            "h": "1.44",
+            "d": "3.85",
+            "a": "5.70",
+            "updateDate": "2026-07-10",
+            "updateTime": "20:51:10"
+          },
+          "last_hhad": {
+            "updateTime": "21:46:51"
+          },
+          "league_name": "世界杯",
+          "_note": "HHAD 比 HAD 晚 55min 停调"
         }
-      }
+      },
+      "league": "世界杯",
+      "league_tier": "core"
     },
     "2040459": {
       "name": "挪威VS英格兰",
@@ -105,6 +159,769 @@
             "success",
             "value"
           ]
+        }
+      },
+      "league": "世界杯",
+      "league_tier": "core"
+    },
+    "2040451": {
+      "name": "法国VS摩洛哥",
+      "kickoff": "2026-07-10T04:00:00",
+      "points_done": [
+        "pre_360m",
+        "pre_120m",
+        "pre_60m",
+        "pre_30m",
+        "pre_15m",
+        "pre_10m",
+        "pre_5m",
+        "kickoff",
+        "post_5m",
+        "post_15m",
+        "post_30m"
+      ],
+      "points_remaining": [],
+      "results": {
+        "pre_360m": {
+          "_timestamp": "2026-07-09T23:32:38.075917",
+          "_match_id": "2040451",
+          "_method": "requests",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "pre_120m": {
+          "_timestamp": "2026-07-10T02:00:26.800916",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "pre_60m": {
+          "_timestamp": "2026-07-10T03:00:39.520876",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "pre_30m": {
+          "_timestamp": "2026-07-10T03:30:46.609207",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "pre_15m": {
+          "_timestamp": "2026-07-10T03:45:54.826526",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "pre_10m": {
+          "_timestamp": "2026-07-10T03:50:01.821637",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "pre_5m": {
+          "_timestamp": "2026-07-10T03:55:08.843489",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "kickoff": {
+          "_timestamp": "2026-07-10T04:00:21.954225",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "post_5m": {
+          "_timestamp": "2026-07-10T04:05:29.868187",
+          "_match_id": "2040451",
+          "_method": "requests",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "post_15m": {
+          "_timestamp": "2026-07-10T04:15:30.248928",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        },
+        "post_30m": {
+          "_timestamp": "2026-07-10T04:30:37.399107",
+          "_match_id": "2040451",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 9,
+          "ttg_count": 6,
+          "hafu_count": 9,
+          "last_had": {
+            "h": "1.42",
+            "d": "3.75",
+            "a": "6.32",
+            "updateTime": "17:07:40",
+            "updateDate": "2026-07-09"
+          },
+          "last_hhad": {
+            "h": "2.58",
+            "d": "3.05",
+            "a": "2.42",
+            "goalLine": "-1",
+            "updateTime": "17:07:46"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "世界杯",
+          "league_tier": "core"
+        }
+      },
+      "league": "世界杯",
+      "league_tier": "core"
+    },
+    "2040471": {
+      "name": "瓦萨VS塞伊奈约基",
+      "kickoff": "2026-07-11T00:00:00",
+      "league": "芬兰超级联赛",
+      "league_tier": "reference",
+      "points_done": [
+        "pre_360m",
+        "pre_120m",
+        "refresh_0710_2249",
+        "pre_60m",
+        "pre_30m",
+        "pre_15m",
+        "pre_10m",
+        "pre_5m",
+        "kickoff",
+        "post_5m",
+        "post_15m"
+      ],
+      "points_remaining": [
+        "post_30m"
+      ],
+      "results": {
+        "pre_360m": {
+          "_timestamp": "2026-07-10T22:41:13.596296",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "pre_120m": {
+          "_timestamp": "2026-07-10T22:41:20.766248",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "refresh_0710_2249": {
+          "_timestamp": "2026-07-10T22:49:13.840566",
+          "_method": "playwright",
+          "had_count": 10,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateDate": "2026-07-10",
+            "updateTime": "21:01:29"
+          },
+          "last_hhad": {
+            "updateTime": "21:01:36"
+          },
+          "league_name": "芬兰超级联赛",
+          "_note": "HAD/HHAD 几乎同步停调"
+        },
+        "pre_60m": {
+          "_timestamp": "2026-07-10T23:00:16.664828",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "芬兰超级联赛",
+          "league_tier": "reference"
+        },
+        "pre_30m": {
+          "_timestamp": "2026-07-10T23:30:24.275130",
+          "_match_id": "2040471",
+          "_method": "requests",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "芬兰超级联赛",
+          "league_tier": "reference"
+        },
+        "pre_15m": {
+          "_timestamp": "2026-07-10T23:45:28.992509",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "pre_10m": {
+          "_timestamp": "2026-07-10T23:50:36.240990",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "pre_5m": {
+          "_timestamp": "2026-07-10T23:55:43.357055",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "kickoff": {
+          "_timestamp": "2026-07-11T00:00:50.684133",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "post_5m": {
+          "_timestamp": "2026-07-11T00:05:58.974841",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ]
+        },
+        "post_15m": {
+          "_timestamp": "2026-07-11T00:15:00.486332",
+          "_match_id": "2040471",
+          "_method": "playwright",
+          "had_count": 10,
+          "hhad_count": 10,
+          "ttg_count": 9,
+          "hafu_count": 8,
+          "last_had": {
+            "h": "1.57",
+            "d": "4.02",
+            "a": "4.10",
+            "updateTime": "21:01:29",
+            "updateDate": "2026-07-10"
+          },
+          "last_hhad": {
+            "h": "3.00",
+            "d": "3.25",
+            "a": "2.05",
+            "goalLine": "-1",
+            "updateTime": "21:01:36"
+          },
+          "has_score_field": true,
+          "_raw_keys": [
+            "dataFrom",
+            "emptyFlag",
+            "errorCode",
+            "errorMessage",
+            "success",
+            "value"
+          ],
+          "league_name": "芬兰超级联赛",
+          "league_tier": "reference"
         }
       }
     }
