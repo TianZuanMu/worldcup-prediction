@@ -20,6 +20,9 @@ __pycache__/
 # Database (live data)
 jingcai_data/jingcai.db
 
+# Logs + runtime data
+auto_fetch_data/
+
 # OS
 .DS_Store
 Thumbs.db

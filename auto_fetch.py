@@ -67,6 +67,7 @@ from auto_fetch_betfair import (
     fetch_betfair_data, fetch_batch as bf_batch,
     load_config as bf_load_config,
 )
+from auto_fetch_logger import log_fetch_result, setup_logging
 
 PROJECT_DIR = Path(r"C:\Users\A\PyCharmMiscProject")
 
@@ -253,6 +254,12 @@ def fetch_all_for_match(
     # 🆕 V4.6: 记录XLS文件路径到config，供回测数据锁定
     if include_xls and result.xls:
         _record_xls_paths_to_config(match_name, result.xls, config)
+
+    # 🆕 V4.9: 持久化 fetch 结果·供健康检查使用
+    try:
+        log_fetch_result(match_name, result)
+    except Exception:
+        pass  # 日志记录失败不影响主流程
 
     return result
 
@@ -811,8 +818,8 @@ def auto_fetch_cron_wrapper():
     try:
         from auto_fetch_xls import discover_match_ids
         discover_match_ids()
-    except Exception:
-        pass
+    except Exception as e:
+        logging.getLogger('auto_fetch').error(f'比赛ID扫描失败: {e}')
 
     config = load_config()
     summary = auto_fetch_scheduled(config=config)
