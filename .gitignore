@@ -18,7 +18,7 @@ __pycache__/
 .idea/
 
 # Database (live data)
-jingcai_data/jingcai.db
+jingcai/data/jingcai.db
 
 # Logs + runtime data
 auto_fetch_data/

@@ -194,10 +194,11 @@ HAFU_LABELS = {
 # 数据目录
 # ═══════════════════════════════════════════════════════════
 
-DATA_DIR = 'jingcai_data'
-DB_PATH = f'{DATA_DIR}/jingcai.db'
-SNAPSHOT_DIR = f'{DATA_DIR}/snapshots'
-PROBE_DIR = f'{DATA_DIR}/probes'
+from pathlib import Path as _Path
+DATA_DIR = str(_Path(__file__).parent / 'data')
+DB_PATH = str(_Path(DATA_DIR) / 'jingcai.db')
+SNAPSHOT_DIR = str(_Path(DATA_DIR) / 'snapshots')
+PROBE_DIR = str(_Path(DATA_DIR) / 'probes')
 
 # ═══════════════════════════════════════════════════════════
 # 自检

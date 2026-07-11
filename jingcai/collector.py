@@ -12,7 +12,7 @@ import time, sys, sqlite3, logging
 from datetime import datetime, timezone, timedelta
 from typing import Optional, List, Dict
 
-from jingcai_config import (
+from jingcai.config import (
     COLLECT_SCHEDULE, get_collect_interval, _calc_seconds_to_ko,
     ACTIVE_WINDOW_BEFORE_KO_HOURS,
     POST_MATCH_RESULT_CHECK_INTERVAL, POST_MATCH_RESULT_TIMEOUT_HOURS,
@@ -20,11 +20,11 @@ from jingcai_config import (
     HIGH_FREQ_WINDOW_SECONDS, classify_league,
     JC_API_MATCH_LIST,
 )
-from jingcai_db import (
+from jingcai.db import (
     get_db, init_db, upsert_match,
     get_active_matches_in_window, save_all_pools,
 )
-from jingcai_debug_probe import (
+from jingcai.probe import (
     fetch_odds, fetch_via_requests, fetch_via_playwright,
     get_match_info_cached,
 )

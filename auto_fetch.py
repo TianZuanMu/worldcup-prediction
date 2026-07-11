@@ -71,6 +71,12 @@ from auto_fetch_logger import log_fetch_result, setup_logging
 
 PROJECT_DIR = Path(r"C:\Users\A\PyCharmMiscProject")
 
+# 🆕 V4.8: 占位符比赛黑名单 (500.com上的季军赛/未确定对阵占位)
+# 淘汰队名被500.com用作占位符 → 过滤避免无效拉取
+_EXCLUDED_PLACEHOLDER_MATCHES = {
+    '摩洛哥VS比利时', '比利时VS摩洛哥',
+}
+
 
 # ── 比赛名列表 (从赛程/配置获取) ──
 
@@ -695,9 +701,13 @@ def auto_fetch_scheduled(config: dict = None, force: bool = False) -> Dict:
     # 🆕 V4.8: 所有未完赛比赛统一1h刷新·不区分阶段·不限制48h窗口
     active_matches = []
     completed_filtered = 0
+    placeholder_filtered = 0
     for name, ko in schedule:
         if name in completed_matches:
             completed_filtered += 1
+            continue
+        if name in _EXCLUDED_PLACEHOLDER_MATCHES:
+            placeholder_filtered += 1
             continue
         hours_to_ko = (ko - now).total_seconds() / 3600
         active_matches.append((name, ko, hours_to_ko))

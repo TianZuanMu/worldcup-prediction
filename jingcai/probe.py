@@ -20,9 +20,9 @@ from pathlib import Path
 from functools import lru_cache
 from typing import Optional, Dict, List, Tuple
 
-from jingcai_config import classify_league
+from jingcai.config import classify_league
 
-PROBE_DIR = Path(__file__).parent / 'jingcai_data' / 'probes'
+PROBE_DIR = Path(__file__).parent / 'data' / 'probes'
 PROBE_STATE_FILE = PROBE_DIR / 'probe_state.json'
 PROBE_SUMMARY_FILE = PROBE_DIR / 'probe_summary.json'
 

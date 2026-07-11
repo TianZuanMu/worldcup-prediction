@@ -7,7 +7,7 @@ import sqlite3, os, time
 from pathlib import Path
 from typing import Optional, Tuple, List, Dict
 
-from jingcai_config import (
+from jingcai.config import (
     DATA_DIR, DB_PATH, POOL_COLUMNS, classify_league,
 )
 

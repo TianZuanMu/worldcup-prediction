@@ -650,7 +650,7 @@
       "discovered_at": "2026-07-08 18:41",
       "source": "live.500.com",
       "stage": "QF",
-      "last_fetch": "2026-07-10 23:37",
+      "last_fetch": "2026-07-11 04:37",
       "last_xls_files": {
         "european": "D:西班牙VS比利时(世界杯)欧洲数据 (1).xls",
         "asian": "D:西班牙VS比利时(亚盘) (1).xls",
@@ -670,7 +670,7 @@
       "discovered_at": "2026-07-08 18:50",
       "source": "live.500.com",
       "stage": "QF",
-      "last_fetch": "2026-07-10 23:37",
+      "last_fetch": "2026-07-11 21:37",
       "last_xls_files": {
         "european": "D:挪威VS英格兰(世界杯)欧洲数据 (2).xls",
         "asian": "D:挪威VS英格兰(亚盘) (2).xls",
@@ -683,7 +683,7 @@
       "discovered_at": "2026-07-08 18:50",
       "source": "live.500.com",
       "stage": "QF",
-      "last_fetch": "2026-07-10 23:37",
+      "last_fetch": "2026-07-11 21:37",
       "last_xls_files": {
         "european": "D:阿根廷VS瑞士(世界杯)欧洲数据 (2).xls",
         "asian": "D:阿根廷VS瑞士(亚盘) (2).xls",
@@ -696,6 +696,6 @@
   "download_delay": 2.0,
   "timeout": 30,
   "max_retries": 3,
-  "last_discovery": "2026-07-10 03:07:02",
+  "last_discovery": "2026-07-11 02:07:02",
   "preferred_source": "500com"
 }

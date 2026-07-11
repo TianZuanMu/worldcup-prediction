@@ -14,7 +14,7 @@ from typing import Optional, List, Tuple
 
 from bs4 import BeautifulSoup
 
-from jingcai_db import get_db, init_db
+from jingcai.db import get_db, init_db
 
 # ═══════════════════════════════════════════════════════════
 # 配置
