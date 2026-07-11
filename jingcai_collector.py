@@ -211,6 +211,69 @@ def _collect_result(conn: sqlite3.Connection, match_id: int,
 # 调度主循环
 # ═══════════════════════════════════════════════════════════
 
+def _get_define_matches_in_window(conn, now: int) -> List[dict]:
+    """
+    返回窗口内所有 Define 状态的比赛。
+    条件: kickoff 在 [now, now+72h]·status='Define'·未过期(开球后<4h)。
+    注意: 探活窗口与采集窗口对齐(72h)·竞彩通常提前2-3天开盘·覆盖充分。
+    """
+    window_end = now + ACTIVE_WINDOW_BEFORE_KO_HOURS * 3600
+    expired = now - 4 * 3600  # 开球超过4h不再探活
+
+    rows = conn.execute("""
+        SELECT match_id, home_team, away_team, league_all_name,
+               league_tier, kickoff, kickoff_unix, status,
+               last_odds_collect_unix, last_result_check_unix, result_collected
+        FROM match_info
+        WHERE status = 'Define'
+          AND kickoff_unix BETWEEN ? AND ?
+          AND kickoff_unix > ?
+        ORDER BY kickoff_unix ASC
+    """, (now, window_end, expired)).fetchall()
+
+    col_names = ['match_id', 'home_team', 'away_team', 'league_all_name',
+                 'league_tier', 'kickoff', 'kickoff_unix', 'status',
+                 'last_odds_collect_unix', 'last_result_check_unix', 'result_collected']
+    return [{col_names[i]: row[i] for i in range(len(col_names))} for row in rows]
+
+
+def _probe_match_open(match_id: int) -> bool:
+    """
+    用 getFixedBonusV1 探测比赛是否实际开盘。
+    检查 hadList[-1] 的 h/d/a 是否有有效赔率值 (> 0)。
+    2 次尝试 (1 原始 + 1 重试)·超时 10s。
+
+    返回 True = 已开盘 · False = 确实未开盘或探测失败。
+    """
+    import requests
+    url = 'https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry'
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+        'Referer': 'https://www.lottery.gov.cn/jc/index.html',
+    }
+
+    for attempt in range(2):
+        try:
+            r = requests.get(url, params={'matchId': str(match_id)},
+                           headers=headers, timeout=10)
+            data = r.json()
+            had = data.get('value', {}).get('oddsHistory', {}).get('hadList', [])
+            if not had:
+                return False
+            latest = had[-1]
+            h = latest.get('h')
+            d = latest.get('d')
+            a = latest.get('a')
+            # 任一赔率有效且 > 0 → 已开盘
+            if any(v is not None and float(v) > 0 for v in (h, d, a)):
+                return True
+            return False
+        except Exception:
+            if attempt == 0:
+                time.sleep(2)
+    return False
+
+
 def scheduler_tick() -> dict:
     """
     单次调度 tick: 遍历活跃比赛 · 判断是否需采集赔率或赛果.
@@ -230,6 +293,19 @@ def scheduler_tick() -> dict:
         conn.close()
         stats['errors'].append(f'get_active_matches: {e}')
         return stats
+
+    # 🆕 Define 探活: getMatchListV1 遗漏的比赛用 getFixedBonusV1 补发现
+    define_matches = _get_define_matches_in_window(conn, now)
+    for m in define_matches:
+        mid = m['match_id']
+        if _probe_match_open(mid):
+            conn.execute(
+                "UPDATE match_info SET status='Selling' WHERE match_id=?",
+                (mid,))
+            conn.commit()
+            log.info(f'Define探活: {mid} {m["home_team"]}VS{m["away_team"]} → 转为Selling')
+            m['status'] = 'Selling'
+            matches.append(m)
 
     for m in matches:
         mid = m['match_id']
@@ -304,22 +380,33 @@ def sync_match_list() -> int:
         return 0
 
     new_count = 0
+    updated_count = 0
     for day in data.get('value', {}).get('matchInfoList', []):
         for m in day.get('subMatchList', []):
             match_id = m.get('matchId')
             if not match_id:
                 continue
             existing = conn.execute(
-                "SELECT 1 FROM match_info WHERE match_id=?", (match_id,)
+                "SELECT status FROM match_info WHERE match_id=?", (match_id,)
             ).fetchone()
             if existing:
+                # 状态变更 (Define→Selling·Selling→Finished) 同步
+                new_status = m.get('matchStatus', '')
+                if existing[0] != new_status:
+                    conn.execute(
+                        "UPDATE match_info SET status=? WHERE match_id=?",
+                        (new_status, match_id))
+                    updated_count += 1
                 continue
             upsert_match(conn, m)
             new_count += 1
 
     conn.commit()
     conn.close()
-    log.info(f'同步比赛列表: {new_count} 场新比赛')
+    if updated_count:
+        log.info(f'同步比赛列表: {new_count} 场新比赛 · {updated_count} 场状态变更')
+    else:
+        log.info(f'同步比赛列表: {new_count} 场新比赛')
     return new_count
 
 
