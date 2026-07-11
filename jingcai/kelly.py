@@ -159,6 +159,59 @@ def totals_spread(ttg_probs: dict, line: float = 2.5) -> float:
 
 
 # ═══════════════════════════════════════════════════════════
+# 多公司凯利温差 (Phase 2b Step2·依赖 euro_odds)
+# ═══════════════════════════════════════════════════════════
+
+def calc_kelly_from_euro_odds(conn, match_id: int) -> Optional[Dict]:
+    """
+    多公司凯利 vs 竞彩自凯利 → 温差信号。
+
+    从 euro_odds 读取所有公司赔率 → 均值市场概率 → 凯利。
+    对比竞彩 HAD 凯利 → 温差 = 市场凯利 - 竞彩凯利。
+    正值 = 市场比竞彩更看好该结果。
+
+    返回: {'market_kelly': {}, 'jingcai_kelly': {}, 'spread': {}, 'company_count': N}
+    样本量 < 3 返回 None。
+    """
+    rows = conn.execute("""
+        SELECT curr_win, curr_draw, curr_lose FROM euro_odds
+        WHERE match_id=?
+    """, (match_id,)).fetchall()
+
+    if len(rows) < 3:
+        return None
+
+    n = len(rows)
+    avg_h = sum(r[0] for r in rows) / n
+    avg_d = sum(r[1] for r in rows) / n
+    avg_a = sum(r[2] for r in rows) / n
+
+    market_kelly = calc_kelly(avg_h, avg_d, avg_a)
+    if not market_kelly:
+        return None
+
+    # 竞彩自凯利 (取最新 HAD)
+    had = conn.execute("""
+        SELECT h_odds, d_odds, a_odds FROM odds_snapshot
+        WHERE match_id=? AND pool_code='HAD'
+        ORDER BY captured_at DESC LIMIT 1
+    """, (match_id,)).fetchone()
+
+    result = {'market_kelly': market_kelly, 'company_count': n}
+
+    if had and had[0] > 1:
+        jc_kelly = calc_kelly(had[0], had[1], had[2])
+        result['jingcai_kelly'] = jc_kelly
+        result['spread'] = {
+            'home': market_kelly['kelly_home'] - jc_kelly['kelly_home'],
+            'draw': market_kelly['kelly_draw'] - jc_kelly['kelly_draw'],
+            'away': market_kelly['kelly_away'] - jc_kelly['kelly_away'],
+        }
+
+    return result
+
+
+# ═══════════════════════════════════════════════════════════
 # 自检
 # ═══════════════════════════════════════════════════════════
 
