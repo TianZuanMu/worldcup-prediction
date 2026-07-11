@@ -81,12 +81,18 @@ def parse_touzhu(html: str, match_id: int) -> Optional[BetfairSnapshot]:
     soup = BeautifulSoup(html, 'html.parser')
     tables = soup.find_all('table')
 
-    if len(tables) < 6:
+    # 按内容定位: 找包含"百家欧指"或"交易比例"表头的表格
+    data_table = None
+    for t in tables:
+        header_text = t.get_text()
+        if '百家欧指' in header_text and '交易比例' in header_text and '必发成交' in header_text:
+            data_table = t
+            break
+
+    if data_table is None:
         return None
 
-    # Table[5]: 欧指 | 必发 | 成交量 | 冷热 | 盈亏
-    t5 = tables[5]
-    rows = t5.find_all('tr')
+    rows = data_table.find_all('tr')
 
     if len(rows) < 4:
         return None
@@ -113,10 +119,8 @@ def parse_touzhu(html: str, match_id: int) -> Optional[BetfairSnapshot]:
         if i < len(side_values):
             _fill_side(snap, prefix, side_values[i])
 
-    # 解析 Table[6] 大单明细 (可选)
-    if len(tables) > 6:
-        t6 = tables[6]
-        # 暂不解析大单·Phase 2a 先做基础数据
+    # 🆕 大单明细: 按 class 定位·暂不解析 (Phase 2a 仅做基础数据)
+    # data_table 后的下一个 pub_table 即为大单明细
 
     return snap
 
