@@ -15,6 +15,7 @@ from typing import Optional, List, Tuple
 from bs4 import BeautifulSoup
 
 from jingcai.db import get_db, init_db
+from jingcai.config import NO_PROXY
 
 # ═══════════════════════════════════════════════════════════
 # 配置
@@ -46,7 +47,7 @@ def fetch_kaijiang_page(date_str: str) -> Optional[str]:
     url = f'{BASE_URL}?d={date_str}'
     for attempt in range(MAX_RETRIES + 1):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=15)
+            r = requests.get(url, headers=HEADERS, proxies=NO_PROXY, timeout=15)
             r.encoding = 'gb2312'
             return r.text
         except Exception as e:

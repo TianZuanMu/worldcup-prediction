@@ -22,6 +22,9 @@ import requests
 from bs4 import BeautifulSoup
 
 from jingcai.db import get_db, init_db
+from jingcai.config import (
+    NO_PROXY, get_collect_interval, ACTIVE_WINDOW_BEFORE_KO_HOURS,
+)
 
 log = logging.getLogger('jingcai.betfair')
 
@@ -64,7 +67,7 @@ def fetch_touzhu_page(match_id: str) -> Optional[str]:
     """获取 500.com 投注分析页 HTML"""
     url = TOUZHU_URL.format(mid=match_id)
     try:
-        r = requests.get(url, headers=HEADERS, timeout=15)
+        r = requests.get(url, headers=HEADERS, proxies=NO_PROXY, timeout=15)
         r.encoding = 'gb2312'
         if r.status_code != 200:
             return None
@@ -251,6 +254,56 @@ def init_betfair_tables(conn):
 
 
 # ═══════════════════════════════════════════════════════════
+# 调度 tick (与赔率/XLS 同一套变频·72h/6h·48h/2h·24h/1h·6h/15min·开球停)
+# ═══════════════════════════════════════════════════════════
+
+def betfair_scheduler_tick(conn) -> dict:
+    """
+    单次调度: 窗口内在售比赛·按 get_collect_interval 判到期·
+    到期则抓 500.com 投注页 → 解析必发 → 入库快照 + 更新 last_betfair_collect_unix。
+    返回 {'collected':N,'skipped':M,'errors':[...]}。
+    """
+    now = time.time()
+    window_end = int(now) + ACTIVE_WINDOW_BEFORE_KO_HOURS * 3600
+    rows = conn.execute("""
+        SELECT match_id, xls_match_id, home_team, away_team,
+               kickoff_unix, last_betfair_collect_unix
+        FROM match_info
+        WHERE status = 'Selling'
+          AND xls_match_id IS NOT NULL AND xls_match_id != ''
+          AND kickoff_unix BETWEEN ? AND ?
+        ORDER BY kickoff_unix ASC
+    """, (int(now), window_end)).fetchall()
+
+    stats = {'collected': 0, 'skipped': 0, 'errors': []}
+    for match_id, xls_id, home, away, ko, last in rows:
+        interval_min = get_collect_interval(ko - now)  # None=窗口外/赛后
+        if interval_min is None:
+            continue
+        last = last or 0
+        if now < last + interval_min * 60:
+            stats['skipped'] += 1
+            continue
+        try:
+            html = fetch_touzhu_page(str(xls_id))
+            saved = False
+            if html:
+                snap = parse_touzhu(html, match_id)
+                if snap:
+                    saved = save_to_db(conn, snap)
+            conn.execute(
+                "UPDATE match_info SET last_betfair_collect_unix=? WHERE match_id=?",
+                (int(now), match_id))
+            conn.commit()
+            stats['collected'] += 1
+            if saved:
+                log.info(f'{home}VS{away} 必发采集 (距开球{(ko-now)/3600:.1f}h·间隔{interval_min}min)')
+        except Exception as e:
+            stats['errors'].append(f'{home}VS{away}: {e}')
+    return stats
+
+
+# ═══════════════════════════════════════════════════════════
 # CLI
 # ═══════════════════════════════════════════════════════════
 
@@ -259,6 +312,16 @@ if __name__ == '__main__':
     init_db()
     conn = get_db()
     init_betfair_tables(conn)
+
+    if '--tick' in sys.argv:
+        stats = betfair_scheduler_tick(conn)
+        print(f'必发 tick @ {datetime.now().strftime("%m/%d %H:%M:%S")}: '
+              f'{stats["collected"]}采集 {stats["skipped"]}未到期 '
+              f'{len(stats["errors"])}错误')
+        for e in stats['errors']:
+            print(f'  - {e}')
+        conn.close()
+        sys.exit(0)
 
     if '--match-id' in sys.argv:
         idx = sys.argv.index('--match-id')

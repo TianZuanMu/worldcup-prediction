@@ -18,7 +18,7 @@ from jingcai.config import (
     POST_MATCH_RESULT_CHECK_INTERVAL, POST_MATCH_RESULT_TIMEOUT_HOURS,
     MAX_RETRIES, RETRY_BACKOFF_BASE, RETRY_BACKOFF_MAX,
     HIGH_FREQ_WINDOW_SECONDS, classify_league,
-    JC_API_MATCH_LIST,
+    JC_API_MATCH_LIST, NO_PROXY,
 )
 from jingcai.db import (
     get_db, init_db, upsert_match,
@@ -154,7 +154,7 @@ def _collect_result(conn: sqlite3.Connection, match_id: int,
                         headers={
                             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
                             'Referer': 'https://www.lottery.gov.cn/jc/index.html',
-                        }, timeout=15)
+                        }, proxies=NO_PROXY, timeout=15)
         if r.status_code != 200:
             conn.execute(
                 "UPDATE match_info SET last_result_check_unix=? WHERE match_id=?",
@@ -248,14 +248,20 @@ def _probe_match_open(match_id: int) -> bool:
     import requests
     url = 'https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry'
     headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-        'Referer': 'https://www.lottery.gov.cn/jc/index.html',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'application/json, text/plain, */*',
+        'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+        'Referer': 'https://www.sporttery.cn/jc/zqdz/index.html',
+        'Origin': 'https://www.sporttery.cn',
+        'Sec-Fetch-Dest': 'empty',
+        'Sec-Fetch-Mode': 'cors',
+        'Sec-Fetch-Site': 'same-site',
     }
 
     for attempt in range(2):
         try:
             r = requests.get(url, params={'matchId': str(match_id)},
-                           headers=headers, timeout=10)
+                           headers=headers, proxies=NO_PROXY, timeout=10)
             data = r.json()
             had = data.get('value', {}).get('oddsHistory', {}).get('hadList', [])
             if not had:
@@ -372,7 +378,7 @@ def sync_match_list() -> int:
 
     try:
         r = requests.get(url, params={'clientCode': '3001'},
-                        headers=headers, timeout=15)
+                        headers=headers, proxies=NO_PROXY, timeout=15)
         data = r.json()
     except Exception as e:
         log.error(f'获取比赛列表失败: {e}')

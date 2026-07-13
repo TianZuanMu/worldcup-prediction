@@ -20,7 +20,7 @@ from pathlib import Path
 from functools import lru_cache
 from typing import Optional, Dict, List, Tuple
 
-from jingcai.config import classify_league
+from jingcai.config import classify_league, NO_PROXY
 
 PROBE_DIR = Path(__file__).parent / 'data' / 'probes'
 PROBE_STATE_FILE = PROBE_DIR / 'probe_state.json'
@@ -89,9 +89,18 @@ _TEAM_SEP = re.compile(
     r'\s*[Vv]\s+'
 )
 
+# 🆕 V1.1: 完整浏览器头绕过 Tencent EdgeOne WAF (2026-07-13)
+# 竞彩在 getFixedBonusV1 端点部署了 WAF·仅 UA+Referer 返回 403
+# SEC_FETCH + ACCEPT + ORIGIN → HTTP 200
 HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-    'Referer': 'https://www.lottery.gov.cn/jc/index.html',
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    'Accept': 'application/json, text/plain, */*',
+    'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+    'Referer': 'https://www.sporttery.cn/jc/zqdz/index.html',
+    'Origin': 'https://www.sporttery.cn',
+    'Sec-Fetch-Dest': 'empty',
+    'Sec-Fetch-Mode': 'cors',
+    'Sec-Fetch-Site': 'same-site',
 }
 
 API_FIXED_BONUS = 'https://webapi.sporttery.cn/gateway/uniform/football/getFixedBonusV1.qry'
@@ -117,7 +126,7 @@ def fetch_via_requests(match_id: str) -> Optional[dict]:
     """requests 直接调用 API"""
     try:
         r = requests.get(API_FIXED_BONUS, params={'matchId': match_id},
-                        headers=HEADERS, timeout=15)
+                        headers=HEADERS, proxies=NO_PROXY, timeout=15)
         if r.status_code == 200:
             return r.json()
     except Exception:
@@ -212,7 +221,7 @@ def get_match_info_cached(match_id: str) -> dict:
     """带缓存的比赛信息查询·返回 {status, league_name, league_id, league_tier}"""
     try:
         r = requests.get(API_MATCH_LIST, params={'clientCode': '3001'},
-                        headers=HEADERS, timeout=15)
+                        headers=HEADERS, proxies=NO_PROXY, timeout=15)
         if r.status_code == 200:
             data = r.json()
             for day in data.get('value', {}).get('matchInfoList', []):
