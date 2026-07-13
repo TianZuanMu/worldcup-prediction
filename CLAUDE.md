@@ -1,7 +1,14 @@
-# 世界杯预测模型 V4.9 (竞彩采集层Phase 1完成·双管道守护·500.com赛果)
+# 世界杯预测模型 V4.10 (nowscore数据管道·170家欧赔·纯GET零Playwright)
 
-> 📅 2026-07-11 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
-> 🆕 V4.9: 竞彩赔率采集器+500.com赛果管道·30场DB·探针4场·6h/2h/1h/15min四级频率
+> 📅 2026-07-14 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
+> 🆕 V4.10: nowscore捷报比分替代500.com XLS·170家欧赔·SF1法国VS西班牙·共识45%bearish→客胜
+
+---
+> 🔴 **竞彩采集系统已独立** (2026-07-13)：下方 `jingcai_*.py` 散装模块**已废弃**，
+> 重构为独立包 **`C:\Users\A\PyCharmMiscProject\jingcai\`**（独立 git 仓库 `github.com/TianZuanMu/FIFA20260711`）。
+> **要处理竞彩(jingcai)？先读**：① 记忆 `[[jingcai-standalone-repo]]` ② `C:\Users\A\PyCharmMiscProject\jingcai\CLAUDE.md`。
+> 五条计划任务已在跑(discover/collect/xls/betfair/result)——**勿手动起 --daemon**。运行命令用 `python -m jingcai.xxx`。
+---
 
 ## 环境与快速开始
 
@@ -216,6 +223,67 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V4.7.1** | 07-05 | 🆕 庄家分歧检测(立博/威廉/韦德/澳彩4维度)·理论盘口(连续质量调整)·R16淘汰赛阶段检测·巴西中场补全·Kelly回退 |
 | **V4.8** | 07-08 | 🆕 R16完整复盘(4/8=50%)·QF四场就绪·淘汰赛平局37.5%·三项P0·赔率热门≠实力热门 |
 | **V4.9** | 07-11 | 🆕 竞彩采集层Phase 1·双管道守护(赔率+赛果)·30场DB·500.com开奖页·探针4场·四级频率 |
+| **V4.10** | 07-14 | 🆕 nowscore替代500.com XLS·170家欧赔·纯GET零PW·共识45%bearish→SF1客胜 |
+
+## V4.10 nowscore 捷报比分数据管道 (07-14) 🆕
+
+### 背景: 500.com XLS下载全面失效
+
+500.com于7/13移除XLS下载基础设施（plform/stat_inputs/table_btm全部删除，直链404）。
+nowscore作为替代数据源，纯GET请求，零Playwright。
+
+### 架构
+
+```
+nowscore_fetcher.py          auto_fetch_xls.py           xls_reader_xlrd.py
+┌──────────────────┐        ┌───────────────────┐       ┌────────────────────┐
+│ fetch_european   │──JSON─→│ download_all_xls   │──JSON→│ read_all_xls       │
+│ (1x2.nowscore)   │        │ (优先nowscore      │       │ (JSON fallback     │
+│ 170家公司         │        │  仅handicap兜底    │       │  较新优先)          │
+│ fetch_asian_totals│       │  500.com)          │       │ quick_summary兼容   │
+│ (live.nowscore)  │        └───────────────────┘       └────────────────────┘
+└──────────────────┘
+```
+
+### 端点
+
+| 数据 | URL | 方法 |
+|------|------|:--:|
+| 欧赔 | `https://1x2.nowscore.com/{nowscore_id}.js` | GET |
+| 亚盘+大小球 | `https://live.nowscore.com/odds/match/{nowscore_id}.htm` | GET |
+
+### nowscore match_id 映射
+
+| 比赛 | 500.com ID | nowscore ID |
+|------|------|------|
+| 法国VS西班牙 | 1359162 | 2907404 |
+| 英格兰VS阿根廷 | 1359168 | 2907405 |
+
+### 公司名映射
+
+182条nowscore中文缩写→标准全名映射（`NOWSCORE_NAME_MAP`），覆盖立博/威廉/韦德/澳彩/竞彩等锚点公司。
+
+### 版本管理
+
+JSON文件保存到D:\，命名规则与XLS一致（`(1).nowscore.json`），最多20版，MD5去重。
+
+### 穿盘率缺口
+
+nowscore不提供让球指数（穿盘率）。当前从旧XLS读取（可能过期）。兜底方案待实现。
+
+### 快速命令
+
+```bash
+# 手动刷新nowscore数据
+PYTHONIOENCODING=utf-8 python -c "
+from nowscore_fetcher import fetch_all
+fetch_all('法国VS西班牙', '2907404')
+fetch_all('英格兰VS阿根廷', '2907405')
+"
+
+# 正常cron (自动使用nowscore)
+PYTHONIOENCODING=utf-8 python -c "from auto_fetch import auto_fetch_cron_wrapper; auto_fetch_cron_wrapper()"
+```
 
 ## V4.9 竞彩数据采集层 Phase 1 (07-11)
 
