@@ -1,6 +1,6 @@
-# 竞彩数据采集系统 V1.0
+# 竞彩数据采集系统 V1.2
 
-> 2026-07-12 · 独立于世界杯预测模型 · 五大品种全部就绪 · Phase 2 完成
+> 2026-07-13 · nowscore(捷报比分)接入 · 亚盘/大小球公司名干净 · 六任务常驻
 
 ## 环境
 
@@ -13,17 +13,19 @@ cd C:/Users/A/PyCharmMiscProject
 
 ```
 jingcai/
-  config.py        采集调度·联赛分级·API端点
-  db.py            SQLite SCD Type 2·is_backfill
+  config.py        采集调度·联赛分级·API端点·nowscore URL
+  db.py            SQLite SCD Type 2·is_backfill·source列
   collector.py     赔率采集守护·Define探活
   result.py        500.com赛果管道
-  betfair.py       必发·500.com投注页·冷热/盈亏·变频调度--tick(同赔率)
-  xls.py           4盘下载·euro(POST零浏览器)+亚盘/大小球/让球(Playwright)·变频调度--tick(同赔率)
+  betfair.py       必发·500.com投注页·冷热/盈亏
+  xls.py           500.com欧赔POST·三盘Playwright(备用)
   xls_parse.py     亚盘/大小球/让球解析·文字盘口·让球双格式
-  discover.py      xls_match_id自动发现·竞彩编号(hd_box_this)精确匹配·零误配
+  discover.py      xls_match_id自动发现
+  nowscore.py      🆕 捷报比分采集器(欧赔JS+三盘HTML)·自动发现+变频调度
+  bookmaker_map.py 🆕 公司名归一化(英文全名+中文缩写→标准名)·51条预置
   kelly.py         凯利指数·多公司温差·TTG映射
   probe.py         API探针·--now/--rapid
-  data/            运行时数据 + XLS缓存 + 探针
+  data/            运行时数据 + XLS缓存 + 探针 + run_nowscore.bat
   docs/            诊断文档
 ```
 
@@ -33,9 +35,11 @@ jingcai/
 python -m jingcai.collector --daemon &
 python -m jingcai.result --daemon &
 python -m jingcai.collector --sync
-python -m jingcai.xls --all
+python -m jingcai.xls --all --market euro          # 仅欧赔(500.com)
+python -m jingcai.nowscore --all                    # 欧赔+亚盘+大小球(捷报)
+python -m jingcai.nowscore --discover               # 自动发现新比赛映射
+python -m jingcai.nowscore --match-id 2912196       # 单场采集
 python -m jingcai.probe --now
-python -m jingcai.result --date 2026-07-11
 ```
 
 > 🔧 24/7 常驻(Windows 计划任务·换机重建)见 `docs/DEPLOY.md`。
@@ -51,26 +55,41 @@ python -m jingcai.result --date 2026-07-11
 
 ## 数据库表
 
-| 表 | 内容 |
-|------|------|
-| match_info | 比赛信息·状态·xls_match_id |
-| odds_snapshot | HAD/HHAD/TTG/HAFU (SCD Type 2) |
-| betfair_data | 必发成交价/成交量/冷热/庄家盈亏 |
-| euro_odds | 国际欧赔·多公司赔率+凯利 (不打码) |
-| asian_odds | 亚盘·盘口/主客水位·初盘+即时 (公司名打码) |
-| totals_odds | 大小球·盘口/大小水位·初盘+即时 (公司名打码) |
-| handicap_odds | 让球指数·多档位胜平负·line列区分 (公司名打码) |
+| 表 | 内容 | source |
+|------|------|:--:|
+| match_info | 比赛信息·状态·xls_match_id·nowscore_id | — |
+| odds_snapshot | HAD/HHAD/TTG/HAFU (SCD Type 2) | — |
+| betfair_data | 必发成交价/成交量/冷热/庄家盈亏 | 500.com |
+| euro_odds | 欧赔·多公司+凯利 | 500xls / **nowscore** |
+| asian_odds | 亚盘·盘口/主客水位 | **nowscore** |
+| totals_odds | 大小球·盘口/大小水位 | **nowscore** |
+| handicap_odds | 让球指数·多档位胜平负 | (空·待数据源) |
+| bookmaker_map | 🆕 公司名归一化·51条预置+自动学习 | — |
 
 ## 数据品种覆盖
 
 | 品种 | 状态 | 数据源 |
 |------|:--:|------|
-| 竞彩赔率 | done | 竞彩API getFixedBonusV1 |
-| 国际欧赔 | done | 500.com POST表单 europe_xls.php (零浏览器·不打码) |
-| 亚盘/大小球/让球 | done | 500.com Playwright点击下载 (公司名硬打码·值真实) |
-| 必发资金面 | done | 500.com投注页 touzhu-{mid}.shtml |
-| 凯利指数 | done | kelly.py (竞彩自+多公司温差) |
-| 赛果 | done | 500.com开奖页 kaijiang.php |
+| 竞彩赔率 | ✅ | 竞彩API getFixedBonusV1 |
+| 欧赔 | ✅ | 500.com POST (52家) + **nowscore JS (170家)** |
+| 亚盘 | ✅ | **nowscore HTML (15家·公司名干净)** |
+| 大小球 | ✅ | **nowscore HTML (18家·公司名干净)** |
+| 让球指数 | ❌ | 空缺·nowscore不提供·500.com打码 |
+| 必发资金面 | ✅ | 500.com投注页 touzhu-{mid}.shtml |
+| 赛果 | ✅ | 500.com开奖页 kaijiang.php |
+
+## nowscore 数据源 (🆕 V1.2)
+
+| 接口 | URL | 格式 |
+|------|------|------|
+| 欧赔 | `1x2.nowscore.com/{mid}.js` | `var game=Array("id\|en_name\|...\|cn_abbr\|...")` |
+| 三盘 | `live.nowscore.com/odds/match/{mid}.htm` | HTML table.oddstablebox·colspan=3 |
+| 比赛发现 | `cp.nowscore.com/buy/jingcai.aspx?typeID=105` | HTML #MatchTable |
+
+- match_num 是三平台(竞彩/500.com/nowscore)共同键
+- nowscore_id 通过 --discover 自动映射·tick 内置发现
+- 欧赔 170+家(含小众)·亚盘/大小球 15-18家(主流)
+- 公司名归一化: 英文全名优先→中文缩写子串→euro_odds已有数据匹配
 
 ## 核心设计
 
@@ -96,12 +115,18 @@ _probe_match_open(): 检查h/d/a大于0判定开盘
 Format1(30行)每公司2行统一让球·Format2(72行)每公司4行两档位·
 同公司名+同档位配对·line列区分·移植自世界杯 parse_handicap_index
 
-## 当前状态 (2026-07-12)
+## 当前状态 (2026-07-13)
 
-比赛19场·赔率154条·赛果0场·必发15条·欧赔52条
+- 比赛 34 场 · Selling 3 场 · Define 14 场 · Finished 17 场
+- 竞彩快照 329 条 · 必发 175 条
+- nowscore 欧赔 688 条 (3场) · 亚盘 60 条 · 大小球 72 条
+- 500.com 欧赔 1,763 条 (19场)
+- 计划任务 6/6 运行中
+- 已知缺口: handicap_odds 全空 (nowscore不支持·500.com打码)
 
-## Phase 3 路线
+## 设计决策 (2026-07-13)
 
-Phase 3a (本周末): 数据积累到22+场完赛
-Phase 3b (下周一): 特征提取+基线Logistic
-Phase 3c (50+场后): XGBoost+滚动回测
+- 500.com 三盘 XLS 公司名硬性打码无法使用 → nowscore 替代
+- 500.com Playwright 下载因按钮 rect=0x0 失效 → 保留代码备用
+- 两源欧赔共存 (500xls + nowscore) → source 列隔离
+- bookmaker_map 精确匹配优先·模糊匹配仅用于人工确认
