@@ -670,7 +670,7 @@
       "discovered_at": "2026-07-08 18:50",
       "source": "live.500.com",
       "stage": "QF",
-      "last_fetch": "2026-07-11 21:37",
+      "last_fetch": "2026-07-12 06:20",
       "last_xls_files": {
         "european": "D:挪威VS英格兰(世界杯)欧洲数据 (2).xls",
         "asian": "D:挪威VS英格兰(亚盘) (2).xls",
@@ -683,19 +683,31 @@
       "discovered_at": "2026-07-08 18:50",
       "source": "live.500.com",
       "stage": "QF",
-      "last_fetch": "2026-07-11 21:37",
+      "last_fetch": "2026-07-12 10:37",
       "last_xls_files": {
         "european": "D:阿根廷VS瑞士(世界杯)欧洲数据 (2).xls",
         "asian": "D:阿根廷VS瑞士(亚盘) (2).xls",
         "totals": "D:阿根廷VS瑞士(大小) (2).xls"
       },
       "last_xls_fetched_at": "2026-07-08 21:52"
+    },
+    "法国VS西班牙": {
+      "match_id": "1359162",
+      "nowscore_id": "2907404",
+      "discovered_at": "2026-07-12 11:07",
+      "last_fetch": "2026-07-14 00:26"
+    },
+    "英格兰VS阿根廷": {
+      "match_id": "1359168",
+      "nowscore_id": "2907405",
+      "discovered_at": "2026-07-13 11:19",
+      "source": "live.500.com"
     }
   },
   "cookie_string": "",
   "download_delay": 2.0,
   "timeout": 30,
   "max_retries": 3,
-  "last_discovery": "2026-07-11 02:07:02",
+  "last_discovery": "2026-07-13 23:37:02",
   "preferred_source": "500com"
 }

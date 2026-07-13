@@ -359,12 +359,13 @@ def _download_with_playwright(
             # 导航到分析页
             page.goto(url, timeout=config.get('timeout', 30) * 1000, wait_until='domcontentloaded')
 
-            # 等待下载按钮出现
-            page.wait_for_selector(selector, timeout=10000)
+            # 等待下载按钮出现 (🆕 V4.9: state='attached'容忍隐藏按钮·500.com改版)
+            page.wait_for_selector(selector, state='attached', timeout=10000)
 
-            # 点击下载按钮，并捕获下载事件
+            # 点击下载按钮 (🆕 V4.9: locator.evaluate('el => el.click()')绕过可见性)
             with page.expect_download(timeout=30000) as download_info:
-                page.click(selector)
+                btn = page.locator(selector).first
+                btn.evaluate('el => el.click()')
 
             download = download_info.value
 
@@ -438,10 +439,10 @@ def _download_xls_batch_playwright(
 
                 try:
                     page.goto(url, timeout=timeout_ms, wait_until='domcontentloaded')
-                    page.wait_for_selector(selector, timeout=10000)
+                    page.wait_for_selector(selector, state='attached', timeout=10000)  # 🆕 容忍隐藏按钮
 
                     with page.expect_download(timeout=30000) as download_info:
-                        page.click(selector)
+                        page.evaluate('(sel) => document.querySelector(sel).click()', selector)  # 🆕 JS click绕过可见性
 
                     download = download_info.value
                     save_path = _get_next_version_path(XLS_DIR / f'{match_name}{suffix}')
@@ -642,48 +643,112 @@ def download_all_xls(
 
     results = {}
 
-    print(f'📥 下载 {match_name} (ID: {match_id}) ...')
+    # 🆕 V4.9: 优先使用 nowscore 捷报比分 (纯GET·零Playwright)
+    nowscore_id = config.get('matches', {}).get(match_name, {}).get('nowscore_id')
+    if nowscore_id:
+        print(f'📥 下载 {match_name} (nowscore:{nowscore_id}) ...')
+        try:
+            from nowscore_fetcher import fetch_all as nowscore_fetch_all
+            ns_data = nowscore_fetch_all(match_name, nowscore_id)
 
-    # 🔴 优先使用 Playwright (本机Edge), 失败则回退到直接HTTP
-    pw_failed = False
-    try:
-        _find_edge()
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=_find_edge(), headless=True)
-            browser.close()
-    except Exception:
-        pw_failed = True
+            # 转换为 DownloadResult 格式
+            for ns_key, file_type in [('european', 'european'), ('asian', 'asian'), ('totals', 'totals')]:
+                if ns_key in ns_data and 'error' not in (ns_data[ns_key] or {}):
+                    # 找到刚保存的JSON文件作为结果
+                    suffix = XLS_SUFFIXES[file_type].replace('.xls', '')  # 🆕 去掉.xls扩展名
+                    json_file = XLS_DIR / f'{match_name}{suffix}.nowscore.json'
+                    if json_file.exists():
+                        result = DownloadResult(
+                            file_type=file_type, success=True,
+                            file_path=str(json_file),
+                            file_size=json_file.stat().st_size,
+                            error='nowscore ✅'
+                        )
+                        results[file_type] = result
+                        print(f'  ✅ {file_type}: nowscore ({ns_data[ns_key].get("total_companies", "?")}家公司)')
+                        continue
+                # nowscore失败·标记待fallback
+                if file_type not in results:
+                    results[file_type] = DownloadResult(
+                        file_type=file_type, success=False,
+                        error=f'nowscore: {ns_data.get(ns_key, {}).get("error", "无数据")}'
+                    )
+        except ImportError:
+            print('  ⚠️ nowscore_fetcher 不可用·回退500.com')
+        except Exception as e:
+            print(f'  ⚠️ nowscore 失败: {e}·回退500.com')
 
-    if not pw_failed:
-        # 使用Playwright批量下载
-        results = _download_xls_batch_playwright(
-            match_name,
-            list(XLS_SUFFIXES.keys()),
-            match_id,
-            config,
-        )
-        for file_type, result in results.items():
-            if result.success:
-                fname = Path(result.file_path).name
-                print(f'  ✅ {file_type}: {fname} ({result.file_size:,} bytes)')
+    # 仅对未成功的类型 + handicap_index 使用500.com方法
+    remaining_types = [ft for ft in XLS_SUFFIXES if ft not in results or not results[ft].success]
+
+    if remaining_types:
+        if len(remaining_types) < len(XLS_SUFFIXES):
+            print(f'  🔄 500.com兜底: {", ".join(remaining_types)}')
+
+        print(f'📥 下载 {match_name} (ID: {match_id}) ...')
+
+        # 🔴 优先使用 Playwright (本机Edge), 失败则回退到直接HTTP
+        pw_failed = False
+        try:
+            _find_edge()
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                browser = p.chromium.launch(executable_path=_find_edge(), headless=True)
+                browser.close()
+        except Exception:
+            pw_failed = True
+
+        if not pw_failed:
+            # 使用Playwright批量下载 (仅剩余类型)
+            pw_results = _download_xls_batch_playwright(
+                match_name,
+                remaining_types,
+                match_id,
+                config,
+            )
+            # 合并结果
+            for ft, r in pw_results.items():
+                if ft not in results or not results[ft].success:
+                    results[ft] = r
+            # 🆕 V4.9: Playwright失败的fallback到HTTP直链
+            pw_failures = [ft for ft in remaining_types if not results.get(ft, DownloadResult(file_type=ft, success=False)).success]
+            if pw_failures:
+                delay = config.get('download_delay', 2)
+                for file_type in pw_failures:
+                    print(f'  🔄 {file_type}: Playwright失败·尝试HTTP直链...')
+                    result = download_xls(match_name, file_type, match_id, config)
+                    results[file_type] = result
+                    if result.success:
+                        status = '🔄 跳过(内容相同)' if result.is_duplicate else '✅ 已保存'
+                        fname = Path(result.file_path).name
+                        print(f'  {status} {file_type}: {fname} ({result.file_size:,} bytes)')
+                    else:
+                        print(f'  ❌ {file_type}: {result.error}')
+                    if file_type != pw_failures[-1]:
+                        time.sleep(delay)
             else:
-                print(f'  ❌ {file_type}: {result.error}')
-    else:
-        # 回退: 直接HTTP尝试
-        print('  ⚠️ Playwright/Edge 不可用, 尝试直接HTTP...')
-        delay = config.get('download_delay', 2)
-        for file_type in XLS_SUFFIXES:
-            result = download_xls(match_name, file_type, match_id, config)
-            results[file_type] = result
-            if result.success:
-                status = '🔄 跳过(内容相同)' if result.is_duplicate else '✅ 已保存'
-                fname = Path(result.file_path).name
-                print(f'  {status} {file_type}: {fname} ({result.file_size:,} bytes)')
-            else:
-                print(f'  ❌ {file_type}: {result.error}')
-            if file_type != list(XLS_SUFFIXES.keys())[-1]:
-                time.sleep(delay)
+                for file_type in remaining_types:
+                    result = results.get(file_type)
+                    if result and result.success:
+                        fname = Path(result.file_path).name
+                        print(f'  ✅ {file_type}: {fname} ({result.file_size:,} bytes)')
+                    else:
+                        print(f'  ❌ {file_type}: {result.error if result else "未处理"}')
+        else:
+            # 回退: 直接HTTP尝试
+            print('  ⚠️ Playwright/Edge 不可用, 尝试直接HTTP...')
+            delay = config.get('download_delay', 2)
+            for file_type in remaining_types:
+                result = download_xls(match_name, file_type, match_id, config)
+                results[file_type] = result
+                if result.success:
+                    status = '🔄 跳过(内容相同)' if result.is_duplicate else '✅ 已保存'
+                    fname = Path(result.file_path).name
+                    print(f'  {status} {file_type}: {fname} ({result.file_size:,} bytes)')
+                else:
+                    print(f'  ❌ {file_type}: {result.error}')
+                if file_type != remaining_types[-1]:
+                    time.sleep(delay)
 
     # 更新最后下载时间 + 🆕 V4.5: 失败状态追踪
     if match_name in config.get('matches', {}):

@@ -710,12 +710,43 @@ def read_all_xls(match_name: str, use_latest: bool = True, use_version: int = No
     }
 
     for key, path in paths.items():
-        if os.path.exists(path):
+        data = None
+        actual_path = path
+        json_path = path.replace('.xls', '.nowscore.json')
+
+        # 🆕 V4.9: 如果XLS和JSON都存在·选较新的
+        # JSON路径: 去掉XLS版本号和.xls后缀
+        import re as _re
+        json_path = _re.sub(r' \(\d+\)\.xls$', '.nowscore.json', path)
+        if json_path == path:  # 无版本号的情况
+            json_path = path.replace('.xls', '.nowscore.json')
+        use_json = False
+        if os.path.exists(path) and os.path.exists(json_path):
+            if os.path.getmtime(json_path) > os.path.getmtime(path):
+                use_json = True
+        elif not os.path.exists(path) and os.path.exists(json_path):
+            use_json = True
+
+        if use_json:
+            actual_path = json_path
+            try:
+                import json as _json
+                with open(json_path, 'r', encoding='utf-8') as f:
+                    data = _json.load(f)
+                result['file_paths'][key] = json_path
+                result['file_versions'][key] = (
+                    os.path.getmtime(json_path),
+                    os.path.basename(json_path),
+                )
+            except Exception as e:
+                result[key] = {'error': str(e)}
+                result['files_missing'].append(key)
+                continue
+        elif os.path.exists(path):
             try:
                 wb = xlrd.open_workbook(path)
                 sheet = wb.sheet_by_index(0)
-                result[key] = parsers[key](sheet)
-                result['files_found'].append(key)
+                data = parsers[key](sheet)
                 result['file_paths'][key] = path
                 result['file_versions'][key] = (
                     os.path.getmtime(path),
@@ -724,9 +755,15 @@ def read_all_xls(match_name: str, use_latest: bool = True, use_version: int = No
             except Exception as e:
                 result[key] = {'error': str(e)}
                 result['files_missing'].append(key)
+                continue
         else:
             result[key] = None
             result['files_missing'].append(key)
+            continue
+
+        if data is not None:
+            result[key] = data
+            result['files_found'].append(key)
 
     return result
 
