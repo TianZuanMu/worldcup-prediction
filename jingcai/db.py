@@ -98,6 +98,9 @@ def init_db(db_path: str = None):
         ('last_odds_collect_unix', 'INTEGER DEFAULT 0'),
         ('last_result_check_unix', 'INTEGER DEFAULT 0'),
         ('result_collected',       'INTEGER DEFAULT 0'),
+        ('last_xls_collect_unix',  'INTEGER DEFAULT 0'),
+        ('last_betfair_collect_unix', 'INTEGER DEFAULT 0'),
+        ('xls_id_source',          "TEXT DEFAULT 'manual'"),
     ]:
         try:
             conn.execute(f"ALTER TABLE match_info ADD COLUMN {col} {defn}")
