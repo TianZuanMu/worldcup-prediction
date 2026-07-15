@@ -7,10 +7,10 @@
 侧边栏相关比赛是普通 <tr>·不含 hd_box_this·天然排除。
 
 流程:
-  1. 取缺 xls_match_id 的在售/未开盘场·按 kickoff 日期分组
-  2. live.500.com/?e=DATE → 该日 500id 列表
+  1. 取缺 xls_match_id 的在售/未开盘场
+  2. live.500.com/?e=TODAY → 当天页面含全部在售场次(含未来2-3天)
   3. 逐 500id 抓 ouzhi 页 → hd_box_this span.gray → 竞彩编号
-  4. 编号命中(同日期作用域内)→ UPDATE xls_match_id·xls_id_source='auto'
+  4. 编号命中 → UPDATE xls_match_id·xls_id_source='auto'
 
 用法:
   python -m jingcai.discover --dry-run   # 只打印拟映射·不写库
@@ -98,36 +98,62 @@ def _unmapped_matches(conn) -> list:
     return [tuple(r) for r in rows]
 
 
+def _today_str() -> str:
+    """返回北京时间今天的日期字符串 YYYY-MM-DD"""
+    from datetime import datetime, timezone, timedelta
+    cst = timezone(timedelta(hours=8))
+    return datetime.now(cst).strftime('%Y-%m-%d')
+
+
 def discover_xls_ids(conn, dry_run: bool = False) -> list:
     """
     自动发现并回填 xls_match_id。返回命中列表 [(match_id, match_num, 500id, home, away)]。
     dry_run=True 只返回/打印·不写库。
+
+    500.com 的 ?e=DATE 返回当天全部在售场次(含未来2-3天开球的比赛)，
+    因此从当天页面即可获取所有 fids，无需按开球日期逐页查询。
     """
+    from datetime import datetime, timezone, timedelta
+
     unmapped = _unmapped_matches(conn)
     if not unmapped:
         return []
 
-    # 按日期分组·每日只抓一次 live·逐 id 抓到目标编号即止
-    by_date = {}
-    for mid_, num, home, away, kdate in unmapped:
-        by_date.setdefault(kdate, {})[num] = (mid_, home, away)
+    # 全局索引: match_num → (match_id, home, away)
+    targets = {}
+    for mid_, num, home, away, _ in unmapped:
+        targets[num] = (mid_, home, away)
+
+    # 当天页面 + 未来 2 天兜底
+    cst = timezone(timedelta(hours=8))
+    dates_to_try = [_today_str()]
+    for i in range(1, 3):
+        dates_to_try.append(
+            (datetime.now(cst) + timedelta(days=i)).strftime('%Y-%m-%d'))
 
     results = []
-    for kdate, targets in by_date.items():
-        ids = _fetch_500_ids_by_date(kdate)
+    seen_fids = set()  # 同一 fid 可能出现在多日页面·去重
+    for date in dates_to_try:
+        if not targets:
+            break
+        ids = _fetch_500_ids_by_date(date)
         if not ids:
-            log.info(f'{kdate}: live.500 无 id (未上架?)·{len(targets)}场待映射保留')
+            log.info(f'{date}: live.500 无 id (未上架?)')
             continue
         for sid in ids:
+            if sid in seen_fids:
+                continue
+            seen_fids.add(sid)
             if not targets:
-                break  # 该日目标已全部命中
+                break
             num = _extract_jingcai_num(sid)
             if num and num in targets:
                 mid_, home, away = targets.pop(num)
                 results.append((mid_, num, sid, home, away))
             time.sleep(FETCH_DELAY)
-        if targets:
-            log.info(f'{kdate}: {len(targets)}场未在500.com命中 {list(targets.keys())}')
+
+    if targets:
+        log.info(f'{len(targets)}场未在500.com命中: {list(targets.keys())}')
 
     for mid_, num, sid, home, away in results:
         if dry_run:
