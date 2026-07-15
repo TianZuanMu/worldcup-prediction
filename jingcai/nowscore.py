@@ -89,7 +89,7 @@ def discover_nowscore_ids(conn) -> int:
             continue
 
         # 双重匹配: match_num + 球队名 (任一方向)
-        matched += _upsert_nowscore_id(conn, match_num, ns_id, home, away)
+        mapped += _upsert_nowscore_id(conn, match_num, ns_id, home, away)
 
     conn.commit()
     log.info(f'nowscore发现: {mapped} 场映射')
