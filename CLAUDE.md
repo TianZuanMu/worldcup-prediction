@@ -1,7 +1,7 @@
-# 世界杯预测模型 V4.10 (nowscore数据管道·170家欧赔·纯GET零Playwright)
+# 世界杯预测模型 V4.10 (淘汰赛6/6=100%·决赛西班牙VS阿根廷)
 
-> 📅 2026-07-14 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
-> 🆕 V4.10: nowscore捷报比分替代500.com XLS·170家欧赔·SF1法国VS西班牙·共识45%bearish→客胜
+> 📅 2026-07-16 · 球员DB 1250人/48队 · 8因子Logit链·动态弃权·context生死战·Flow=0.8
+> 🆕 淘汰赛100%命中·SF1西班牙2-0法国·SF2阿根廷2-1英格兰·季军战+决赛数据就绪
 
 ---
 > 🔴 **竞彩采集系统已独立** (2026-07-13)：下方 `jingcai_*.py` 散装模块**已废弃**，
@@ -277,13 +277,30 @@ nowscore不提供让球指数（穿盘率）。当前从旧XLS读取（可能过
 # 手动刷新nowscore数据
 PYTHONIOENCODING=utf-8 python -c "
 from nowscore_fetcher import fetch_all
-fetch_all('法国VS西班牙', '2907404')
-fetch_all('英格兰VS阿根廷', '2907405')
+fetch_all('法国VS英格兰', '2907407')
+fetch_all('西班牙VS阿根廷', '2907406')
 "
 
-# 正常cron (自动使用nowscore)
+# 正常cron
 PYTHONIOENCODING=utf-8 python -c "from auto_fetch import auto_fetch_cron_wrapper; auto_fetch_cron_wrapper()"
 ```
+
+### 🏆 淘汰赛战绩 (6/6=100%)
+
+| # | 对阵 | 比分 | 预测 | 判定 |
+|:--:|------|:--:|------|:--:|
+| QF1 | 法国VS摩洛哥 | 2-0 | 法国 | ✅ |
+| QF2 | 西班牙VS比利时 | 2-1 | 西班牙 | ✅ |
+| QF3 | 挪威VS英格兰 | 1-2 AET | 英格兰 | ✅ |
+| QF4 | 阿根廷VS瑞士 | 3-1 AET | 阿根廷 | ✅ |
+| SF1 | 法国VS西班牙 | 0-2 | 西班牙 | ✅ |
+| SF2 | 英格兰VS阿根廷 | 1-2 | 阿根廷 | ✅ |
+
+### 🆕 V4.10.1 修复 (07-16)
+
+- **占位符解析**: S级败者→查SF赛果(非QF)·F标签新增(F1/F2→SF胜者)
+- **3rd place/决赛**: 法国VS英格兰(1359163/2907407)·西班牙VS阿根廷(1359167/2907406)
+- **赛程修复**: 季军战S1败者/S3败者·决赛F1胜者/F2胜者
 
 ## V4.9 竞彩数据采集层 Phase 1 (07-11)
 
