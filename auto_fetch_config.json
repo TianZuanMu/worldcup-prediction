@@ -695,19 +695,34 @@
       "match_id": "1359162",
       "nowscore_id": "2907404",
       "discovered_at": "2026-07-12 11:07",
-      "last_fetch": "2026-07-14 00:26"
+      "last_fetch": "2026-07-15 18:38"
     },
     "英格兰VS阿根廷": {
       "match_id": "1359168",
       "nowscore_id": "2907405",
       "discovered_at": "2026-07-13 11:19",
-      "source": "live.500.com"
+      "source": "live.500.com",
+      "last_fetch": "2026-07-16 04:37"
+    },
+    "法国VS英格兰": {
+      "match_id": "1359163",
+      "nowscore_id": "2907407",
+      "discovered_at": "2026-07-16 19:57",
+      "source": "live.500.com",
+      "last_fetch": "2026-07-16 20:07"
+    },
+    "西班牙VS阿根廷": {
+      "match_id": "1359167",
+      "nowscore_id": "2907406",
+      "discovered_at": "2026-07-16 19:57",
+      "source": "live.500.com",
+      "last_fetch": "2026-07-16 20:07"
     }
   },
   "cookie_string": "",
   "download_delay": 2.0,
   "timeout": 30,
   "max_retries": 3,
-  "last_discovery": "2026-07-13 23:37:02",
+  "last_discovery": "2026-07-15 22:07:02",
   "preferred_source": "500com"
 }

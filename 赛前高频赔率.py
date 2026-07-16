@@ -95,9 +95,9 @@ MATCH_SCHEDULE = [
     (7, 15,  3, 0, "S1胜者", "S2胜者"),
     (7, 16,  3, 0, "S3胜者", "S4胜者"),
     # ═══ 季军赛 ═══
-    (7, 19,  5, 0, "S1败者", "S2败者"),
+    (7, 19,  5, 0, "S1败者", "S3败者"),  # 🆕 V4.10: S1败者=SF1败者(法国) S3败者=SF2败者(英格兰)
     # ═══ 决赛 ═══
-    (7, 20,  3, 0, "S1胜者", "S2胜者"),
+    (7, 20,  3, 0, "F1胜者", "F2胜者"),  # 🆕 V4.10: F1=SF1胜者(西班牙) F2=SF2胜者(阿根廷)
 ]
 
 # 🆕 V4.7: R32比赛编号 → 比赛名称映射 (用于淘汰赛占位符自动解析)
@@ -138,6 +138,8 @@ KO_TREE = {
     # SF: S标签 → QF对阵的两个Q标签
     'S1': ('Q1', 'Q2'),   'S2': ('Q5', 'Q6'),
     'S3': ('Q3', 'Q4'),   'S4': ('Q7', 'Q8'),
+    # 🆕 V4.10: Final/F: F标签 → SF对阵的两个S标签
+    'F1': ('S1', 'S2'),   'F2': ('S3', 'S4'),
 }
 
 
@@ -149,17 +151,57 @@ def _resolve_placeholder(label: str) -> str:
     M1胜者 → 查R32赛果 → 返回晋级队名
     Q1胜者 → 递归M1+M3 → 查R16赛果 → 返回晋级队名
     S1胜者 → 递归Q1+Q2 → 查QF赛果 → 返回晋级队名
+    S1败者 → 🆕 V4.10: 查SF赛果 (S1胜者 VS S2胜者) → 返回SF1败者
     """
     import re
     import json
     from pathlib import Path
 
-    match = re.match(r'([MQS]\d+)(胜者|败者)', label)
+    match = re.match(r'([MQSF]\d+)(胜者|败者)', label)
     if not match:
         return label
 
     key = match.group(1)   # 'M1' / 'Q1' / 'S1'
     is_loser = (match.group(2) == '败者')
+
+    # 🆕 V4.10: S级别败者 → 查SF赛果 (而非QF赛果)
+    # SF pairs: (S1,S2)→SF1, (S3,S4)→SF2
+    # 3rd place: S1败者+S2败者 = SF1败者+SF2败者
+    SF_PAIRS = {'S1': 'S2', 'S2': 'S1', 'S3': 'S4', 'S4': 'S3'}
+    if is_loser and key in SF_PAIRS:
+        partner_key = SF_PAIRS[key]
+        team_self = _resolve_placeholder(f'{key}胜者')
+        team_partner = _resolve_placeholder(f'{partner_key}胜者')
+        if '胜者' not in team_self and '胜者' not in team_partner:
+            # Build SF match name and look up result
+            sf_source = f'{team_self}VS{team_partner}'
+            # Try to find SF result
+            try:
+                bf = Path(__file__).parent / 'backtest' / 'matches.json'
+                if bf.exists():
+                    with open(bf, 'r', encoding='utf-8') as f:
+                        all_matches = json.load(f)
+                    rev_sf = f'{team_partner}VS{team_self}'
+                    for m in all_matches:
+                        mn = m.get('match_name', '')
+                        if mn == sf_source or mn == rev_sf:
+                            actual = m.get('actual', {})
+                            result = actual.get('result', '')
+                            notes = m.get('notes', '')
+                            if result:
+                                home = mn.split('VS')[0]
+                                away = mn.split('VS')[1]
+                                if result == 'home':
+                                    return away  # 主胜→客败
+                                elif result == 'away':
+                                    return home  # 客胜→主败
+                                else:  # draw → 加时/点球
+                                    for team in [home, away]:
+                                        if re.search(team + r'[\d\-]*(晋级|胜出|点球胜|加时胜|加时点球)', notes):
+                                            return home if team == away else away
+                            break
+            except Exception:
+                pass
 
     # 确定来源比赛名
     source_name = None
