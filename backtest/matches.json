@@ -1893,11 +1893,31 @@
     "notes": "SF·阿根廷2-1英格兰·阿根廷晋级决赛·淘汰赛预测6/6=100%·决赛对阵西班牙"
   },
   {
+    "match_name": "法国VS英格兰",
+    "home": "法国",
+    "away": "英格兰",
+    "kickoff": "2026-07-19T05:00",
+    "stage": "3rd",
+    "r16_match": "3rd: 法国VS英格兰",
+    "actual": {
+      "result": "away",
+      "score": "4-6"
+    },
+    "correct": false,
+    "notes": "❌ 季军战·英格兰6-4法国·10球进球大战·7版全预测法国胜全错·共识-55%bullish误导·xG 3.25 vs 实际10球·淘汰赛首错(6/7=85.7%)"
+  },
+  {
     "match_name": "西班牙VS阿根廷",
     "home": "西班牙",
     "away": "阿根廷",
     "kickoff": "2026-07-20T03:00",
     "stage": "Final",
-    "r16_match": "Final: 西班牙VS阿根廷"
+    "r16_match": "Final: 西班牙VS阿根廷",
+    "actual": {
+      "result": "home",
+      "score": "1-0"
+    },
+    "correct": false,
+    "notes": "❌ 决赛·西班牙1-0阿根廷(加时)·90分钟0-0·西班牙夺冠·38场不败+零封·共识+47%bearish方向错·穿盘率19.9%验证(赢球输盘)·淘汰赛6/8=75%"
   }
 ]
