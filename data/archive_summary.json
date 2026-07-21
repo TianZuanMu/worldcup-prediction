@@ -1,0 +1,1029 @@
+{
+  "archive_date": "2026-07-21T23:31:58.537845",
+  "total_files": 8673,
+  "total_matches": 104,
+  "name_ambiguous": [
+    "沙特阿拉伯VS乌拉圭",
+    "刚果(金)VS乌兹别克斯坦"
+  ],
+  "verification": {
+    "passed": 8434,
+    "failed": 0,
+    "empty": 174,
+    "skipped": 0
+  },
+  "total_records": 222877,
+  "total_errors": 0,
+  "elapsed_seconds": 18.7,
+  "match_details": {
+    "乌兹别克斯坦VS哥伦比亚": {
+      "versions": 67,
+      "euro": 0,
+      "asian": 17,
+      "totals": 17,
+      "handicap": 16,
+      "nowscore": 0
+    },
+    "乌拉圭VS佛得角": {
+      "versions": 118,
+      "euro": 0,
+      "asian": 31,
+      "totals": 30,
+      "handicap": 29,
+      "nowscore": 0
+    },
+    "伊拉克VS挪威": {
+      "versions": 87,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "伊朗VS新西兰": {
+      "versions": 60,
+      "euro": 0,
+      "asian": 15,
+      "totals": 15,
+      "handicap": 15,
+      "nowscore": 0
+    },
+    "佛得角VS沙特阿拉伯": {
+      "versions": 106,
+      "euro": 0,
+      "asian": 27,
+      "totals": 27,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "克罗地亚VS加纳": {
+      "versions": 84,
+      "euro": 0,
+      "asian": 22,
+      "totals": 21,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "刚果(金)VS乌兹别克斯坦": {
+      "versions": 94,
+      "euro": 0,
+      "asian": 25,
+      "totals": 25,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "加拿大VS卡塔尔": {
+      "versions": 61,
+      "euro": 0,
+      "asian": 19,
+      "totals": 19,
+      "handicap": 4,
+      "nowscore": 0
+    },
+    "加拿大VS摩洛哥": {
+      "versions": 93,
+      "euro": 0,
+      "asian": 24,
+      "totals": 24,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "加拿大VS波黑": {
+      "versions": 4,
+      "euro": 0,
+      "asian": 1,
+      "totals": 1,
+      "handicap": 1,
+      "nowscore": 0
+    },
+    "加纳VS巴拿马": {
+      "versions": 71,
+      "euro": 0,
+      "asian": 18,
+      "totals": 18,
+      "handicap": 17,
+      "nowscore": 0
+    },
+    "南非VS加拿大": {
+      "versions": 85,
+      "euro": 0,
+      "asian": 21,
+      "totals": 21,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "卡塔尔VS瑞士": {
+      "versions": 18,
+      "euro": 0,
+      "asian": 5,
+      "totals": 5,
+      "handicap": 5,
+      "nowscore": 0
+    },
+    "厄瓜多尔VS库拉索": {
+      "versions": 48,
+      "euro": 0,
+      "asian": 12,
+      "totals": 12,
+      "handicap": 12,
+      "nowscore": 0
+    },
+    "哥伦比亚VS刚果(金)": {
+      "versions": 91,
+      "euro": 0,
+      "asian": 23,
+      "totals": 22,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "哥伦比亚VS加纳": {
+      "versions": 94,
+      "euro": 0,
+      "asian": 24,
+      "totals": 24,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "哥伦比亚VS葡萄牙": {
+      "versions": 84,
+      "euro": 0,
+      "asian": 21,
+      "totals": 21,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "土耳其VS巴拉圭": {
+      "versions": 56,
+      "euro": 0,
+      "asian": 14,
+      "totals": 14,
+      "handicap": 14,
+      "nowscore": 0
+    },
+    "土耳其VS美国": {
+      "versions": 124,
+      "euro": 0,
+      "asian": 31,
+      "totals": 31,
+      "handicap": 31,
+      "nowscore": 0
+    },
+    "埃及VS伊朗": {
+      "versions": 94,
+      "euro": 0,
+      "asian": 23,
+      "totals": 24,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "塞内加尔VS伊拉克": {
+      "versions": 94,
+      "euro": 0,
+      "asian": 23,
+      "totals": 23,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "墨西哥VS南非": {
+      "versions": 4,
+      "euro": 0,
+      "asian": 1,
+      "totals": 1,
+      "handicap": 1,
+      "nowscore": 0
+    },
+    "墨西哥VS厄瓜多尔": {
+      "versions": 92,
+      "euro": 0,
+      "asian": 23,
+      "totals": 23,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "墨西哥VS捷克": {
+      "versions": 96,
+      "euro": 0,
+      "asian": 24,
+      "totals": 24,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "墨西哥VS英格兰": {
+      "versions": 97,
+      "euro": 0,
+      "asian": 25,
+      "totals": 25,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "墨西哥VS韩国": {
+      "versions": 55,
+      "euro": 0,
+      "asian": 14,
+      "totals": 14,
+      "handicap": 13,
+      "nowscore": 0
+    },
+    "奥地利VS约旦": {
+      "versions": 82,
+      "euro": 0,
+      "asian": 25,
+      "totals": 25,
+      "handicap": 7,
+      "nowscore": 0
+    },
+    "巴拉圭VS法国": {
+      "versions": 101,
+      "euro": 0,
+      "asian": 26,
+      "totals": 26,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "巴拉圭VS澳大利亚": {
+      "versions": 107,
+      "euro": 0,
+      "asian": 27,
+      "totals": 26,
+      "handicap": 27,
+      "nowscore": 0
+    },
+    "巴拿马VS克罗地亚": {
+      "versions": 91,
+      "euro": 0,
+      "asian": 23,
+      "totals": 22,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "巴拿马VS英格兰": {
+      "versions": 94,
+      "euro": 0,
+      "asian": 23,
+      "totals": 24,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "巴西VS挪威": {
+      "versions": 86,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "巴西VS摩洛哥": {
+      "versions": 18,
+      "euro": 0,
+      "asian": 5,
+      "totals": 5,
+      "handicap": 5,
+      "nowscore": 0
+    },
+    "巴西VS日本": {
+      "versions": 93,
+      "euro": 0,
+      "asian": 23,
+      "totals": 23,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "巴西VS海地": {
+      "versions": 38,
+      "euro": 0,
+      "asian": 12,
+      "totals": 12,
+      "handicap": 2,
+      "nowscore": 0
+    },
+    "巴西VS苏格兰": {
+      "versions": 80,
+      "euro": 0,
+      "asian": 20,
+      "totals": 20,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "库拉索VS科特迪瓦": {
+      "versions": 84,
+      "euro": 0,
+      "asian": 21,
+      "totals": 22,
+      "handicap": 19,
+      "nowscore": 0
+    },
+    "德国VS厄瓜多尔": {
+      "versions": 87,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "德国VS巴拉圭": {
+      "versions": 92,
+      "euro": 0,
+      "asian": 24,
+      "totals": 23,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "德国VS库拉索": {
+      "versions": 32,
+      "euro": 0,
+      "asian": 8,
+      "totals": 8,
+      "handicap": 8,
+      "nowscore": 0
+    },
+    "德国VS科特迪瓦": {
+      "versions": 68,
+      "euro": 0,
+      "asian": 17,
+      "totals": 17,
+      "handicap": 17,
+      "nowscore": 0
+    },
+    "挪威VS塞内加尔": {
+      "versions": 43,
+      "euro": 0,
+      "asian": 11,
+      "totals": 11,
+      "handicap": 10,
+      "nowscore": 0
+    },
+    "挪威VS英格兰": {
+      "versions": 325,
+      "euro": 0,
+      "asian": 87,
+      "totals": 87,
+      "handicap": 65,
+      "nowscore": 0
+    },
+    "捷克VS南非": {
+      "versions": 76,
+      "euro": 0,
+      "asian": 19,
+      "totals": 19,
+      "handicap": 19,
+      "nowscore": 0
+    },
+    "摩洛哥VS海地": {
+      "versions": 83,
+      "euro": 0,
+      "asian": 21,
+      "totals": 20,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "新西兰VS埃及": {
+      "versions": 112,
+      "euro": 0,
+      "asian": 28,
+      "totals": 28,
+      "handicap": 28,
+      "nowscore": 0
+    },
+    "日本VS瑞典": {
+      "versions": 106,
+      "euro": 0,
+      "asian": 27,
+      "totals": 27,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "比利时VS伊朗": {
+      "versions": 95,
+      "euro": 0,
+      "asian": 24,
+      "totals": 23,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "比利时VS埃及": {
+      "versions": 79,
+      "euro": 0,
+      "asian": 20,
+      "totals": 20,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "比利时VS塞内加尔": {
+      "versions": 84,
+      "euro": 0,
+      "asian": 21,
+      "totals": 21,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "比利时VS新西兰": {
+      "versions": 98,
+      "euro": 0,
+      "asian": 26,
+      "totals": 25,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "沙特阿拉伯VS乌拉圭": {
+      "versions": 56,
+      "euro": 0,
+      "asian": 14,
+      "totals": 14,
+      "handicap": 14,
+      "nowscore": 0
+    },
+    "法国VS伊拉克": {
+      "versions": 52,
+      "euro": 0,
+      "asian": 13,
+      "totals": 13,
+      "handicap": 13,
+      "nowscore": 0
+    },
+    "法国VS塞内加尔": {
+      "versions": 76,
+      "euro": 0,
+      "asian": 19,
+      "totals": 19,
+      "handicap": 19,
+      "nowscore": 0
+    },
+    "法国VS挪威": {
+      "versions": 95,
+      "euro": 0,
+      "asian": 24,
+      "totals": 24,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "法国VS摩洛哥": {
+      "versions": 148,
+      "euro": 0,
+      "asian": 37,
+      "totals": 37,
+      "handicap": 37,
+      "nowscore": 0
+    },
+    "法国VS瑞典": {
+      "versions": 86,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "法国VS英格兰": {
+      "versions": 21,
+      "euro": 0,
+      "asian": 0,
+      "totals": 0,
+      "handicap": 0,
+      "nowscore": 63
+    },
+    "法国VS西班牙": {
+      "versions": 102,
+      "euro": 0,
+      "asian": 20,
+      "totals": 21,
+      "handicap": 15,
+      "nowscore": 63
+    },
+    "波黑VS卡塔尔": {
+      "versions": 72,
+      "euro": 0,
+      "asian": 18,
+      "totals": 17,
+      "handicap": 18,
+      "nowscore": 0
+    },
+    "海地VS苏格兰": {
+      "versions": 21,
+      "euro": 0,
+      "asian": 6,
+      "totals": 6,
+      "handicap": 6,
+      "nowscore": 0
+    },
+    "澳大利亚VS土耳其": {
+      "versions": 18,
+      "euro": 0,
+      "asian": 5,
+      "totals": 5,
+      "handicap": 5,
+      "nowscore": 0
+    },
+    "澳大利亚VS埃及": {
+      "versions": 87,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "瑞典VS突尼斯": {
+      "versions": 24,
+      "euro": 0,
+      "asian": 6,
+      "totals": 6,
+      "handicap": 6,
+      "nowscore": 0
+    },
+    "瑞士VS加拿大": {
+      "versions": 75,
+      "euro": 0,
+      "asian": 19,
+      "totals": 19,
+      "handicap": 19,
+      "nowscore": 0
+    },
+    "瑞士VS哥伦比亚": {
+      "versions": 102,
+      "euro": 0,
+      "asian": 26,
+      "totals": 26,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "瑞士VS波黑": {
+      "versions": 71,
+      "euro": 0,
+      "asian": 18,
+      "totals": 18,
+      "handicap": 17,
+      "nowscore": 0
+    },
+    "瑞士VS阿尔及利亚": {
+      "versions": 94,
+      "euro": 0,
+      "asian": 24,
+      "totals": 24,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "科特迪瓦VS厄瓜多尔": {
+      "versions": 27,
+      "euro": 0,
+      "asian": 7,
+      "totals": 6,
+      "handicap": 7,
+      "nowscore": 0
+    },
+    "科特迪瓦VS挪威": {
+      "versions": 90,
+      "euro": 0,
+      "asian": 23,
+      "totals": 23,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "突尼斯VS日本": {
+      "versions": 56,
+      "euro": 0,
+      "asian": 14,
+      "totals": 14,
+      "handicap": 14,
+      "nowscore": 0
+    },
+    "突尼斯VS荷兰": {
+      "versions": 88,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "约旦VS阿尔及利亚": {
+      "versions": 44,
+      "euro": 0,
+      "asian": 11,
+      "totals": 11,
+      "handicap": 11,
+      "nowscore": 0
+    },
+    "约旦VS阿根廷": {
+      "versions": 115,
+      "euro": 0,
+      "asian": 30,
+      "totals": 30,
+      "handicap": 28,
+      "nowscore": 0
+    },
+    "美国VS巴拉圭": {
+      "versions": 4,
+      "euro": 0,
+      "asian": 1,
+      "totals": 1,
+      "handicap": 1,
+      "nowscore": 0
+    },
+    "美国VS比利时": {
+      "versions": 107,
+      "euro": 0,
+      "asian": 27,
+      "totals": 27,
+      "handicap": 26,
+      "nowscore": 0
+    },
+    "美国VS波黑": {
+      "versions": 103,
+      "euro": 0,
+      "asian": 26,
+      "totals": 26,
+      "handicap": 26,
+      "nowscore": 0
+    },
+    "美国VS澳大利亚": {
+      "versions": 52,
+      "euro": 0,
+      "asian": 13,
+      "totals": 13,
+      "handicap": 13,
+      "nowscore": 0
+    },
+    "苏格兰VS摩洛哥": {
+      "versions": 48,
+      "euro": 0,
+      "asian": 12,
+      "totals": 12,
+      "handicap": 12,
+      "nowscore": 0
+    },
+    "英格兰VS克罗地亚": {
+      "versions": 86,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "英格兰VS刚果(金)": {
+      "versions": 84,
+      "euro": 0,
+      "asian": 21,
+      "totals": 21,
+      "handicap": 21,
+      "nowscore": 0
+    },
+    "英格兰VS加纳": {
+      "versions": 73,
+      "euro": 0,
+      "asian": 19,
+      "totals": 17,
+      "handicap": 18,
+      "nowscore": 0
+    },
+    "英格兰VS阿根廷": {
+      "versions": 21,
+      "euro": 0,
+      "asian": 0,
+      "totals": 0,
+      "handicap": 0,
+      "nowscore": 63
+    },
+    "荷兰VS摩洛哥": {
+      "versions": 115,
+      "euro": 0,
+      "asian": 29,
+      "totals": 29,
+      "handicap": 29,
+      "nowscore": 0
+    },
+    "荷兰VS日本": {
+      "versions": 33,
+      "euro": 0,
+      "asian": 8,
+      "totals": 9,
+      "handicap": 8,
+      "nowscore": 0
+    },
+    "荷兰VS瑞典": {
+      "versions": 83,
+      "euro": 0,
+      "asian": 21,
+      "totals": 21,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "葡萄牙VS乌兹别克斯坦": {
+      "versions": 57,
+      "euro": 0,
+      "asian": 14,
+      "totals": 14,
+      "handicap": 15,
+      "nowscore": 0
+    },
+    "葡萄牙VS克罗地亚": {
+      "versions": 98,
+      "euro": 0,
+      "asian": 25,
+      "totals": 25,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "葡萄牙VS刚果(金)": {
+      "versions": 103,
+      "euro": 0,
+      "asian": 26,
+      "totals": 26,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "葡萄牙VS西班牙": {
+      "versions": 99,
+      "euro": 0,
+      "asian": 25,
+      "totals": 25,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "西班牙VS乌拉圭": {
+      "versions": 103,
+      "euro": 0,
+      "asian": 26,
+      "totals": 27,
+      "handicap": 24,
+      "nowscore": 0
+    },
+    "西班牙VS佛得角": {
+      "versions": 60,
+      "euro": 0,
+      "asian": 16,
+      "totals": 17,
+      "handicap": 10,
+      "nowscore": 0
+    },
+    "西班牙VS奥地利": {
+      "versions": 76,
+      "euro": 0,
+      "asian": 23,
+      "totals": 23,
+      "handicap": 7,
+      "nowscore": 0
+    },
+    "西班牙VS比利时": {
+      "versions": 218,
+      "euro": 0,
+      "asian": 56,
+      "totals": 56,
+      "handicap": 50,
+      "nowscore": 0
+    },
+    "西班牙VS沙特阿拉伯": {
+      "versions": 89,
+      "euro": 0,
+      "asian": 22,
+      "totals": 24,
+      "handicap": 22,
+      "nowscore": 0
+    },
+    "西班牙VS阿根廷": {
+      "versions": 23,
+      "euro": 0,
+      "asian": 0,
+      "totals": 0,
+      "handicap": 1,
+      "nowscore": 63
+    },
+    "阿尔及利亚VS奥地利": {
+      "versions": 101,
+      "euro": 0,
+      "asian": 26,
+      "totals": 26,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "阿根廷VS佛得角": {
+      "versions": 92,
+      "euro": 0,
+      "asian": 23,
+      "totals": 23,
+      "handicap": 23,
+      "nowscore": 0
+    },
+    "阿根廷VS埃及": {
+      "versions": 100,
+      "euro": 0,
+      "asian": 25,
+      "totals": 25,
+      "handicap": 25,
+      "nowscore": 0
+    },
+    "阿根廷VS奥地利": {
+      "versions": 47,
+      "euro": 0,
+      "asian": 12,
+      "totals": 12,
+      "handicap": 11,
+      "nowscore": 0
+    },
+    "阿根廷VS瑞士": {
+      "versions": 339,
+      "euro": 0,
+      "asian": 92,
+      "totals": 92,
+      "handicap": 66,
+      "nowscore": 0
+    },
+    "阿根廷VS阿尔及利亚": {
+      "versions": 80,
+      "euro": 0,
+      "asian": 20,
+      "totals": 20,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "韩国VS南非": {
+      "versions": 85,
+      "euro": 0,
+      "asian": 22,
+      "totals": 22,
+      "handicap": 20,
+      "nowscore": 0
+    },
+    "韩国VS捷克": {
+      "versions": 4,
+      "euro": 0,
+      "asian": 1,
+      "totals": 1,
+      "handicap": 1,
+      "nowscore": 0
+    }
+  },
+  "failed_files": [],
+  "empty_files": [
+    "卡塔尔VS瑞士(世界杯)欧洲数据.xls",
+    "巴西VS摩洛哥(世界杯)欧洲数据.xls",
+    "法国VS英格兰(亚盘) (1).nowscore.json",
+    "法国VS英格兰(亚盘) (101).nowscore.json",
+    "法国VS英格兰(亚盘) (103).nowscore.json",
+    "法国VS英格兰(亚盘) (105).nowscore.json",
+    "法国VS英格兰(亚盘) (107).nowscore.json",
+    "法国VS英格兰(亚盘) (109).nowscore.json",
+    "法国VS英格兰(亚盘) (111).nowscore.json",
+    "法国VS英格兰(亚盘) (113).nowscore.json",
+    "法国VS英格兰(亚盘) (115).nowscore.json",
+    "法国VS英格兰(亚盘) (117).nowscore.json",
+    "法国VS英格兰(亚盘) (119).nowscore.json",
+    "法国VS英格兰(亚盘) (121).nowscore.json",
+    "法国VS英格兰(亚盘) (123).nowscore.json",
+    "法国VS英格兰(亚盘) (125).nowscore.json",
+    "法国VS英格兰(亚盘) (127).nowscore.json",
+    "法国VS英格兰(亚盘) (129).nowscore.json",
+    "法国VS英格兰(亚盘) (131).nowscore.json",
+    "法国VS英格兰(亚盘) (133).nowscore.json",
+    "法国VS英格兰(亚盘) (135).nowscore.json",
+    "法国VS英格兰(亚盘) (137).nowscore.json",
+    "法国VS英格兰(亚盘).nowscore.json",
+    "法国VS英格兰(大小) (1).nowscore.json",
+    "法国VS英格兰(大小) (101).nowscore.json",
+    "法国VS英格兰(大小) (103).nowscore.json",
+    "法国VS英格兰(大小) (105).nowscore.json",
+    "法国VS英格兰(大小) (107).nowscore.json",
+    "法国VS英格兰(大小) (109).nowscore.json",
+    "法国VS英格兰(大小) (111).nowscore.json",
+    "法国VS英格兰(大小) (113).nowscore.json",
+    "法国VS英格兰(大小) (115).nowscore.json",
+    "法国VS英格兰(大小) (117).nowscore.json",
+    "法国VS英格兰(大小) (119).nowscore.json",
+    "法国VS英格兰(大小) (121).nowscore.json",
+    "法国VS英格兰(大小) (123).nowscore.json",
+    "法国VS英格兰(大小) (125).nowscore.json",
+    "法国VS英格兰(大小) (127).nowscore.json",
+    "法国VS英格兰(大小) (129).nowscore.json",
+    "法国VS英格兰(大小) (131).nowscore.json",
+    "法国VS英格兰(大小) (133).nowscore.json",
+    "法国VS英格兰(大小) (135).nowscore.json",
+    "法国VS英格兰(大小) (137).nowscore.json",
+    "法国VS英格兰(大小).nowscore.json",
+    "法国VS西班牙(亚盘) (1).nowscore.json",
+    "法国VS西班牙(亚盘) (20).xls",
+    "法国VS西班牙(亚盘) (204).nowscore.json",
+    "法国VS西班牙(亚盘) (206).nowscore.json",
+    "法国VS西班牙(亚盘) (208).nowscore.json",
+    "法国VS西班牙(亚盘) (210).nowscore.json",
+    "法国VS西班牙(亚盘) (212).nowscore.json",
+    "法国VS西班牙(亚盘) (214).nowscore.json",
+    "法国VS西班牙(亚盘) (216).nowscore.json",
+    "法国VS西班牙(亚盘) (218).nowscore.json",
+    "法国VS西班牙(亚盘) (220).nowscore.json",
+    "法国VS西班牙(亚盘) (222).nowscore.json",
+    "法国VS西班牙(亚盘) (224).nowscore.json",
+    "法国VS西班牙(亚盘) (226).nowscore.json",
+    "法国VS西班牙(亚盘) (228).nowscore.json",
+    "法国VS西班牙(亚盘) (230).nowscore.json",
+    "法国VS西班牙(亚盘) (232).nowscore.json",
+    "法国VS西班牙(亚盘) (234).nowscore.json",
+    "法国VS西班牙(亚盘) (236).nowscore.json",
+    "法国VS西班牙(亚盘) (238).nowscore.json",
+    "法国VS西班牙(亚盘) (240).nowscore.json",
+    "法国VS西班牙(亚盘).nowscore.json",
+    "法国VS西班牙(大小) (1).nowscore.json",
+    "法国VS西班牙(大小) (204).nowscore.json",
+    "法国VS西班牙(大小) (206).nowscore.json",
+    "法国VS西班牙(大小) (208).nowscore.json",
+    "法国VS西班牙(大小) (210).nowscore.json",
+    "法国VS西班牙(大小) (212).nowscore.json",
+    "法国VS西班牙(大小) (214).nowscore.json",
+    "法国VS西班牙(大小) (216).nowscore.json",
+    "法国VS西班牙(大小) (218).nowscore.json",
+    "法国VS西班牙(大小) (220).nowscore.json",
+    "法国VS西班牙(大小) (222).nowscore.json",
+    "法国VS西班牙(大小) (224).nowscore.json",
+    "法国VS西班牙(大小) (226).nowscore.json",
+    "法国VS西班牙(大小) (228).nowscore.json",
+    "法国VS西班牙(大小) (230).nowscore.json",
+    "法国VS西班牙(大小) (232).nowscore.json",
+    "法国VS西班牙(大小) (234).nowscore.json",
+    "法国VS西班牙(大小) (236).nowscore.json",
+    "法国VS西班牙(大小) (238).nowscore.json",
+    "法国VS西班牙(大小) (240).nowscore.json",
+    "法国VS西班牙(大小).nowscore.json",
+    "法国VS西班牙(让球指数) (15).xls",
+    "海地VS苏格兰(世界杯)欧洲数据.xls",
+    "澳大利亚VS土耳其(世界杯)欧洲数据.xls",
+    "英格兰VS阿根廷(亚盘) (1).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (100).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (102).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (104).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (106).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (108).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (110).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (112).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (114).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (116).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (118).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (120).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (122).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (86).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (88).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (90).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (92).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (94).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (96).nowscore.json",
+    "英格兰VS阿根廷(亚盘) (98).nowscore.json",
+    "英格兰VS阿根廷(亚盘).nowscore.json",
+    "英格兰VS阿根廷(大小) (1).nowscore.json",
+    "英格兰VS阿根廷(大小) (100).nowscore.json",
+    "英格兰VS阿根廷(大小) (102).nowscore.json",
+    "英格兰VS阿根廷(大小) (104).nowscore.json",
+    "英格兰VS阿根廷(大小) (106).nowscore.json",
+    "英格兰VS阿根廷(大小) (108).nowscore.json",
+    "英格兰VS阿根廷(大小) (110).nowscore.json",
+    "英格兰VS阿根廷(大小) (112).nowscore.json",
+    "英格兰VS阿根廷(大小) (114).nowscore.json",
+    "英格兰VS阿根廷(大小) (116).nowscore.json",
+    "英格兰VS阿根廷(大小) (118).nowscore.json",
+    "英格兰VS阿根廷(大小) (120).nowscore.json",
+    "英格兰VS阿根廷(大小) (122).nowscore.json",
+    "英格兰VS阿根廷(大小) (86).nowscore.json",
+    "英格兰VS阿根廷(大小) (88).nowscore.json",
+    "英格兰VS阿根廷(大小) (90).nowscore.json",
+    "英格兰VS阿根廷(大小) (92).nowscore.json",
+    "英格兰VS阿根廷(大小) (94).nowscore.json",
+    "英格兰VS阿根廷(大小) (96).nowscore.json",
+    "英格兰VS阿根廷(大小) (98).nowscore.json",
+    "英格兰VS阿根廷(大小).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (1).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (159).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (161).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (163).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (165).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (167).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (169).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (171).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (173).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (175).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (177).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (179).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (181).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (183).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (185).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (187).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (189).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (191).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (193).nowscore.json",
+    "西班牙VS阿根廷(亚盘) (195).nowscore.json",
+    "西班牙VS阿根廷(亚盘).nowscore.json",
+    "西班牙VS阿根廷(大小) (1).nowscore.json",
+    "西班牙VS阿根廷(大小) (159).nowscore.json",
+    "西班牙VS阿根廷(大小) (161).nowscore.json",
+    "西班牙VS阿根廷(大小) (163).nowscore.json",
+    "西班牙VS阿根廷(大小) (165).nowscore.json",
+    "西班牙VS阿根廷(大小) (167).nowscore.json",
+    "西班牙VS阿根廷(大小) (169).nowscore.json",
+    "西班牙VS阿根廷(大小) (171).nowscore.json",
+    "西班牙VS阿根廷(大小) (173).nowscore.json",
+    "西班牙VS阿根廷(大小) (175).nowscore.json",
+    "西班牙VS阿根廷(大小) (177).nowscore.json",
+    "西班牙VS阿根廷(大小) (179).nowscore.json",
+    "西班牙VS阿根廷(大小) (181).nowscore.json",
+    "西班牙VS阿根廷(大小) (183).nowscore.json",
+    "西班牙VS阿根廷(大小) (185).nowscore.json",
+    "西班牙VS阿根廷(大小) (187).nowscore.json",
+    "西班牙VS阿根廷(大小) (189).nowscore.json",
+    "西班牙VS阿根廷(大小) (191).nowscore.json",
+    "西班牙VS阿根廷(大小) (193).nowscore.json",
+    "西班牙VS阿根廷(大小) (195).nowscore.json",
+    "西班牙VS阿根廷(大小).nowscore.json"
+  ]
+}

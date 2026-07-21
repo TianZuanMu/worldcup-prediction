@@ -1,0 +1,231 @@
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[handicap_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[handicap_odds] 多义: 88****** → ['888Sport', '888Starz']
+[handicap_odds] 无匹配: N**i**t (len=7, visible=(('N', 0), ('i', 3), ('t', 6)))
+[handicap_odds] 多义: **t**** → ['Bet3000', 'Betflag', 'Betsson', 'BetKing', 'BetPlay', 'Betboro', 'Betcity', 'Betfair', 'Betibet']
+[handicap_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[handicap_odds] 多义: 8******* → ['888Sport', '888Starz']
+[handicap_odds] 多义: C**** → ['Coral', 'Cool*']
+[handicap_odds] 无匹配: N****** (len=7, visible=(('N', 0),))
+[handicap_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[handicap_odds] 无匹配: 官* (len=2, visible=(('官', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[handicap_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[handicap_odds] 多义: 88****** → ['888Sport', '888Starz']
+[handicap_odds] 无匹配: N**i**t (len=7, visible=(('N', 0), ('i', 3), ('t', 6)))
+[handicap_odds] 多义: **t**** → ['Bet3000', 'Betflag', 'Betsson', 'BetKing', 'BetPlay', 'Betboro', 'Betcity', 'Betfair', 'Betibet']
+[handicap_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[handicap_odds] 多义: 8******* → ['888Sport', '888Starz']
+[handicap_odds] 多义: C**** → ['Coral', 'Cool*']
+[handicap_odds] 无匹配: N****** (len=7, visible=(('N', 0),))
+[handicap_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[handicap_odds] 无匹配: 官* (len=2, visible=(('官', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[handicap_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[handicap_odds] 多义: 88****** → ['888Sport', '888Starz']
+[handicap_odds] 无匹配: N**i**t (len=7, visible=(('N', 0), ('i', 3), ('t', 6)))
+[handicap_odds] 多义: **t**** → ['Bet3000', 'Betflag', 'Betsson', 'BetKing', 'BetPlay', 'Betboro', 'Betcity', 'Betfair', 'Betibet']
+[handicap_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[handicap_odds] 多义: 8******* → ['888Sport', '888Starz']
+[handicap_odds] 多义: C**** → ['Coral', 'Cool*']
+[handicap_odds] 无匹配: N****** (len=7, visible=(('N', 0),))
+[handicap_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[handicap_odds] 无匹配: 官* (len=2, visible=(('官', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[handicap_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[handicap_odds] 多义: 88****** → ['888Sport', '888Starz']
+[handicap_odds] 无匹配: N**i**t (len=7, visible=(('N', 0), ('i', 3), ('t', 6)))
+[handicap_odds] 多义: **t**** → ['Bet3000', 'Betflag', 'Betsson', 'BetKing', 'BetPlay', 'Betboro', 'Betcity', 'Betfair', 'Betibet']
+[handicap_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[handicap_odds] 多义: 8******* → ['888Sport', '888Starz']
+[handicap_odds] 多义: C**** → ['Coral', 'Cool*']
+[handicap_odds] 无匹配: N****** (len=7, visible=(('N', 0),))
+[handicap_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[handicap_odds] 无匹配: 官* (len=2, visible=(('官', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[handicap_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[handicap_odds] 多义: 88****** → ['888Sport', '888Starz']
+[handicap_odds] 无匹配: N**i**t (len=7, visible=(('N', 0), ('i', 3), ('t', 6)))
+[handicap_odds] 多义: **t**** → ['Bet3000', 'Betflag', 'Betsson', 'BetKing', 'BetPlay', 'Betboro', 'Betcity', 'Betfair', 'Betibet']
+[handicap_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[handicap_odds] 多义: 8******* → ['888Sport', '888Starz']
+[handicap_odds] 多义: C**** → ['Coral', 'Cool*']
+[handicap_odds] 无匹配: N****** (len=7, visible=(('N', 0),))
+[handicap_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[handicap_odds] 无匹配: 官* (len=2, visible=(('官', 0),))
+[asian_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[asian_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[asian_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[asian_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[asian_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[asian_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[asian_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[asian_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[asian_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[totals_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[totals_odds] 无匹配: 12**t (壹*博) (len=11, visible=(('1', 0), ('2', 1), ('t', 4), (' ', 5), ('(', 6), ('壹', 7), ('博', 9), (')', 10)))
+[totals_odds] 无匹配: on** (len=4, visible=(('o', 0), ('n', 1)))
+[totals_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[totals_odds] 多义: 1********** → ['12BET (壹貳博)', '12BET (壹贰博)']
+[totals_odds] 多义: B***** → ['Bet365', 'Bet9ja', 'Betano', 'Bovada', 'Batery', 'Betovo']
+[totals_odds] 多义: I********** → ['IBCBET (沙巴)', 'Interwetten']
+[totals_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[totals_odds] 多义: W********** → ['Wewbet (盈禾)', 'Winamax.com']
+[totals_odds] 无匹配: o*** (len=4, visible=(('o', 0),))
+[handicap_odds] 无匹配: 10**t (len=5, visible=(('1', 0), ('0', 1), ('t', 4)))
+[handicap_odds] 多义: 88****** → ['888Sport', '888Starz']
+[handicap_odds] 无匹配: N**i**t (len=7, visible=(('N', 0), ('i', 3), ('t', 6)))
+[handicap_odds] 多义: **t**** → ['Bet3000', 'Betflag', 'Betsson', 'BetKing', 'BetPlay', 'Betboro', 'Betcity', 'Betfair', 'Betibet']
+[handicap_odds] 多义: 1**** → ['10BET', '18Bet', '1xBet']
+[handicap_odds] 多义: 8******* → ['888Sport', '888Starz']
+[handicap_odds] 多义: C**** → ['Coral', 'Cool*']
+[handicap_odds] 无匹配: N****** (len=7, visible=(('N', 0),))
+[handicap_odds] 多义: P********* → ['Pinnacle平博', 'Parionsweb', 'Pinna*(荷兰)']
+[handicap_odds] 无匹配: 官* (len=2, visible=(('官', 0),))
