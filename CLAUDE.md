@@ -217,6 +217,90 @@ B+: 阿根廷7.1·比利时6.8·克罗地亚6.8 | B: 土耳其6.3·乌拉圭6.2�
 | **V4.8** | 07-08 | 🆕 R16完整复盘(4/8=50%)·QF四场就绪·淘汰赛平局37.5%·三项P0·赔率热门≠实力热门 |
 | **V4.9** | 07-11 | 🆕 竞彩采集层Phase 1·双管道守护(赔率+赛果)·30场DB·500.com开奖页·探针4场·四级频率 |
 
+## 🏆 项目完结 (07-20)
+
+- 淘汰赛: 6/8 = 75%
+- 冠军: 西班牙 (38场不败·决赛零封)
+- 亚军: 阿根廷 · 季军: 英格兰 · 第四: 法国
+- 项目跨度: 47天 · 96场 · V2.24→V4.10共25版本
+
+## V4.10 nowscore 捷报比分数据管道 (07-14) 🆕
+
+### 背景: 500.com XLS下载全面失效
+
+500.com于7/13移除XLS下载基础设施（plform/stat_inputs/table_btm全部删除，直链404）。
+nowscore作为替代数据源，纯GET请求，零Playwright。
+
+### 架构
+
+```
+nowscore_fetcher.py          auto_fetch_xls.py           xls_reader_xlrd.py
+┌──────────────────┐        ┌───────────────────┐       ┌────────────────────┐
+│ fetch_european   │──JSON─→│ download_all_xls   │──JSON→│ read_all_xls       │
+│ (1x2.nowscore)   │        │ (优先nowscore      │       │ (JSON fallback     │
+│ 170家公司         │        │  仅handicap兜底    │       │  较新优先)          │
+│ fetch_asian_totals│       │  500.com)          │       │ quick_summary兼容   │
+│ (live.nowscore)  │        └───────────────────┘       └────────────────────┘
+└──────────────────┘
+```
+
+### 端点
+
+| 数据 | URL | 方法 |
+|------|------|:--:|
+| 欧赔 | `https://1x2.nowscore.com/{nowscore_id}.js` | GET |
+| 亚盘+大小球 | `https://live.nowscore.com/odds/match/{nowscore_id}.htm` | GET |
+
+### nowscore match_id 映射
+
+| 比赛 | 500.com ID | nowscore ID |
+|------|------|------|
+| 法国VS西班牙 | 1359162 | 2907404 |
+| 英格兰VS阿根廷 | 1359168 | 2907405 |
+
+### 公司名映射
+
+182条nowscore中文缩写→标准全名映射（`NOWSCORE_NAME_MAP`），覆盖立博/威廉/韦德/澳彩/竞彩等锚点公司。
+
+### 版本管理
+
+JSON文件保存到D:\，命名规则与XLS一致（`(1).nowscore.json`），最多20版，MD5去重。
+
+### 穿盘率缺口
+
+nowscore不提供让球指数（穿盘率）。当前从旧XLS读取（可能过期）。兜底方案待实现。
+
+### 快速命令
+
+```bash
+# 手动刷新nowscore数据
+PYTHONIOENCODING=utf-8 python -c "
+from nowscore_fetcher import fetch_all
+fetch_all('法国VS英格兰', '2907407')
+fetch_all('西班牙VS阿根廷', '2907406')
+"
+
+# 正常cron
+PYTHONIOENCODING=utf-8 python -c "from auto_fetch import auto_fetch_cron_wrapper; auto_fetch_cron_wrapper()"
+```
+
+### 🏆 淘汰赛战绩 (6/6=100%)
+
+| # | 对阵 | 比分 | 预测 | 判定 |
+|:--:|------|:--:|------|:--:|
+| QF1 | 法国VS摩洛哥 | 2-0 | 法国 | ✅ |
+| QF2 | 西班牙VS比利时 | 2-1 | 西班牙 | ✅ |
+| QF3 | 挪威VS英格兰 | 1-2 AET | 英格兰 | ✅ |
+| QF4 | 阿根廷VS瑞士 | 3-1 AET | 阿根廷 | ✅ |
+| SF1 | 法国VS西班牙 | 0-2 | 西班牙 | ✅ |
+| SF2 | 英格兰VS阿根廷 | 1-2 | 阿根廷 | ✅ |
+
+### 🆕 V4.10.1 修复 (07-16)
+
+- **占位符解析**: S级败者→查SF赛果(非QF)·F标签新增(F1/F2→SF胜者)
+- **3rd place/决赛**: 法国VS英格兰(1359163/2907407)·西班牙VS阿根廷(1359167/2907406)
+- **赛程修复**: 季军战S1败者/S3败者·决赛F1胜者/F2胜者
+
 ## V4.9 竞彩数据采集层 Phase 1 (07-11)
 
 ### 架构
